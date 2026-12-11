@@ -103,10 +103,11 @@ Migraciones incluidas:
 - `0010_grants.sql`: grants explícitos de tablas/vistas/funciones.
 - `0011_traffic.sql`: columnas informativas `traffic_*` (Tranco) + vista `ranking` recreada.
 - `0012_traffic_mix.sql`: `traffic_sources` jsonb (desglose por lista) + vista `ranking` recreada.
+- `0013_traffic_tiebreak.sql`: orden de `position` = me gusta ↓, popularidad ↑, antigüedad ↑.
 
-**Ranking:** `likes_count DESC`, empate `created_at ASC`, posición `1..N`.
+**Ranking:** `likes_count DESC`, empate por popularidad (`traffic_rank ASC`, nulos al final), después `created_at ASC`; posición `1..N`.
 
-**Tráfico web / popularidad (informativo):** el orden lo decide el voto popular, nunca el tráfico. La popularidad se acredita con un **mix de hasta 5 listas gratuitas**: **Tranco** Top 1M (sucesor reproducible de Alexa), **Majestic Million**, **Cisco Umbrella** Top 1M (descarga libre, sin clave) y, si hay clave gratuita, **Cloudflare Radar** (`CLOUDFLARE_RADAR_TOKEN`) y **Open PageRank** (`OPEN_PAGERANK_KEY`). El rango compuesto es la media geométrica de los rangos de cada lista (`scripts/update-traffic.ts`, `npm run traffic:update`, `--dry-run` disponible). Se guarda el desglose por lista en `traffic_sources` para que la ficha muestre cuántas listas respaldan el dato (n/5). Ejemplo real: Reddit Tranco #116 con posición por votos #18; Chess.com Tranco #763 con posición #1. Solo ordena por tráfico si el usuario elige expresamente ese criterio. No se muestran visitas mensuales inventadas; `traffic_visits_monthly` queda vacío sin fuente/API verificable. La variación ▲▼ compara con snapshot de hace 7 días si existe. Trigger `sync_likes_count`, **no solo frontend**. Realtime se suscribe a `websites` + `likes`.
+**Tráfico web / popularidad (informativo):** el orden lo decide el voto popular; el tráfico solo **desempata** entre webs con los mismos me gusta. La popularidad se acredita con un **mix de hasta 5 listas gratuitas**: **Tranco** Top 1M (sucesor reproducible de Alexa), **Majestic Million**, **Cisco Umbrella** Top 1M (descarga libre, sin clave) y, si hay clave gratuita, **Cloudflare Radar** (`CLOUDFLARE_RADAR_TOKEN`) y **Open PageRank** (`OPEN_PAGERANK_KEY`). El rango compuesto es la media geométrica de los rangos de cada lista (`scripts/update-traffic.ts`, `npm run traffic:update`, `--dry-run` disponible). Se guarda el desglose por lista en `traffic_sources` para que la ficha muestre cuántas listas respaldan el dato (n/5). Ejemplo real: Reddit Tranco #116 con posición por votos #18; Chess.com Tranco #763 con posición #1. La posición se ordena: me gusta ↓, popularidad ↑, antigüedad ↑. No se muestran visitas mensuales inventadas; `traffic_visits_monthly` queda vacío sin fuente/API verificable. La variación ▲▼ compara con snapshot de hace 7 días si existe. Trigger `sync_likes_count`, **no solo frontend**. Realtime se suscribe a `websites` + `likes`.
 
 **Estados:** `pending`, `approved`, `rejected`, `spam`, `archived`. `verified` indica verificación de propiedad, no respaldo editorial. Las webs nuevas nacen `pending`, `verified=false`, `likes_count=0`; admin modera. `verified` puede marcarse tras verificación de propiedad.
 
@@ -297,7 +298,7 @@ PgTAP tests `supabase/tests/database`:
 
 - schema
 - **no doble voto**, `ALREADY_LIKED`, `likes_count`, **máximo 10**, remove+add, `MAX_LIKES_REACHED`
-- **ranking reorder**, `likes_count desc`, `created_at asc`, `position`
+- **ranking reorder**, `likes_count desc`, popularity tiebreak, `created_at asc`, `position`
 - **RLS**: público approved, pending privado, owner insert/read, no insert para otros, no self-approve, admin.
 - snapshots + 7-day view fields in migration.
 

@@ -10,8 +10,8 @@ import type { Locale } from "./i18n/locales";
  * - Open PageRank (free API key)
  *
  * The composite is the geometric mean of the ranks each list reports for a
- * domain. It is a popularity signal, not a visitor count, and it never
- * reorders the community-vote ranking unless the user sorts by traffic.
+ * domain. It is a popularity signal, not a visitor count; it only breaks ties
+ * between websites with the same likes count.
  */
 export const TRAFFIC_SOURCES = ["tranco", "majestic", "umbrella", "radar", "openpagerank"] as const;
 export type TrafficSource = (typeof TRAFFIC_SOURCES)[number];
