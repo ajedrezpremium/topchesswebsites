@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ExternalLink, LayoutGrid, TableIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -101,18 +101,29 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
     setHasMore(result.hasMore);
   }, [queryString]);
 
+  const instanceId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleRefresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => void refresh(), 300);
+    };
+    // Unique channel per board instance: the home renders a featured Top 10
+    // board plus the full ranking board, and Supabase reuses a channel with
+    // the same name, which throws when adding callbacks after subscribe().
     const channel = supabase
-      .channel("topchesswebsites-ranking-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "websites" }, () => void refresh())
-      .on("postgres_changes", { event: "*", schema: "public", table: "likes" }, () => void refresh())
+      .channel(`topchesswebsites-ranking-live-${instanceId}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "websites" }, scheduleRefresh)
+      .on("postgres_changes", { event: "*", schema: "public", table: "likes" }, scheduleRefresh)
       .subscribe();
     return () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
       void supabase.removeChannel(channel);
     };
-  }, [refresh]);
+  }, [refresh, instanceId]);
 
   async function loadMore() {
     if (loadingMore || !hasMore) return;
