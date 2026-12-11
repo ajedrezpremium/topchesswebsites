@@ -136,6 +136,7 @@ ${NEXT_PUBLIC_SITE_URL}/es/auth/callback
 ${NEXT_PUBLIC_SITE_URL}/fr/auth/callback
 ${NEXT_PUBLIC_SITE_URL}/pt/auth/callback
 ${NEXT_PUBLIC_SITE_URL}/de/auth/callback
+# Desarrollo local: añade también http://localhost:3000/{en,es,fr,pt,de}/auth/callback
 ```
 
 Google OAuth redirige a Supabase `${SUPABASE_URL}/auth/v1/callback`. GitHub OAuth redirige a Supabase `${SUPABASE_URL}/auth/v1/callback`. En los proveedores OAuth, configura client id/secret; el `.env.example` incluye nombres, pero las credenciales reales se configuran en Supabase, no necesariamente en Vercel.

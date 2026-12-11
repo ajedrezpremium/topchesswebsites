@@ -6,7 +6,7 @@ import { getSiteUrl } from "@/lib/site";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
 
 function localeOf(value: string | undefined): Locale {
-  return isLocale(value) ? value : "es";
+  return isLocale(value) ? value : "en";
 }
 
 function safeNext(value: string | undefined, locale: Locale): string {
@@ -14,7 +14,7 @@ function safeNext(value: string | undefined, locale: Locale): string {
   return `/${locale}`;
 }
 
-export async function signInWithMagicLink(formData: FormData, localeParam = "es"): Promise<{ ok: boolean; error?: string }> {
+export async function signInWithMagicLink(formData: FormData, localeParam = "en"): Promise<{ ok: boolean; error?: string }> {
   const locale = localeOf(localeParam);
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "invalid_email" };
@@ -40,7 +40,7 @@ export async function signInWithOAuth(provider: "google" | "github", localeParam
   redirect(data.url);
 }
 
-export async function signOut(localeParam = "es"): Promise<void> {
+export async function signOut(localeParam = "en"): Promise<void> {
   const locale = localeOf(localeParam);
   const supabase = await createSupabaseServerClient();
   if (supabase) await supabase.auth.signOut();

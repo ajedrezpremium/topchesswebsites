@@ -10,7 +10,13 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient | nul
   const anonKey = getSupabaseAnonKey();
   if (!url || !anonKey) return null;
 
-  const cookieStore = await cookies();
+  let cookieStore;
+  try {
+    cookieStore = await cookies();
+  } catch {
+    // Outside a request scope (unit tests, scripts): no session cookies exist.
+    return null;
+  }
 
   return createServerClient(url, anonKey, {
     cookies: {
