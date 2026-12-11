@@ -184,6 +184,9 @@ This document + README + DECISIONS + final summary.
 - GitHub `main`, Vercel `origin` connected; production `READY`.
 - Public smoke test (sin imprimir credenciales): `/`, `/es`, `/en`, `/gl`, `/es/avatares`; render `Chess websites for Chess lovers`, `TopChessWebsites`, `Top Chess IA`.
 - Production Supabase real has `100` approved verified Founders + `website_sections` + `rank_snapshots`; top ranking starts with Chess.com, Lichess, FIDE, ChessBase, 2700chess, Chess Organizers, Ajedrez Premium, Sparkchess… all `likes_count=0`.
+- Portada tipo 2700chess: hero compacto + podio Top 3 + filtros + tabla completa inmediatamente visible, con medallas 1-3 y variación ▲▼ en pills.
+- Tráfico web informativo (Tranco `8PNVV`, sucesor de Alexa): **49/100** dominios en Top 1M — Reddit #116 (posición por votos #18), Chess.com #763 (posición #1), Lichess #1114 (posición #2). El tráfico **nunca** altera el orden por votos; solo ordena si el usuario elige `sort=traffic`. Sin visitas inventadas: SimilarWeb bloquea scraping y `traffic_visits_monthly` queda `null` hasta tener fuente/API.
+- Botón agente: círculo PRO sin texto visible, tooltip `Top Chess IA`.
 - No se inventa dominio propio; URL usada es `topchesswebsites.vercel.app`, real desplegada. Custom domain queda pendiente.
 
 ---
@@ -286,7 +289,7 @@ Resultados verificados:
 
 - **Typecheck:** PASS.
 - **ESLint:** PASS, 0 errores / 0 warnings.
-- **Vitest:** **27/27** PASS.
+- **Vitest:** **30/30** PASS.
 - **Next.js production build:** PASS.
 - **Supabase local:** Docker + Supabase CLI, migraciones `0001`…`0010` aplicadas.
 - **PgTAP:** **29/29** PASS: schema, **votación no duplicada**, **máximo 10**, remove/add, `likes_count`, **reorder**, `created_at`, `position`, **RLS** anon/owner/admin, snapshots.
@@ -313,7 +316,7 @@ Resultados verificados:
 **Externo / credenciales**
 
 - Branch protection + issues + CI remoto confirmado; repo GitHub público + push **done**.
-- Supabase separado `topchesswebsites` no creado `403`; migraciones `0001`…`0010` aplicadas **aditivamente** al Supabase remoto disponible; policies review + backups.
+- Supabase separado `topchesswebsites` no creado `403`; migraciones `0001`…`0011` aplicadas **aditivamente** al Supabase remoto disponible; policies review + backups.
 - Remote Supabase source project ya no vacío; no `db push` con CLI por `LegacyLinkApiKeysNetworkError` / IPv6; Management API usado para migraciones + seed.
 - Create admin + OAuth apps + SMTP si production magic links; Google + GitHub disabled hasta client id/secret; Supabase callbacks Vercel añadidos sin borrar allowlist.
 - AI keys uploaded; verify current model names + quotas + embeddings remoto + costs.

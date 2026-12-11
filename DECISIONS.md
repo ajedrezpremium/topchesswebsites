@@ -149,3 +149,12 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - `formatPositionChange` `– 0`, `–` sin snapshot.
 - `categorySlug` `analizar-ia`, `ninos`, etc.
 - `Donate/paid` no incluido.
+
+
+## Tráfico web (Tranco)
+
+- Alexa fue descontinuado; se usa Tranco Top 1M (mismo formato CSV rank,domain) como señal de popularidad reproducible.
+- El ranking público sigue ordenado solo por votos; traffic_rank es informativo y solo ordena con sort=traffic explícito.
+- 49/100 Founders en Top 1M en la lista verificada; el resto se muestra sin rango, nunca con visitas inventadas.
+- Botón del agente: círculo PRO sin texto visible, tooltip Top Chess IA; nombre accesible Top Chess IA PRO.
+- Portada tipo 2700chess: hero compacto, podio Top 3, filtros y tabla completa inmediatamente visible.

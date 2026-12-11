@@ -100,8 +100,12 @@ Migraciones incluidas:
 - `0007_seed_categories_sections.sql`.
 - `0008_owner_role.sql`: propietarios obtienen rol `owner`.
 - `0009_agent_persistence.sql`: conversaciones/mensajes agente con RLS por `user_id`.
+- `0010_grants.sql`: grants explícitos de tablas/vistas/funciones.
+- `0011_traffic.sql`: columnas informativas `traffic_*` (Tranco) + vista `ranking` recreada.
 
-**Ranking:** `likes_count DESC`, empate `created_at ASC`, posición `1..N`. La variación ▲▼ compara con snapshot de hace 7 días si existe. Trigger `sync_likes_count`, **no solo frontend**. Realtime se suscribe a `websites` + `likes`.
+**Ranking:** `likes_count DESC`, empate `created_at ASC`, posición `1..N`.
+
+**Tráfico web (informativo):** el orden lo decide el voto popular, nunca el tráfico. Como señal secundaria se muestra el rango de popularidad **Tranco** (sucesor reproducible de Alexa, lista Top 1M) con fuente y fecha (`scripts/update-traffic.ts`, `npm run traffic:update`). Ejemplo real: Reddit Tranco #116 con posición por votos #18; Chess.com Tranco #763 con posición #1. Solo ordena por tráfico si el usuario elige expresamente ese criterio. No se muestran visitas mensuales inventadas; `traffic_visits_monthly` queda vacío sin fuente/API verificable. La variación ▲▼ compara con snapshot de hace 7 días si existe. Trigger `sync_likes_count`, **no solo frontend**. Realtime se suscribe a `websites` + `likes`.
 
 **Estados:** `pending`, `approved`, `rejected`, `spam`, `archived`. `verified` indica verificación de propiedad, no respaldo editorial. Las webs nuevas nacen `pending`, `verified=false`, `likes_count=0`; admin modera. `verified` puede marcarse tras verificación de propiedad.
 

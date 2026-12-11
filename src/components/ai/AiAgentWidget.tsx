@@ -13,7 +13,6 @@ import {
   Minimize2,
   Send,
   Share2,
-  Sparkles,
   Square,
   Trash2,
   Volume2,
@@ -195,9 +194,10 @@ export function AiAgentWidget({ locale, dict }: AiAgentWidgetProps) {
   async function nativeShare() { if (navigator.share) { try { await navigator.share(sharePayload); } catch { /* cancelled */ } } else { await copyText(`${sharePayload.title}\n${sharePayload.text}`); } }
   function clearConversation() { const welcome = { id: "welcome", role: "assistant" as const, content: agent.welcome, provider: CHESS_AI_AGENCY }; setMessages([welcome]); writeStorage(storageKey, [welcome]); setConversationId(""); writeStorage(conversationStorageKey, ""); setPendingConfirmation(null); setActionStatus(""); }
 
-  const proTooltip = `${L.proTooltip} · ${CHESS_AI_AGENCY}`;
-  if (!open) return <button type="button" onClick={() => { setOpen(true); setMinimized(false); }} className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full border bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${agent.title} ${L.pro} · ${proTooltip}`} title={proTooltip} data-testid="agent-pro-toggle"><Sparkles className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">{agent.title}</span><span className="rounded-full bg-background/20 px-2 py-0.5 text-[10px]">{L.pro}</span></button>;
-  if (minimized) return <button type="button" onClick={() => setMinimized(false)} className="fixed bottom-4 right-4 z-50 rounded-full border bg-background px-4 py-3 text-sm shadow-lg" aria-label={`${agent.title} ${L.pro} · ${agent.open}`} title={proTooltip}><Bot className="mr-2 inline h-4 w-4" aria-hidden="true" />{agent.title} <span className="text-xs">{L.pro}</span></button>;
+  const proTooltip = "Top Chess IA";
+  const proBadge = <span className="absolute -right-1 -top-1 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-bold leading-none text-amber-950 shadow ring-1 ring-background" aria-hidden="true">{L.pro}</span>;
+  if (!open) return <button type="button" onClick={() => { setOpen(true); setMinimized(false); }} className="fixed bottom-4 right-4 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full border bg-primary text-primary-foreground shadow-xl transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Top Chess IA ${L.pro}`} title={proTooltip} data-testid="agent-pro-toggle"><Bot className="h-6 w-6" aria-hidden="true" />{proBadge}</button>;
+  if (minimized) return <button type="button" onClick={() => setMinimized(false)} className="fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border bg-background shadow-lg transition hover:scale-105" aria-label={`Top Chess IA ${L.pro}`} title={proTooltip}><Bot className="h-5 w-5" aria-hidden="true" />{proBadge}</button>;
 
   const social = socialUrls();
   return (

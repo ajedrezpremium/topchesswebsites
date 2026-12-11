@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Crown, Sparkles } from "lucide-react";
+import { ArrowRight, Crown, Sparkles, TrendingUp, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FiltersBar } from "@/components/ranking/FiltersBar";
 import { RankingBoard } from "@/components/ranking/RankingBoard";
@@ -9,6 +9,7 @@ import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { fetchRanking, normalizeDirection, normalizeSort } from "@/lib/ranking";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { trafficLabel } from "@/lib/traffic";
 import type { Website } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -118,36 +119,53 @@ export default async function RankingPage({ params, searchParams }: { params: Pr
     <div>
       <section className="relative overflow-hidden border-b">
         <div className="absolute inset-0 chessboard opacity-[0.045]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-4 py-12 md:py-16">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> {dict.hero.kicker}
+        <div className="relative mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 md:py-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border bg-background/80 px-2.5 py-0.5 text-[11px] text-muted-foreground">
+              <Sparkles className="h-3 w-3" aria-hidden="true" /> {dict.hero.kicker}
+            </div>
+            <h1 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">{SITE_TAGLINE}</h1>
+            <p className="mt-1.5 max-w-xl text-sm text-muted-foreground md:text-base">{dict.hero.subtitle}</p>
           </div>
-          <h1 className="max-w-4xl font-serif text-4xl font-semibold leading-tight md:text-6xl">{SITE_TAGLINE}</h1>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{dict.hero.subtitle}</p>
-          <form method="GET" action={`/${locale}`} className="mt-7 flex max-w-2xl flex-col gap-3 sm:flex-row">
-            <input name="q" defaultValue={heroSearch} placeholder={dict.hero.searchPlaceholder} className="h-11 flex-1 rounded-md border bg-background px-3" />
-            <Button type="submit" size="lg" className="gap-2"><Crown className="h-4 w-4" /> {dict.hero.ctaExplore}</Button>
-          </form>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button asChild size="lg" variant="outline"><Link href={`/${locale}/mis-webs/nueva`} className="gap-2">{dict.hero.ctaSubmit}<ArrowRight className="h-4 w-4" /></Link></Button>
-            <Button asChild size="lg" variant="ghost"><Link href={`/${locale}/avatares`}>{dict.nav.avatares}</Link></Button>
+          <div className="flex w-full max-w-xl flex-col gap-2 lg:shrink-0">
+            <form method="GET" action={`/${locale}`} className="flex gap-2">
+              <input name="q" defaultValue={heroSearch} placeholder={dict.hero.searchPlaceholder} className="h-10 min-w-0 flex-1 rounded-md border bg-background px-3 text-sm" />
+              <Button type="submit" className="gap-2"><Crown className="h-4 w-4" /> {dict.hero.ctaExplore}</Button>
+            </form>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline" size="sm"><Link href={`/${locale}/mis-webs/nueva`} className="gap-1.5">{dict.hero.ctaSubmit}<ArrowRight className="h-3.5 w-3.5" /></Link></Button>
+              <Button asChild variant="ghost" size="sm"><Link href={`/${locale}/avatares`}>{dict.nav.avatares}</Link></Button>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-8">
+      <div className="mx-auto max-w-7xl space-y-5 px-4 py-5">
         {!initialResult.configured ? (
           <div className="rounded-lg border border-dashed bg-card p-4 text-sm text-muted-foreground">
             Supabase no está configurado. La demo se renderiza vacía; configura `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y aplica migraciones + seed.
           </div>
         ) : null}
 
-        <section aria-labelledby="top10" className="space-y-4">
-          <div className="flex items-end justify-between gap-4">
-            <div><h2 id="top10" className="font-serif text-2xl font-semibold">{dict.ranking.top10}</h2><p className="text-sm text-muted-foreground">{dict.meta.description}</p></div>
-          </div>
-          {featured.length > 0 ? <RankingBoard locale={locale} dict={dict} initialResult={{ ...initialResult, websites: featured, total: Math.min(10, initialResult.total), hasMore: false }} queryKey={`top-${queryKey}`} params={{ ...paramsForApi, pageSize: "10" }} view="cards" /> : null}
-        </section>
+        {featured.length > 0 ? (
+          <section aria-labelledby="top10" className="grid gap-3 sm:grid-cols-3">
+            <h2 id="top10" className="sr-only">{dict.ranking.top10}</h2>
+            {featured.slice(0, 3).map((website, index) => (
+              <Link key={website.id} href={`/${locale}/websites/${website.id}`} className="group flex items-center gap-3 rounded-xl border bg-card p-3 shadow-sm transition hover:shadow-md">
+                <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${index === 0 ? "bg-amber-400 text-amber-950" : index === 1 ? "bg-slate-300 text-slate-900" : "bg-[#cd7f32] text-white"}`} aria-hidden="true">
+                  <Trophy className="mr-0.5 h-3.5 w-3.5" />{index + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate font-serif font-semibold group-hover:underline">{website.name}</span>
+                  <span className="block text-xs tabular-nums text-muted-foreground">
+                    {website.likes_count} {dict.ranking.likes}
+                    {website.traffic_rank ? <span className="ml-2 inline-flex items-center gap-1"><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale)}</span> : null}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </section>
+        ) : null}
 
         <FiltersBar locale={locale} dict={dict} values={formValues} />
 
