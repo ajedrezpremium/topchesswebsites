@@ -6,10 +6,13 @@
 TopChessWebsites es un directorio votable, trilingüe y agéntico de las mejores webs de ajedrez del mundo. La comunidad vota; el ranking se reordena en vivo de 1 a N. Los propietarios se autentican, suben sus webs reales, añaden logo/categoría/secciones/descripción multi-idioma, verifican propiedad y siguen estadísticas. Un agente permanente inferior derecho, **Top Chess IA**, recomienda, explica, compara, filtra, abrir fichas, inicia altas y prepara votos con confirmación.
 
 Proyecto: **TopChessWebsites**
-Repo público objetivo: `topchesswebsites`
+Repo público: `https://github.com/ajedrezpremium/topchesswebsites`
+Production Vercel: `https://topchesswebsites.vercel.app`
 Lema: **Chess websites for Chess lovers**
 Idioma i18n: `/es`, `/en`, `/gl`
 Coste objetivo: **0 €** en demo gratuita (Vercel Hobby + Supabase Free + proveedores con tier gratuito si el usuario los configura; las funciones externas pueden tener límites del proveedor).
+
+**Production actual:** `https://topchesswebsites.vercel.app/es` · **100** webs Founders verificadas · **0** likes iniciales.
 
 ---
 
@@ -29,7 +32,7 @@ Coste objetivo: **0 €** en demo gratuita (Vercel Hobby + Supabase Free + prove
 ## 2. Instalación local
 
 ```bash
-git clone https://github.com/YOUR_USER/topchesswebsites.git
+git clone https://github.com/ajedrezpremium/topchesswebsites.git
 cd topchesswebsites
 npm install
 cp .env.example .env.local

@@ -175,11 +175,16 @@ This document + README + DECISIONS + final summary.
 
 ## 2. URL demo
 
-**No disponible / no inventada.** No se ha conectado un dominio ni Vercel con credenciales.
+**Production Vercel:** `https://topchesswebsites.vercel.app`
+**Localizada:** `https://topchesswebsites.vercel.app/es`
+**Repo GitHub público:** `https://github.com/ajedrezpremium/topchesswebsites`
+**Vercel project:** `ajedrez-premiums-projects/topchesswebsites`
 
 - Local: `http://localhost:3000/es` after `npm run dev`.
-- Vercel after deployment: `https://YOUR_PROJECT.vercel.app/es`.
-- GitHub after push: `https://github.com/YOUR_USER/topchesswebsites`.
+- GitHub `main`, Vercel `origin` connected; production `READY`.
+- Public smoke test (sin imprimir credenciales): `/`, `/es`, `/en`, `/gl`, `/es/avatares`; render `Chess websites for Chess lovers`, `TopChessWebsites`, `Top Chess IA`.
+- Production Supabase real has `100` approved verified Founders + `website_sections` + `rank_snapshots`; top ranking starts with Chess.com, Lichess, FIDE, ChessBase, 2700chess, Chess Organizers, Ajedrez Premium, Sparkchess… all `likes_count=0`.
+- No se inventa dominio propio; URL usada es `topchesswebsites.vercel.app`, real desplegada. Custom domain queda pendiente.
 
 ---
 
@@ -298,7 +303,8 @@ Resultados verificados:
 - URLs mandatory extras usuario: `Playchess.com` / `Free Internet Chess Server` no verificados en este entorno no se insertan; verified replacements sin inventar. Sí incluidos `Chessbomb`, `Internet Chess Club`, `Sparkchess`, `ChessArena`, `GameKnot`, `Red Hot Pawn`, `ChessWorld.net`, `ItsYourTurn`, `TheChessWorld`, `ChessPro.ru`, `New in Chess`.
 - `Chess Problems` canónica `https://www.chessproblems.org`.
 - No se rellena con webs inventadas.
-- No inserción en Supabase remoto sin credenciales + autorización; local pgTAP no implica seed remoto.
+- Inserción remoto verificada: **100 inserted; 0 skipped existing**; `founders.verified` re-verificación **100/100**.
+- PgTAP verificado local; production Supabase query verificada `100 approved verified`, `website_sections`, `ranking`, `rank_snapshots`.
 
 ---
 
@@ -306,11 +312,12 @@ Resultados verificados:
 
 **Externo / credenciales**
 
-- Crear repo GitHub remoto + push + branch protection + issues.
-- Crear Supabase proyecto + policies review + migration push.
-- Create admin + OAuth apps + SMTP si production magic links.
-- Provision AI keys + verify current model names + quotas + embeddings.
-- Deploy Vercel + domain + env + cron + real demo URL.
+- Branch protection + issues + CI remoto confirmado; repo GitHub público + push **done**.
+- Supabase separado `topchesswebsites` no creado `403`; migraciones `0001`…`0010` aplicadas **aditivamente** al Supabase remoto disponible; policies review + backups.
+- Remote Supabase source project ya no vacío; no `db push` con CLI por `LegacyLinkApiKeysNetworkError` / IPv6; Management API usado para migraciones + seed.
+- Create admin + OAuth apps + SMTP si production magic links; Google + GitHub disabled hasta client id/secret; Supabase callbacks Vercel añadidos sin borrar allowlist.
+- AI keys uploaded; verify current model names + quotas + embeddings remoto + costs.
+- Vercel production + env + cron + real demo URL **done**; custom domain + billing + 2FA pendiente.
 - Legal review + actual operator + contact + jurisdiction + cookie consent if required.
 - Supabase storage scan for SVG if allowed.
 - Backups + monitoring + cost limits.
