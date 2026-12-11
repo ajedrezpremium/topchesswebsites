@@ -1,0 +1,11 @@
+begin;
+select plan(8);
+select has_table('public', 'profiles', 'profiles');
+select has_table('public', 'categories', 'categories');
+select has_table('public', 'sections', 'sections');
+select has_table('public', 'websites', 'websites');
+select has_table('public', 'website_sections', 'website_sections');
+select has_table('public', 'likes', 'likes');
+select has_table('public', 'rank_snapshots', 'rank_snapshots');
+select has_view('public', 'ranking', 'ranking view');
+rollback;
