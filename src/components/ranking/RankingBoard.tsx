@@ -1,0 +1,271 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, ExternalLink, LayoutGrid, TableIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CategoryAvatar } from "@/components/avatar/CategoryAvatar";
+import { SectionIcon } from "@/components/avatar/SectionIcon";
+import { categoryName, sectionName } from "@/lib/categories";
+import type { Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/locales";
+import { formatPositionChange, positionChangeLabel, rankingDescription } from "@/lib/ranking";
+import type { RankingResult, Website } from "@/lib/types";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { LikeButton } from "./LikeButton";
+
+interface RankingBoardProps {
+  locale: Locale;
+  dict: Dictionary;
+  initialResult: RankingResult;
+  queryKey: string;
+  params: Record<string, string>;
+  view?: "table" | "cards";
+}
+
+function websiteCategory(website: Website): string {
+  return website.category_slug ?? "";
+}
+
+function websiteSections(website: Website): string[] {
+  return website.section_slugs ?? website.sections ?? [];
+}
+
+function countryLabel(country: string | null | undefined, locale: Locale): string {
+  if (!country) return "–";
+  try {
+    const display = new Intl.DisplayNames([locale], { type: "region" });
+    return display.of(country) ?? country;
+  } catch {
+    return country;
+  }
+}
+
+function WebsiteLogo({ website, locale, size = 44 }: { website: Website; locale: Locale; size?: number }) {
+  if (website.logo_url) {
+    return <Image src={website.logo_url} alt={`${website.name} logo`} width={size} height={size} className="rounded-md object-contain" />;
+  }
+  return <CategoryAvatar categorySlug={websiteCategory(website)} locale={locale} size={size} />;
+}
+
+function PositionChange({ website }: { website: Website }) {
+  const change = website.position_change;
+  const kind = positionChangeLabel(change);
+  const Icon = kind === "up" ? ArrowUp : kind === "down" ? ArrowDown : undefined;
+  return (
+    <span
+      className={kind === "up" ? "text-emerald-600 dark:text-emerald-400" : kind === "down" ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}
+      title={kind === "new" ? "Sin snapshot de hace 7 días" : `Variación vs. hace 7 días`}
+    >
+      {Icon ? <Icon className="mr-1 inline h-3 w-3" aria-hidden="true" /> : null}
+      {formatPositionChange(change)}
+    </span>
+  );
+}
+
+export function RankingBoard({ locale, dict, initialResult, queryKey, params, view = "table" }: RankingBoardProps) {
+  const [items, setItems] = useState<Website[]>(initialResult.websites);
+  const [total, setTotal] = useState(initialResult.total);
+  const [page, setPage] = useState(initialResult.page);
+  const [hasMore, setHasMore] = useState(initialResult.hasMore);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [mode, setMode] = useState<"table" | "cards">(view);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize with newly rendered server results
+    setItems(initialResult.websites);
+     
+    setTotal(initialResult.total);
+     
+    setPage(initialResult.page);
+     
+    setHasMore(initialResult.hasMore);
+  }, [initialResult, queryKey]);
+
+  const queryString = useMemo(() => {
+    const search = new URLSearchParams(params);
+    search.set("locale", locale);
+    return search.toString();
+  }, [locale, params]);
+
+  const refresh = useCallback(async () => {
+    const response = await fetch(`/api/ranking?${queryString}`);
+    if (!response.ok) return;
+    const result = (await response.json()) as RankingResult;
+    setItems(result.websites);
+    setTotal(result.total);
+    setPage(result.page);
+    setHasMore(result.hasMore);
+  }, [queryString]);
+
+  useEffect(() => {
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
+    const channel = supabase
+      .channel("topchesswebsites-ranking-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "websites" }, () => void refresh())
+      .on("postgres_changes", { event: "*", schema: "public", table: "likes" }, () => void refresh())
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [refresh]);
+
+  async function loadMore() {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const search = new URLSearchParams(queryString);
+      search.set("page", String(page + 1));
+      const response = await fetch(`/api/ranking?${search.toString()}`);
+      if (!response.ok) return;
+      const result = (await response.json()) as RankingResult;
+      setItems((current) => {
+        const seen = new Set(current.map((item) => item.id));
+        return [...current, ...result.websites.filter((item) => !seen.has(item.id))];
+      });
+      setPage(result.page);
+      setHasMore(result.hasMore);
+    } finally {
+      setLoadingMore(false);
+    }
+  }
+
+  const description = (website: Website) => rankingDescription(website, locale);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="text-sm text-muted-foreground">
+          {dict.ranking.showing} {items.length} {dict.ranking.of} {total}
+        </div>
+        <div className="flex gap-2">
+          <Button type="button" variant={mode === "table" ? "default" : "outline"} size="sm" onClick={() => setMode("table")} className="gap-2">
+            <TableIcon className="h-4 w-4" /> {dict.ranking.tableView}
+          </Button>
+          <Button type="button" variant={mode === "cards" ? "default" : "outline"} size="sm" onClick={() => setMode("cards")} className="gap-2">
+            <LayoutGrid className="h-4 w-4" /> {dict.ranking.cardsView}
+          </Button>
+        </div>
+      </div>
+
+      {items.length === 0 ? (
+        <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">{dict.ranking.noResults}</div>
+      ) : mode === "table" ? (
+        <div className="overflow-x-auto rounded-lg border">
+          <table className="w-full min-w-[1100px] text-sm">
+            <thead className="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th className="px-3 py-3">{dict.ranking.position}</th>
+                <th className="px-3 py-3">{dict.ranking.change}</th>
+                <th className="px-3 py-3">{dict.ranking.avatar}</th>
+                <th className="px-3 py-3">{dict.ranking.name}</th>
+                <th className="px-3 py-3">{dict.ranking.url}</th>
+                <th className="px-3 py-3">{dict.ranking.category}</th>
+                <th className="px-3 py-3">{dict.ranking.sections}</th>
+                <th className="px-3 py-3">{dict.ranking.country}</th>
+                <th className="px-3 py-3">{dict.ranking.language}</th>
+                <th className="px-3 py-3">{dict.ranking.description}</th>
+                <th className="px-3 py-3">{dict.ranking.likes}</th>
+                <th className="px-3 py-3">{dict.ranking.createdAt}</th>
+                <th className="px-3 py-3">{dict.ranking.status}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((website, index) => (
+                <tr key={website.id} className="border-t align-top hover:bg-muted/30">
+                  <td className="px-3 py-3 font-serif text-base font-semibold">{website.position ?? index + 1}</td>
+                  <td className="px-3 py-3 text-xs"><PositionChange website={website} /></td>
+                  <td className="px-3 py-3"><WebsiteLogo website={website} locale={locale} /></td>
+                  <td className="px-3 py-3">
+                    <Link href={`/${locale}/websites/${website.id}`} className="font-semibold hover:underline">{website.name}</Link>
+                    {website.is_down ? <Badge variant="destructive" className="ml-2">down</Badge> : null}
+                  </td>
+                  <td className="px-3 py-3">
+                    <a href={website.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-44 items-center gap-1 truncate text-primary hover:underline">
+                      <span className="truncate">{website.domain}</span><ExternalLink className="h-3 w-3 shrink-0" />
+                    </a>
+                  </td>
+                  <td className="px-3 py-3"><Badge variant="secondary">{categoryName(websiteCategory(website), locale)}</Badge></td>
+                  <td className="px-3 py-3">
+                    <div className="flex max-w-48 flex-wrap gap-1">
+                      {websiteSections(website).slice(0, 4).map((slug) => (
+                        <span key={slug} className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs">
+                          <SectionIcon sectionSlug={slug} locale={locale} size={18} />
+                          {sectionName(slug, locale)}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                  <td className="px-3 py-3">{countryLabel(website.country, locale)}</td>
+                  <td className="px-3 py-3">{(website.languages ?? []).join(", ") || "–"}</td>
+                  <td className="max-w-72 px-3 py-3 text-muted-foreground">{description(website).slice(0, 140)}</td>
+                  <td className="px-3 py-3">
+                    <div className="mb-2 font-semibold">{website.likes_count}</div>
+                    <LikeButton websiteId={website.id} locale={locale} dict={dict} compact />
+                  </td>
+                  <td className="px-3 py-3 whitespace-nowrap">{new Date(website.created_at).toLocaleDateString(locale)}</td>
+                  <td className="px-3 py-3">
+                    <Badge variant={website.verified ? "default" : "outline"}>{website.verified ? dict.ranking.verified : dict.ranking.pending}</Badge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((website, index) => (
+            <Card key={website.id} className="flex h-full flex-col">
+              <CardHeader className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <WebsiteLogo website={website} locale={locale} />
+                    <div>
+                      <div className="text-xs text-muted-foreground">#{website.position ?? index + 1} · <PositionChange website={website} /></div>
+                      <CardTitle className="mt-1 font-serif text-lg">
+                        <Link href={`/${locale}/websites/${website.id}`} className="hover:underline">{website.name}</Link>
+                      </CardTitle>
+                    </div>
+                  </div>
+                  <Badge variant={website.verified ? "default" : "outline"}>{website.verified ? dict.ranking.verified : dict.ranking.pending}</Badge>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  <Badge variant="secondary">{categoryName(websiteCategory(website), locale)}</Badge>
+                  {website.country ? <Badge variant="outline">{website.country}</Badge> : null}
+                  {(website.languages ?? []).slice(0, 3).map((lang) => <Badge key={lang} variant="outline">{lang}</Badge>)}
+                </div>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col justify-between gap-4">
+                <p className="text-sm text-muted-foreground">{description(website).slice(0, 180)}</p>
+                <div className="flex flex-wrap gap-1">
+                  {websiteSections(website).slice(0, 5).map((slug) => <span key={slug} className="text-xs text-muted-foreground">{sectionName(slug, locale)}</span>)}
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <a href={website.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
+                    {dict.ranking.visit}<ExternalLink className="h-3 w-3" />
+                  </a>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-semibold">{website.likes_count}</span>
+                    <LikeButton websiteId={website.id} locale={locale} dict={dict} compact />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {hasMore ? (
+        <div className="flex justify-center">
+          <Button type="button" variant="outline" onClick={() => void loadMore()} disabled={loadingMore}>
+            {loadingMore ? dict.ranking.loading : dict.ranking.loadMore}
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
