@@ -159,6 +159,6 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - Alexa fue descontinuado; el mix usa listas Top 1M reproducibles: Tranco, Majestic Million y Cisco Umbrella (descarga libre) + Cloudflare Radar y Open PageRank (API gratuita con clave opcional).
 - Rango compuesto = media geométrica de los rangos disponibles por dominio; el desglose por lista se guarda en `traffic_sources` y la UI muestra n/5.
 - El ranking público sigue ordenado solo por votos; traffic_rank es informativo y solo ordena con sort=traffic explícito.
-- 49/100 Founders en Top 1M en la lista verificada; el resto se muestra sin rango, nunca con visitas inventadas.
+- 56/100 Founders en las listas Top 1M con el mix de 3 listas sin claves (hasta 5 con claves); el resto se muestra sin rango, nunca con visitas inventadas.
 - Botón del agente: círculo PRO sin texto visible, tooltip Top Chess IA; nombre accesible Top Chess IA PRO.
 - Portada tipo 2700chess: hero compacto, podio Top 3, filtros y tabla completa inmediatamente visible.
