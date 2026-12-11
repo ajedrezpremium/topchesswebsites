@@ -12,6 +12,7 @@ insert into public.websites (id,name,url,domain,status,created_at,traffic_rank) 
   ('aaaaaaaa-aaaa-aaaa-aaaa-000000000003','Middle','https://middle-rank.example.com','middle-rank.example.com','approved',now() - interval '2 days',500);
 
 select is((select id::text from public.ranking order by position limit 1), 'aaaaaaaa-aaaa-aaaa-aaaa-000000000002', 'tie breaks by popularity rank asc');
+select is((select position from public.ranking where id = 'aaaaaaaa-aaaa-aaaa-aaaa-000000000002'), 1, 'position starts at 1');
 select is((select position from public.ranking where id = 'aaaaaaaa-aaaa-aaaa-aaaa-000000000001'), 3, 'unranked traffic goes last');
 select is((select count(*) from public.ranking where id in ('aaaaaaaa-aaaa-aaaa-aaaa-000000000001','aaaaaaaa-aaaa-aaaa-aaaa-000000000002','aaaaaaaa-aaaa-aaaa-aaaa-000000000003'))::int, 3, 'all approved listed');
 
