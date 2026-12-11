@@ -257,7 +257,7 @@ export const geminiProvider: AiProvider = {
   isConfigured: () => Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY),
   async chat(request, timeoutMs) {
     const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY ?? "";
-    const model = request.model ?? process.env.GEMINI_MODEL ?? "gemini-2.5-flash-lite";
+    const model = request.model ?? process.env.GEMINI_MODEL ?? "gemini-flash-lite-latest";
     const baseUrl = process.env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com/v1beta";
     const { systemInstruction, contents } = geminiContents(request.messages);
     const body: Record<string, unknown> = {
@@ -329,7 +329,7 @@ function providerModels(provider: AiProvider, request: ChatCompletionRequest): s
   if (request.model) return [request.model];
   if (provider.id === "groq") return unique([...envList("GROQ_MODELS"), process.env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]);
   if (provider.id === "openrouter") return unique([...envList("OPENROUTER_MODELS"), process.env.OPENROUTER_MODEL, "openrouter/free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free", "scaledown/toolcall:free"]);
-  return unique([...envList("GEMINI_MODELS"), process.env.GEMINI_MODEL, "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest"]);
+  return unique([...envList("GEMINI_MODELS"), process.env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest"]);
 }
 
 let requestCounter = 0;
@@ -381,7 +381,7 @@ export async function embedText(text: string): Promise<number[] | null> {
   const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!apiKey || !text.trim()) return null;
   const baseUrl = process.env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com/v1beta";
-  const model = process.env.GEMINI_EMBEDDING_MODEL ?? "text-embedding-004";
+  const model = process.env.GEMINI_EMBEDDING_MODEL ?? "gemini-embedding-001";
   try {
     const data = (await fetchJsonWithTimeout(
       `${baseUrl.replace(/\/$/, "")}/models/${model}:embedContent`,

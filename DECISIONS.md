@@ -13,7 +13,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 
 ## Stack
 
-- Next.js App Router + TypeScript + Tailwind + shadcn/ui (Radix). 
+- Next.js App Router + TypeScript + Tailwind + shadcn/ui (Radix).
 - Supabase Postgres + RLS + Auth + Storage + Realtime + pgvector; no usar Supabase Edge Functions porque Next API routes cubren cron/verificación/AI en V1.
 - Vercel `vercel.json` crons; pg_cron opcional.
 - GitHub Actions CI.
@@ -23,129 +23,129 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 ## i18n
 
 - Rutas `/es`, `/en`, `/gl`; default `/es`; **no** `next-intl`, implementación ligera propia por menos dependencias.
-- `descripción multi-idioma`: `description_i18n` `{es,en,gl}`. Website categories/sections `name_i18n`. 
-- Content legal V1 es/en/gl mínimo; textos admin partial. 
+- `descripción multi-idioma`: `description_i18n` `{es,en,gl}`. Website categories/sections `name_i18n`.
+- Content legal V1 es/en/gl mínimo; textos admin partial.
 - `MAX_LIKES_PER_USER=10`, configurable app env + DB `app_settings`. Realmente el trigger lee DB `app_settings`, no env cliente. Para cambiar DB `app_settings`. `.env` documenta valor.
 
 ## Ranking
 
-- `likes_count DESC`, `created_at ASC`, `name ASC` como tercer determinista. El megaprompt pide empate antigüedad; `name` solo desempate adicional si timestamps idénticos. 
+- `likes_count DESC`, `created_at ASC`, `name ASC` como tercer determinista. El megaprompt pide empate antigüedad; `name` solo desempate adicional si timestamps idénticos.
 - `position` `row_number` no `rank`, empates no comparten posición; orden total.
-- `position_change` `previous_position - current_position`; positivo ▲ subida, negativo ▼ bajada. `position_change=null` si no hay snapshot de hace 7 días. 
-- `position_7d` y `position_change`. `rank_snapshots` uno por web/día. Snapshot diario. 
-- `likes_week`, `likes_month`, `visits_count`. 
-- Filtros permitidos; `sort` whitelist; pagination `page/pageSize`, infinite “Cargar más”. 
-- Realtime actualización re-fetch en cambios `websites`, `likes`. No se actualiza directamente por datos no verificados. 
-- Sort `sections`, `language`, `description`, `url`, `status`, `category`, `country`, `change`, `created_at`, `name`, `likes`, `likes_week`, `position`. 
+- `position_change` `previous_position - current_position`; positivo ▲ subida, negativo ▼ bajada. `position_change=null` si no hay snapshot de hace 7 días.
+- `position_7d` y `position_change`. `rank_snapshots` uno por web/día. Snapshot diario.
+- `likes_week`, `likes_month`, `visits_count`.
+- Filtros permitidos; `sort` whitelist; pagination `page/pageSize`, infinite “Cargar más”.
+- Realtime actualización re-fetch en cambios `websites`, `likes`. No se actualiza directamente por datos no verificados.
+- Sort `sections`, `language`, `description`, `url`, `status`, `category`, `country`, `change`, `created_at`, `name`, `likes`, `likes_week`, `position`.
 
 ## Votación
 
-- Toggle like. Requiere auth. 
-- PK `(user_id,website_id)`. 
-- DB check `check_like_limit`; no depender de frontend. `likes_count` trigger. 
-- `check_like_limit` error `MAX_LIKES_REACHED`, `ALREADY_LIKED`, `RATE_LIMITED`. 
-- Rate limit básico DB `recent_likes >=30/min`; app route rate limit agente. No anti-Sybil completo V1. 
-- Conteo nuevas cuentas / ráfagas básico no convierte en fraude proof; roadmap anti-abuso. 
-- **No permitir auto-like si no verificado**: verified es propiedad, no necesaria para votar web aprobada. 
-- No permitir votar web pending/rejected/spam por RLS + query. 
-- Cuentas nuevas pueden votar si admin aprueba web; no mínimo antigüedad para no romper tests; abuso documentado. 
+- Toggle like. Requiere auth.
+- PK `(user_id,website_id)`.
+- DB check `check_like_limit`; no depender de frontend. `likes_count` trigger.
+- `check_like_limit` error `MAX_LIKES_REACHED`, `ALREADY_LIKED`, `RATE_LIMITED`.
+- Rate limit básico DB `recent_likes >=30/min`; app route rate limit agente. No anti-Sybil completo V1.
+- Conteo nuevas cuentas / ráfagas básico no convierte en fraude proof; roadmap anti-abuso.
+- **No permitir auto-like si no verificado**: verified es propiedad, no necesaria para votar web aprobada.
+- No permitir votar web pending/rejected/spam por RLS + query.
+- Cuentas nuevas pueden votar si admin aprueba web; no mínimo antigüedad para no romper tests; abuso documentado.
 
 ## Websites / verification / moderation
 
-- URL canonical `normalizeUrl`; domain lower + strip `www`; duplicate `domain`. 
-- País ISO 3166-1 alpha-2; languages codes; sanitización. 
-- Logo max 1 MB; PNG/JPEG/WebP/SVG. **Nota seguridad:** SVG puede contener contenido activo según consumidor; revisar/renunciar SVG en producción si no hay sanitización. 
-- Owner insert pending + unverified. Owner no puede self-approve, self-verify, likes_count, owner_id, status. 
-- `protect_website_fields`, `prepare_website_insert`, `reset_verification_on_domain_change`. 
-- Owner `archive`/delete policy V1; app owner form archive not wired, admin archive + DB delete policy. 
-- Admin no auto-creación; `profiles.role='admin'`. 
-- `promote_owner`. 
-- Verification token random 18 bytes. 
-- Verification checks homepage `<meta name="topchesswebsites" content="TOKEN">`, `/.well-known/topchesswebsites.txt`, DNS TXT `_topchesswebsites.domain`. 
-- `verification_method` DB enum permite `meta`, `well-known`, `dns`. Seed admin usa `meta`. 
-- Verification `verified_at`. 
-- URL fetch SSRF guards `assertSafeExternalUrl`, `isPrivateHostname`, timeout. **DNS rebinding / redirect-to-private IP** production hardening pendiente. 
-- Automatic checks best-effort. 
-- `fetchSafeText`, `checkMeta`, `checkWellKnown`, `checkDns`. 
-- Verification failure messages don't reveal token to non-owner; owner panel shows token. 
-- AI suggestions never assert verification. 
+- URL canonical `normalizeUrl`; domain lower + strip `www`; duplicate `domain`.
+- País ISO 3166-1 alpha-2; languages codes; sanitización.
+- Logo max 1 MB; PNG/JPEG/WebP/SVG. **Nota seguridad:** SVG puede contener contenido activo según consumidor; revisar/renunciar SVG en producción si no hay sanitización.
+- Owner insert pending + unverified. Owner no puede self-approve, self-verify, likes_count, owner_id, status.
+- `protect_website_fields`, `prepare_website_insert`, `reset_verification_on_domain_change`.
+- Owner `archive`/delete policy V1; app owner form archive not wired, admin archive + DB delete policy.
+- Admin no auto-creación; `profiles.role='admin'`.
+- `promote_owner`.
+- Verification token random 18 bytes.
+- Verification checks homepage `<meta name="topchesswebsites" content="TOKEN">`, `/.well-known/topchesswebsites.txt`, DNS TXT `_topchesswebsites.domain`.
+- `verification_method` DB enum permite `meta`, `well-known`, `dns`. Seed admin usa `meta`.
+- Verification `verified_at`.
+- URL fetch SSRF guards `assertSafeExternalUrl`, `isPrivateHostname`, timeout. **DNS rebinding / redirect-to-private IP** production hardening pendiente.
+- Automatic checks best-effort.
+- `fetchSafeText`, `checkMeta`, `checkWellKnown`, `checkDns`.
+- Verification failure messages don't reveal token to non-owner; owner panel shows token.
+- AI suggestions never assert verification.
 
 ## AI Agent
 
-- `runAgent`. 
-- Tool schemas. 
-- Confirmation type `like/unlike`. 
-- **No promoción externa**; tools only directory. 
-- **No inventar webs**; `match_embeddings` + `fetchRanking`. 
-- `retrieveRagContext`. 
-- RAG embeddings dimension **768**; `GEMINI_EMBEDDING_MODEL=text-embedding-004`. Other provider embeddings can insert matching vectors. 
-- Groq + OpenRouter + Gemini order by task; timeout + retry + fallback. 
-- Defaults: Groq `llama-3.3-70b-versatile`, OpenRouter `meta-llama/llama-3.3-70b-instruct:free`, Gemini `gemini-2.0-flash`. Provider model names may change; env overrides. 
-- No provider keys → offline agent, clearly `provider=offline-directory`, not claiming external AI. 
-- Secrets/prompts hard guardrails + output `redactSecrets`. 
-- Agent rate limit. 
-- Agent persistence local `localStorage`, DB `agent_*`; `conversationId`. 
-- **Voice:** browser TTS/STT, female/male. No cloud voice cost. 
-- **Card:** expanded/minimized/open + persisted. 
-- **Share:** native + social links + copy. 
-- **Streaming:** SSE `/api/ai/chat/stream`, V1 widget uses `/api/ai/chat`. 
-- `submit_website` action only prepares form; no silent creation. 
-- `like/unlike` action requires explicit confirmation; toggle API rechecks. 
+- `runAgent`.
+- Tool schemas.
+- Confirmation type `like/unlike`.
+- **No promoción externa**; tools only directory.
+- **No inventar webs**; `match_embeddings` + `fetchRanking`.
+- `retrieveRagContext`.
+- RAG embeddings dimension **768**; `GEMINI_EMBEDDING_MODEL=gemini-embedding-001`. Other provider embeddings can insert matching vectors.
+- Groq + OpenRouter + Gemini order by task; timeout + retry + fallback.
+- Defaults verified in this environment: Groq `openai/gpt-oss-120b`, OpenRouter `openrouter/free`, Gemini `gemini-flash-lite-latest`. Free model pools include `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`, OpenRouter `:free`, `gemini-2.5-flash-lite`, etc.; `AI_ROTATION=true`, automatic per-provider/model fallback. Provider model names may change; env overrides.
+- No provider keys → offline agent, clearly `provider=offline-directory`, not claiming external AI.
+- Secrets/prompts hard guardrails + output `redactSecrets`.
+- Agent rate limit.
+- Agent persistence local `localStorage`, DB `agent_*`; `conversationId`.
+- **Voice:** browser TTS/STT, female/male. No cloud voice cost.
+- **Card:** expanded/minimized/open + persisted.
+- **Share:** native + social links + copy.
+- **Streaming:** SSE `/api/ai/chat/stream`, V1 widget uses `/api/ai/chat`.
+- `submit_website` action only prepares form; no silent creation.
+- `like/unlike` action requires explicit confirmation; toggle API rechecks.
 
 ## SEO / legal
 
-- `generateMetadata`, canonical, alternates, OG, Twitter, JSON-LD `ItemList`, `WebSite`, `SearchAction`, `BreadcrumbList`, `WebPage`. 
-- dynamic sitemap + robots. 
-- SEO category pages not built V1; filters use query params. 
-- Lighthouse/AA verification pending. 
-- Legal templates not legal advice. `NEXT_PUBLIC_LEGAL_OPERATOR`, `NEXT_PUBLIC_LEGAL_CONTACT_EMAIL`. 
-- No advertising; essential auth + local preferences; visits hashed session. 
-- `CSP` recommended but not hardcoded because provider/image requirements vary. 
+- `generateMetadata`, canonical, alternates, OG, Twitter, JSON-LD `ItemList`, `WebSite`, `SearchAction`, `BreadcrumbList`, `WebPage`.
+- dynamic sitemap + robots.
+- SEO category pages not built V1; filters use query params.
+- Lighthouse/AA verification pending.
+- Legal templates not legal advice. `NEXT_PUBLIC_LEGAL_OPERATOR`, `NEXT_PUBLIC_LEGAL_CONTACT_EMAIL`.
+- No advertising; essential auth + local preferences; visits hashed session.
+- `CSP` recommended but not hardcoded because provider/image requirements vary.
 
 ## Seed
 
-- `scripts/seed-founders.ts`. 
-- `seed/founders.json`. 
-- `canonicalDomain`, `canonicalUrl`, `truncate140`. 
-- **No invented webs.** Candidate URLs checked; replace rejected. 
-- `verifyUrl` HEAD + GET fallback; timeout; user-agent; reachable statuses. 
-- **ChessMetrics** from megaprompt removed from Founders insert if domain doesn't verify; note README. 
-- `founders.verified.json` generated only with `--write-verified`. 
-- `SEED_SKIP_URL_VERIFICATION` test-only. 
-- No logos invented; `logoUrl=null`. 
-- No verified domain check ownership for Founders; `verified=true` means admin-seeded Founders List per megaprompt, `verification_method='meta'` technical placeholder; `verified_at`. Future improvement separate `verified_source`. 
-- Seed `owner_id=null`. 
-- `created_at` default now; Founders verified admin votes 0. 
-- `description_i18n` es/en ≤140; not full editorial claims. 
+- `scripts/seed-founders.ts`.
+- `seed/founders.json`.
+- `canonicalDomain`, `canonicalUrl`, `truncate140`.
+- **No invented webs.** Candidate URLs checked; replace rejected.
+- `verifyUrl` HEAD + GET fallback; timeout; user-agent; reachable statuses.
+- **ChessMetrics** from megaprompt removed from Founders insert if domain doesn't verify; note README.
+- `founders.verified.json` generated only with `--write-verified`.
+- `SEED_SKIP_URL_VERIFICATION` test-only.
+- No logos invented; `logoUrl=null`.
+- No verified domain check ownership for Founders; `verified=true` means admin-seeded Founders List per megaprompt, `verification_method='meta'` technical placeholder; `verified_at`. Future improvement separate `verified_source`.
+- Seed `owner_id=null`.
+- `created_at` default now; Founders verified admin votes 0.
+- `description_i18n` es/en ≤140; not full editorial claims.
 
 ## Cron / visits / stats
 
-- `recordVisit`. 
-- `session_hash`, referrer, locale, country. 
-- `snapshot_rankings`. 
-- `check-links`. 
-- `CRON_SECRET`. 
-- Vercel Hobby schedule `daily`. 
-- `last_checked_at`, `is_down`, `last_http_status`. 
-- `moderation_log`. 
+- `recordVisit`.
+- `session_hash`, referrer, locale, country.
+- `snapshot_rankings`.
+- `check-links`.
+- `CRON_SECRET`.
+- Vercel Hobby schedule `daily`.
+- `last_checked_at`, `is_down`, `last_http_status`.
+- `moderation_log`.
 
 ## Git / repo
 
-- Repo intended `topchesswebsites`. 
-- Atomic commits locally if `git` available; no remote push. 
-- `.env*` ignored except `.env.example`; no secrets in commit. 
-- `DECISIONS.md`, `docs/final-report.md`, `AGENTS.md` scaffold. 
+- Repo intended `topchesswebsites`.
+- Atomic commits locally if `git` available; no remote push.
+- `.env*` ignored except `.env.example`; no secrets in commit.
+- `DECISIONS.md`, `docs/final-report.md`, `AGENTS.md` scaffold.
 
 ## Ambigüedades resueltas
 
-- `visitor` no tiene profile; `user` auth no voto + no web; `owner` auto-promote; `admin` manual. 
-- `pending` web oculta pública pero propietario puede ver; `verified` no equivale `approved`. 
-- `novedades` = created_at últimos 7 días. 
-- `más votadas esta semana` = `likes_week`, likes activos creados últimos 7 días; no tracking histórico de unlike si like posteriormente retirado. 
-- `visits` contador total, no uniques; session_hash disponible para uniques. 
-- `logo` por defecto avatar categoría. 
-- `YottaChess` canonical check; replazos documentados si URL no verifica. 
-- Locale `gl` voz `gl-ES`, fallback voces. 
-- `formatPositionChange` `– 0`, `–` sin snapshot. 
-- `categorySlug` `analizar-ia`, `ninos`, etc. 
-- `Donate/paid` no incluido. 
+- `visitor` no tiene profile; `user` auth no voto + no web; `owner` auto-promote; `admin` manual.
+- `pending` web oculta pública pero propietario puede ver; `verified` no equivale `approved`.
+- `novedades` = created_at últimos 7 días.
+- `más votadas esta semana` = `likes_week`, likes activos creados últimos 7 días; no tracking histórico de unlike si like posteriormente retirado.
+- `visits` contador total, no uniques; session_hash disponible para uniques.
+- `logo` por defecto avatar categoría.
+- `YottaChess` canonical check; replazos documentados si URL no verifica.
+- Locale `gl` voz `gl-ES`, fallback voces.
+- `formatPositionChange` `– 0`, `–` sin snapshot.
+- `categorySlug` `analizar-ia`, `ninos`, etc.
+- `Donate/paid` no incluido.

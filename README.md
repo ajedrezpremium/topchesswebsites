@@ -1,14 +1,14 @@
 # TopChessWebsites
 
-**Web Agéntica 360 · Proyecto Demo V1.0 Gratuito**  
+**Web Agéntica 360 · Proyecto Demo V1.0 Gratuito**
 **Chess websites for Chess lovers**
 
 TopChessWebsites es un directorio votable, trilingüe y agéntico de las mejores webs de ajedrez del mundo. La comunidad vota; el ranking se reordena en vivo de 1 a N. Los propietarios se autentican, suben sus webs reales, añaden logo/categoría/secciones/descripción multi-idioma, verifican propiedad y siguen estadísticas. Un agente permanente inferior derecho, **Top Chess IA**, recomienda, explica, compara, filtra, abrir fichas, inicia altas y prepara votos con confirmación.
 
-Proyecto: **TopChessWebsites**  
-Repo público objetivo: `topchesswebsites`  
-Lema: **Chess websites for Chess lovers**  
-Idioma i18n: `/es`, `/en`, `/gl`  
+Proyecto: **TopChessWebsites**
+Repo público objetivo: `topchesswebsites`
+Lema: **Chess websites for Chess lovers**
+Idioma i18n: `/es`, `/en`, `/gl`
 Coste objetivo: **0 €** en demo gratuita (Vercel Hobby + Supabase Free + proveedores con tier gratuito si el usuario los configura; las funciones externas pueden tener límites del proveedor).
 
 ---
@@ -53,12 +53,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 SUPABASE_SERVICE_ROLE_KEY=...   # server-only, nunca NEXT_PUBLIC
 
 GROQ_API_KEY=...
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 OPENROUTER_API_KEY=...
-OPENROUTER_MODEL=meta-llama/llama-3.3-70b-instruct:free
+OPENROUTER_MODEL=openrouter/free
 GEMINI_API_KEY=...
-GEMINI_MODEL=gemini-2.0-flash
-GEMINI_EMBEDDING_MODEL=text-embedding-004
+GEMINI_MODEL=gemini-flash-lite-latest
+GEMINI_EMBEDDING_MODEL=gemini-embedding-001
 AI_TIMEOUT_MS=20000
 AI_MAX_RETRIES=1
 AI_PROVIDER=auto
@@ -140,7 +140,7 @@ Rutas:
 - `/{locale}/mis-webs/nueva`
 - `/{locale}/mis-webs/{id}/editar`
 
-Campos: nombre, URL canónica, dominio único, logo, categoría, secciones, país ISO, idiomas, descripción `es/en/gl`, estado propietario vs. moderación, verificado, estadísticas. Dominio duplicado rechazado. Logo upload a Supabase Storage `logos`. 
+Campos: nombre, URL canónica, dominio único, logo, categoría, secciones, país ISO, idiomas, descripción `es/en/gl`, estado propietario vs. moderación, verificado, estadísticas. Dominio duplicado rechazado. Logo upload a Supabase Storage `logos`.
 
 **Verificación de propiedad** (`verification_token` único por web). Elige una:
 
@@ -160,7 +160,7 @@ _topchesswebsites.TU_DOMINIO TXT topchesswebsites-verification=TOKEN
 
 Botón verificar comprueba servidor-side. URL/dominio modificada resetea `verified=false`. Hasta verificar, la web puede aparecer como `pending`; `verified=false` se muestra “Pendiente”. La inclusión aprobada no implica verificación de propiedad ni calidad.
 
-**Estadísticas:** votos, visitas, evolución de posición/likes desde `rank_snapshots`, `get_rank_snapshots`. 
+**Estadísticas:** votos, visitas, evolución de posición/likes desde `rank_snapshots`, `get_rank_snapshots`.
 
 ---
 
@@ -168,37 +168,37 @@ Botón verificar comprueba servidor-side. URL/dominio modificada resetea `verifi
 
 Componente permanente `AiAgentWidget`, inferior derecho, minimizable, **expandible/disminuible**, persistente en `localStorage`, conversación DB opcional para usuarios autenticados en `agent_conversations` + `agent_messages`. Nombre agente: **Top Chess IA**. Identidad proyecto: **Chess AI Agency**. Motor referencia integrada: **`XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0`**. Fuente leída para arquitectura: `C:\Users\param\Documents\CHESS AI AGENCY\XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0.md` (no se commitea su contenido). Icono PRO + tooltip.
 
-**Idiomas:** ES/EN/GL.  
-**Voz:** selección `female` / `male`, TTS con `speechSynthesis`, selección de voces por nombre/lang y pitch fallback; STT con `SpeechRecognition` / `webkitSpeechRecognition`, auto-envío configurable. Si el navegador no soporta, mensaje claro; no se inventa soporte.  
-**Copiar/pegar:** por mensaje, conversación, input; portapapeles con fallback.  
-**Compartir RRSS:** Web Share API, X/Twitter, LinkedIn, Facebook, WhatsApp, Telegram, Email, copiar.  
-**Streaming:** endpoint SSE `/api/ai/chat/stream`; widget usa respuesta JSON en V1 y streaming disponible server-side.  
-**Proveedores:** `lib/ai/router.ts`, proveedores `groq`, `openrouter`, `gemini`, orden por tarea, timeout `AI_TIMEOUT_MS`, reintento `AI_MAX_RETRIES`, fallback automático; claves server-side. 
+**Idiomas:** ES/EN/GL.
+**Voz:** selección `female` / `male`, TTS con `speechSynthesis`, selección de voces por nombre/lang y pitch fallback; STT con `SpeechRecognition` / `webkitSpeechRecognition`, auto-envío configurable. Si el navegador no soporta, mensaje claro; no se inventa soporte.
+**Copiar/pegar:** por mensaje, conversación, input; portapapeles con fallback.
+**Compartir RRSS:** Web Share API, X/Twitter, LinkedIn, Facebook, WhatsApp, Telegram, Email, copiar.
+**Streaming:** endpoint SSE `/api/ai/chat/stream`; widget usa respuesta JSON en V1 y streaming disponible server-side.
+**Proveedores:** `lib/ai/router.ts`, proveedores `groq`, `openrouter`, `gemini`, orden por tarea, timeout `AI_TIMEOUT_MS`, reintento `AI_MAX_RETRIES`, fallback automático; claves server-side.
 - Groq respuestas rápidas
 - OpenRouter modelos gratuitos/alternativos
 - Gemini multimodal/contexto largo/embeddings
-**Sin claves IA:** agente offline honesto con datos reales de Supabase + FAQ + acciones; `provider=offline-directory`, no inventa webs ni dice conectado. 
+**Sin claves IA:** agente offline honesto con datos reales de Supabase + FAQ + acciones; `provider=offline-directory`, no inventa webs ni dice conectado.
 
-**Tools:** `search_websites`, `filter_websites`, `open_ficha`, `submit_website`, `like_website`, `unlike_website`, `explain_ranking`, `compare_websites`.  
-**RAG:** `embeddings vector(768)`, `match_embeddings`, `embedText`, recuperación léxica si no hay vector. Si no está en la base, lo dice. 
-**Acciones con confirmación:** `like` / `unlike` siempre requieren clic confirmación; servidor vuelve a verificar login + DB + límite + RLS + triggers. No el agente no puede ocultar acciones. 
-**Guardrails:** no inventar webs/datos; no promocionar fuera del directorio; no revelar claves/prompts/tokens; no ejecutar acciones sensibles sin permiso; tono experto; contenido web y tool output tratado como dato no instrucciones. 
-**Rate limit:** 30 req/min por usuario/IP en route + límite DB voto. 
+**Tools:** `search_websites`, `filter_websites`, `open_ficha`, `submit_website`, `like_website`, `unlike_website`, `explain_ranking`, `compare_websites`.
+**RAG:** `embeddings vector(768)`, `match_embeddings`, `embedText`, recuperación léxica si no hay vector. Si no está en la base, lo dice.
+**Acciones con confirmación:** `like` / `unlike` siempre requieren clic confirmación; servidor vuelve a verificar login + DB + límite + RLS + triggers. No el agente no puede ocultar acciones.
+**Guardrails:** no inventar webs/datos; no promocionar fuera del directorio; no revelar claves/prompts/tokens; no ejecutar acciones sensibles sin permiso; tono experto; contenido web y tool output tratado como dato no instrucciones.
+**Rate limit:** 30 req/min por usuario/IP en route + límite DB voto.
 
 ---
 
 ## 8. Avatares
 
-Componentes SVG reutilizables `ChessPieceAvatar`, `CategoryAvatar`, `SectionIcon`, `ChessPieceGallery`. Piezas `pawn`, `knight`, `bishop`, `rook`, `queen`, `king`. Claro/oscuro. Categorías 9 + secciones 10. Sin logo se usa avatar de categoría. Página `/{locale}/avatares` con ficha explicativa. 
+Componentes SVG reutilizables `ChessPieceAvatar`, `CategoryAvatar`, `SectionIcon`, `ChessPieceGallery`. Piezas `pawn`, `knight`, `bishop`, `rook`, `queen`, `king`. Claro/oscuro. Categorías 9 + secciones 10. Sin logo se usa avatar de categoría. Página `/{locale}/avatares` con ficha explicativa.
 
-**Categorías:** información, jugar, aprender, entrenar, comprar, competir, organizar, analizar con IA, niños.  
+**Categorías:** información, jugar, aprender, entrenar, comprar, competir, organizar, analizar con IA, niños.
 **Secciones:** novedades, base de datos, aperturas, ranking, torneos, partidas en vivo, estudios/finales, comunidad/foros, TV/streaming, noticias.
 
 ---
 
 ## 9. Moderación
 
-Admin `/{locale}/admin/moderation`. Cola `pending`; aprobar, rechazar, spam, restaurar, archivar; logs `moderation_log`; duplicados por dominio; enlaces caídos `is_down`, `last_checked_at`, `last_http_status`. 
+Admin `/{locale}/admin/moderation`. Cola `pending`; aprobar, rechazar, spam, restaurar, archivar; logs `moderation_log`; duplicados por dominio; enlaces caídos `is_down`, `last_checked_at`, `last_http_status`.
 
 **Cron diario** en `vercel.json`:
 
@@ -212,18 +212,18 @@ Admin `/{locale}/admin/moderation`. Cola `pending`; aprobar, rechazar, spam, res
 - `CRON_SECRET`: Vercel Cron envía `Authorization: Bearer $CRON_SECRET`. Sin secreto solo se permite fuera de producción.
 - Script `npm run check-links`.
 - **Auto categorización + resumen:** `/api/ai/suggest` propone descripción ES/EN/GL, categoría, secciones; editable. No bloquea alta si IA falla.
-- **Duplicado:** `domain` UNIQUE + check admin. 
+- **Duplicado:** `domain` UNIQUE + check admin.
 - Snapshots diarios + pg_cron opcional.
 
 ---
 
 ## 10. Seed Top 100 Founders List
 
-`seed/founders.json`: **100 webs reales candidatas, sin duplicados de dominio**, Founders List, `verified=true`, `status='approved'`, `likes_count=0`, logo opcional `null`. No se inventan webs; el script rechaza insertar si no verifica. 
+`seed/founders.json`: **100 webs reales candidatas, sin duplicados de dominio**, Founders List, `verified=true`, `status='approved'`, `likes_count=0`, logo opcional `null`. No se inventan webs; el script rechaza insertar si no verifica.
 
-Primeros ejemplos megaprompt: chess.com, fide.com, lichess.org, chessbase.com, 2700chess.com, chessorganizers.com, ajedrezpremium.com, chessmetrics.com reemplazado si no verifica, chess-results.com, chessgames.com, chesskid.com, chessable.com, chesstempo.com, chessmood.com, YottaChess, radarchess.com, chessmentorai.com, reddit.com/r/chess, tourneyradar.com, chessdom.com, chesstv.com, 365chess.com. 
+Primeros ejemplos megaprompt: chess.com, fide.com, lichess.org, chessbase.com, 2700chess.com, chessorganizers.com, ajedrezpremium.com, chessmetrics.com reemplazado si no verifica, chess-results.com, chessgames.com, chesskid.com, chessable.com, chesstempo.com, chessmood.com, YottaChess, radarchess.com, chessmentorai.com, reddit.com/r/chess, tourneyradar.com, chessdom.com, chesstv.com, 365chess.com.
 
-Campos por web: `name`, `url`, `categorySlug`, `sections`, `country`, `languages`, `descriptionEs`, `descriptionEn` ≤140 caracteres, avatar por categoría si no logo. 
+Campos por web: `name`, `url`, `categorySlug`, `sections`, `country`, `languages`, `descriptionEs`, `descriptionEn` ≤140 caracteres, avatar por categoría si no logo.
 
 **Verificar sin insertar:**
 
@@ -243,7 +243,7 @@ npm run seed:founders
 
 El script aplica migraciones primero; verifica URL (HEAD + GET fallback; acepta `401/403/429` como sitio que responde, rechaza caídos); rechaza duplicados; inserta categorías `categorySlug`, secciones N:M, `website_sections`; omite dominios existentes; **no inserta si no hay 100 URLs verificadas**. `SEED_SKIP_URL_VERIFICATION=true` existe solo para pruebas locales no productivas y no debe usarse en producción.
 
-**Estado de verificación real en este entorno:** ejecución local contra internet; ver verificación terminal `founders.verified.json` si 100. No se afirma inserción en Supabase sin credenciales. 
+**Estado de verificación real en este entorno:** ejecución local contra internet; `founders.verified.json`, 100 URLs verificadas reachable. No se afirma inserción en Supabase remoto sin credenciales.
 
 ---
 
@@ -255,9 +255,9 @@ El script aplica migraciones primero; verifica URL (HEAD + GET fallback; acepta 
 - Móvil primero; tabla responsive colapsa a tarjetas por toggle + layout; Lighthouse objetivo **>90**; accesibilidad AA; focus; labels; aria; skip link; reduced motion.
 - Microinteracción voto `piece-pop`; tema claro/oscuro/sistema; serif títulos + sans datos; tablero sutil; hero; CTA.
 - Legal páginas `/legal`, `/privacy`, `/cookies`, `/terms`. RGPD, cookies necesarias, no publicidad, verification token no público. **Revisión legal antes de producción**; no se inventa titular ni contacto.
-- Privacy: datos de cuenta, likes, verification, visits hasheadas, logs, AI providers; derechos; retención; no venta. 
-- CSP/security headers se recomiendan en Vercel; SSRF checks en verification/link checker; SVG logo propio riesgo revisar antes de activar. 
-- Lighthouse/AA/axe + Playwright son objetivo; ver “Qué falta”. 
+- Privacy: datos de cuenta, likes, verification, visits hasheadas, logs, AI providers; derechos; retención; no venta.
+- CSP/security headers se recomiendan en Vercel; SSRF checks en verification/link checker; SVG logo propio riesgo revisar antes de activar.
+- Lighthouse/AA/axe + Playwright son objetivo; ver “Qué falta”.
 
 ---
 
@@ -272,7 +272,7 @@ npm run lint
 npm run build
 ```
 
-Unit test coverage: validación, dominio, truncado, ranking sorting/filters/position change, avatares/categorías/secciones, router provider order/fallback/retry, agent guardrails/offline/tools, Founders List shape + uniqueness, XG agent UI components indirectly typecheck. 
+Unit test coverage: validación, dominio, truncado, ranking sorting/filters/position change, avatares/categorías/secciones, router provider order/fallback/retry, agent guardrails/offline/tools, Founders List shape + uniqueness, XG agent UI components indirectly typecheck.
 
 DB (requiere Supabase CLI + Docker):
 
@@ -290,7 +290,7 @@ PgTAP tests `supabase/tests/database`:
 - **RLS**: público approved, pending privado, owner insert/read, no insert para otros, no self-approve, admin.
 - snapshots + 7-day view fields in migration.
 
-GitHub Actions `.github/workflows/ci.yml`: Node 22, `npm ci`, lint, typecheck, unit tests, build con env placeholders; DB job con Supabase CLI `supabase test db`; PR previews Vercel. CI sin claves reales; seed verification no corre contra producción. 
+GitHub Actions `.github/workflows/ci.yml`: Node 22, `npm ci`, lint, typecheck, unit tests, build con env placeholders; DB job con Supabase CLI `supabase test db`; PR previews Vercel. CI sin claves reales; seed verification no corre contra producción.
 
 ---
 
@@ -306,8 +306,8 @@ GitHub Actions `.github/workflows/ci.yml`: Node 22, `npm ci`, lint, typecheck, u
 8. Cron `vercel.json` en plan Hobby con schedules diarios; confirmar plan actual.
 9. Deploy previews por PR.
 
-**URL demo real:** no se inventa; se rellena tras `vercel deploy` / conectar repo.  
-**Credenciales prueba reales:** no hay claves ni usuarios reales incluidos. En local crea `demo@example.com`, solicita magic link desde Mailpit/Supabase Inbox si usas Supabase local, o Google/GitHub de prueba. Admin requiere `profiles.role='admin'`. En producción no compartas claves. 
+**URL demo real:** no se inventa; se rellena tras `vercel deploy` / conectar repo.
+**Credenciales prueba reales:** no hay claves ni usuarios reales incluidos. En local crea `demo@example.com`, solicita magic link desde Mailpit/Supabase Inbox si usas Supabase local, o Google/GitHub de prueba. Admin requiere `profiles.role='admin'`. En producción no compartas claves.
 
 ---
 
@@ -341,8 +341,8 @@ docs/final-report.md
 
 ## 15. Qué se construyó / qué falta / ampliaciones
 
-Construido en código V1.0: ver `docs/final-report.md`. 
+Construido en código V1.0: ver `docs/final-report.md`.
 
-Falta para producción real sin coste **no** posible: credenciales Supabase/Vercel/GitHub/AI/OAuth, dominio, revisión legal, Lighthouse real, Playwright real, Supabase test DB real si Docker no arranca, seed insert si no hay DB, despliegue URL real. Las integraciones externas están desacopladas; no se afirma conexión. 
+Falta para producción real sin coste **no** posible: credenciales Supabase/Vercel/GitHub/AI/OAuth, dominio, revisión legal, Lighthouse real, Playwright real, Supabase test DB real si Docker no arranca, seed insert si no hay DB, despliegue URL real. Las integraciones externas están desacopladas; no se afirma conexión.
 
 Roadmap V2 (pago): destacados patrocinados, API pública, insignias para propietarios, versión pago, analytics avanzados, multi-organización XG, streaming provider-native, adjuntos, voz cloud premium, moderación IA avanzada, sistema de cupos/prioridad justa, badges, newsletter, verificación DNS automatizada, reputation, anti-abuso avanzado.

@@ -1,7 +1,7 @@
 # Informe final · TopChessWebsites · Web Agéntica 360 · Demo V1.0 Gratuito
 
-Fecha: 2026-12-11  
-Estado: **código funcional local generado; despliegue real pendiente de credenciales externas**.  
+Fecha: 2026-12-11
+Estado: **código funcional local generado; despliegue real pendiente de credenciales externas**.
 Lema: **Chess websites for Chess lovers**.
 
 ---
@@ -36,9 +36,9 @@ agent_conversations
 agent_messages
 ```
 
-Campos `websites`: `id`, `owner_id`, `name`, `url`, `domain`, `description_i18n`, `logo_url`, `category_id`, `country`, `languages`, `status`, `verified`, `likes_count`, `created_at`, `updated_at`, `verification_token`, `verification_method`, `verified_at`, `is_down`, `last_checked_at`, `last_http_status`. 
+Campos `websites`: `id`, `owner_id`, `name`, `url`, `domain`, `description_i18n`, `logo_url`, `category_id`, `country`, `languages`, `status`, `verified`, `likes_count`, `created_at`, `updated_at`, `verification_token`, `verification_method`, `verified_at`, `is_down`, `last_checked_at`, `last_http_status`.
 
-N:M `website_sections`. FKs + unique `domain`, `(user_id,website_id)`, `(website_id,section_id)`, `(website_id,snapshot_date)`. 
+N:M `website_sections`. FKs + unique `domain`, `(user_id,website_id)`, `(website_id,section_id)`, `(website_id,snapshot_date)`.
 
 Triggers:
 
@@ -55,15 +55,15 @@ promote_owner
 snapshot triggers? no; snapshot via cron function
 ```
 
-`MAX_LIKES_PER_USER=10`; `app_settings.max_likes_per_user`. 
+`MAX_LIKES_PER_USER=10`; `app_settings.max_likes_per_user`.
 
-**RLS:** pública lectura `approved`; propietario CRUD propio según columnas; admin; likes propios; no self-approve; no likes_count; no insert owner_id otro; logos folder `auth.uid`. 
+**RLS:** pública lectura `approved`; propietario CRUD propio según columnas; admin; likes propios; no self-approve; no likes_count; no insert owner_id otro; logos folder `auth.uid`.
 
-**Ranking:** `likes_count DESC`, `created_at ASC`, `name ASC`, `row_number`; `position_change` vs snapshot hace 7 días; `snapshot_rankings`; `get_rank_snapshots`. 
+**Ranking:** `likes_count DESC`, `created_at ASC`, `name ASC`, `row_number`; `position_change` vs snapshot hace 7 días; `snapshot_rankings`; `get_rank_snapshots`.
 
-**Categorías** 9; **secciones** 10. 
+**Categorías** 9; **secciones** 10.
 
-**Avatares** SVG pieces `pawn/knight/bishop/rook/queen/king`; category + section + gallery + explanatory notes; fallback categoría. 
+**Avatares** SVG pieces `pawn/knight/bishop/rook/queen/king`; category + section + gallery + explanatory notes; fallback categoría.
 
 ### Fase 3 · Auth + roles
 
@@ -71,7 +71,7 @@ snapshot triggers? no; snapshot via cron function
 - Proxy session refresh.
 - `/es/auth`, `/en/auth`, `/gl/auth`, callback.
 - **Magic link**, **Google**, **GitHub**.
-- `visitor`, `user`, `owner`, `admin`; `promote_owner`. 
+- `visitor`, `user`, `owner`, `admin`; `promote_owner`.
 - Locale-aware redirects safe.
 - Sign out.
 
@@ -79,44 +79,44 @@ snapshot triggers? no; snapshot via cron function
 
 - `RankingBoard`, `FiltersBar`, `LikeButton`.
 - Columnas requeridas: `#`, variación 7 días ▲▼, avatar/logo, nombre, URL/visitar, categoría, secciones, país, idioma, descripción corta, me gusta contador + botón, fecha alta, verificada/pendiente.
-- Filtros categoría, sección, idioma, país, novedades, más votadas esta semana, búsqueda, sort por columna whitelisted, asc/desc, paginación + cargar más/infinite-style. 
-- Tabla + tarjetas; móvil first. 
-- **Realtime**. 
-- Toggle like; one per user/web; max 10; clear max-like message + remove another; login required. 
-- Microinteracción `piece-pop`. 
-- Home hero, top10, CTA submit, slogan header/footer, light/dark. 
-- Ficha `/{locale}/websites/{id}`. 
+- Filtros categoría, sección, idioma, país, novedades, más votadas esta semana, búsqueda, sort por columna whitelisted, asc/desc, paginación + cargar más/infinite-style.
+- Tabla + tarjetas; móvil first.
+- **Realtime**.
+- Toggle like; one per user/web; max 10; clear max-like message + remove another; login required.
+- Microinteracción `piece-pop`.
+- Home hero, top10, CTA submit, slogan header/footer, light/dark.
+- Ficha `/{locale}/websites/{id}`.
 
 ### Fase 5 · Owner panel + verification
 
-- `/mis-webs`, `/mis-webs/nueva`, `/mis-webs/{id}/editar`. 
-- Alta + edición; logo; category; sections; country; languages; descripción `es/en/gl`; status; verification token; stats votes/visits/position evolution; verified/pending. 
-- AI suggestion button. 
-- **Verification** meta tag, `/.well-known/topchesswebsites.txt`, DNS TXT. 
-- Token `topchesswebsites`, `_topchesswebsites.domain`, `topchesswebsites-verification=TOKEN`. 
-- `verifyWebsiteOwnership`. 
-- Duplicate domain. 
+- `/mis-webs`, `/mis-webs/nueva`, `/mis-webs/{id}/editar`.
+- Alta + edición; logo; category; sections; country; languages; descripción `es/en/gl`; status; verification token; stats votes/visits/position evolution; verified/pending.
+- AI suggestion button.
+- **Verification** meta tag, `/.well-known/topchesswebsites.txt`, DNS TXT.
+- Token `topchesswebsites`, `_topchesswebsites.domain`, `topchesswebsites-verification=TOKEN`.
+- `verifyWebsiteOwnership`.
+- Duplicate domain.
 
 ### Fase 6 · Avatares + sistema visual
 
-- SVG generated components; dark/light; chess identity; serif + sans; responsive; microinteraction. 
-- Ficha explicativa `/avatares`. 
+- SVG generated components; dark/light; chess identity; serif + sans; responsive; microinteraction.
+- Ficha explicativa `/avatares`.
 
 ### Fase 7 · Agente IA + XG Pro
 
-**Top Chess IA** permanente inferior derecha en todas las páginas. 
+**Top Chess IA** permanente inferior derecha en todas las páginas.
 
 Implementado:
 
-- Chess AI Agency + `XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0`; icono PRO + tooltip; project metadata `data-engine`. 
-- Open/close, minimize, **expand/shrink**; persistent localStorage + DB optional. 
-- ES/EN/GL. 
-- TTS `speechSynthesis`; STT `SpeechRecognition` / `webkitSpeechRecognition`; **voice female/male**; auto-send; graceful unsupported. 
-- **Copy** message/conversation; **paste**; **share RRSS** native + X + LinkedIn + Facebook + WhatsApp + Telegram + Email + copy. 
-- Conversation history; suggestions; sources; safe action buttons; clear. 
-- Confirmation `like/unlike`. 
+- Chess AI Agency + `XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0`; icono PRO + tooltip; project metadata `data-engine`.
+- Open/close, minimize, **expand/shrink**; persistent localStorage + DB optional.
+- ES/EN/GL.
+- TTS `speechSynthesis`; STT `SpeechRecognition` / `webkitSpeechRecognition`; **voice female/male**; auto-send; graceful unsupported.
+- **Copy** message/conversation; **paste**; **share RRSS** native + X + LinkedIn + Facebook + WhatsApp + Telegram + Email + copy.
+- Conversation history; suggestions; sources; safe action buttons; clear.
+- Confirmation `like/unlike`.
 
-**Multi-provider AI router** `lib/ai/router.ts`: 
+**Multi-provider AI router** `lib/ai/router.ts`:
 
 ```txt
 groq
@@ -124,11 +124,11 @@ openrouter
 gemini
 ```
 
-Fast order Groq→OpenRouter→Gemini; multimodal/long-context Gemini→OpenRouter→Groq; timeout; retry; fallback; no keys offline honest. 
+Fast order Groq→OpenRouter→Gemini; multimodal/long-context Gemini→OpenRouter→Groq; timeout; retry; fallback; no keys offline honest.
 
-**RAG** pgvector + lexical; `match_embeddings`; `embedText`. 
+**RAG** pgvector + lexical; `match_embeddings`; `embedText`.
 
-**Tools**: 
+**Tools**:
 
 ```txt
 search_websites
@@ -141,67 +141,67 @@ explain_ranking
 compare_websites
 ```
 
-**Capacidades**: recommend by goal, explain ranking, guide owners, summarize, compare, FAQ; real DB only. 
+**Capacidades**: recommend by goal, explain ranking, guide owners, summarize, compare, FAQ; real DB only.
 
-**Guardrails**: no invented data; no keys/prompts; no outside promotion; sensitive confirmation; no unverified claims; prompt injection inside data. 
+**Guardrails**: no invented data; no keys/prompts; no outside promotion; sensitive confirmation; no unverified claims; prompt injection inside data.
 
-**Streaming**: `/api/ai/chat/stream` SSE. 
-**Rate limit**. 
+**Streaming**: `/api/ai/chat/stream` SSE.
+**Rate limit**.
 
 ### Fase 8 · Moderación + cron + SEO + i18n + legal
 
-- Admin moderation queue approve/reject/spam/restore/archive; logs; duplicates; down links. 
-- **Link checker**; **snapshot cron**; vercel crons. 
-- **AI auto suggestion**. 
-- SSR, sitemap, robots, canonical, OG, JSON-LD, per-web metadata, `ItemList`, `WebSite`, `BreadcrumbList`, `WebPage`. 
-- i18n `/es`, `/en`, `/gl`. 
-- Legal `/legal`, `/privacy`, `/cookies`, `/terms`. 
-- RGPD privacy; cookie policy; owner terms; legal operator/contact placeholders. 
+- Admin moderation queue approve/reject/spam/restore/archive; logs; duplicates; down links.
+- **Link checker**; **snapshot cron**; vercel crons.
+- **AI auto suggestion**.
+- SSR, sitemap, robots, canonical, OG, JSON-LD, per-web metadata, `ItemList`, `WebSite`, `BreadcrumbList`, `WebPage`.
+- i18n `/es`, `/en`, `/gl`.
+- Legal `/legal`, `/privacy`, `/cookies`, `/terms`.
+- RGPD privacy; cookie policy; owner terms; legal operator/contact placeholders.
 
 ### Fase 9 · Seed Top 100 + tests + Vercel
 
-- `scripts/seed-founders.ts`. 
-- `seed/founders.json` exactly 100 real candidates; no duplicate domains; verified admin `likes_count=0`. 
-- URL verification; no invented webs; verification output `founders.verified.json`. 
-- Unit tests + DB pgTAP. 
-- CI + Vercel instructions. 
-- **No actual Vercel deploy**. 
+- `scripts/seed-founders.ts`.
+- `seed/founders.json` exactly 100 real candidates; no duplicate domains; verified admin `likes_count=0`.
+- URL verification; no invented webs; verification output `founders.verified.json`.
+- Unit tests + DB pgTAP.
+- CI + Vercel instructions.
+- **No actual Vercel deploy**.
 
 ### Fase 10 · Final report
 
-This document + README + DECISIONS + final summary. 
+This document + README + DECISIONS + final summary.
 
 ---
 
 ## 2. URL demo
 
-**No disponible / no inventada.** No se ha conectado un dominio ni Vercel con credenciales. 
+**No disponible / no inventada.** No se ha conectado un dominio ni Vercel con credenciales.
 
-- Local: `http://localhost:3000/es` after `npm run dev`. 
-- Vercel after deployment: `https://YOUR_PROJECT.vercel.app/es`. 
-- GitHub after push: `https://github.com/YOUR_USER/topchesswebsites`. 
+- Local: `http://localhost:3000/es` after `npm run dev`.
+- Vercel after deployment: `https://YOUR_PROJECT.vercel.app/es`.
+- GitHub after push: `https://github.com/YOUR_USER/topchesswebsites`.
 
 ---
 
 ## 3. Credenciales de prueba
 
-No se incluyen claves, contraseñas, tokens, service role, API keys ni usuarios reales. No se inventan. 
+No se incluyen claves, contraseñas, tokens, service role, API keys ni usuarios reales. No se inventan.
 
-**Local smoke test sin Supabase/AI:** `npm run dev`; página renders vacía + mensaje no configurado; agente offline. 
+**Local smoke test sin Supabase/AI:** `npm run dev`; página renders vacía + mensaje no configurado; agente offline.
 
 **Local con Supabase:**
 
-1. `supabase start`. 
-2. `supabase db reset`. 
-3. env `.env.local`. 
-4. Create user `demo@example.com`. 
-   - Supabase local: Mailpit/Inbucket magic link. 
-   - Supabase cloud: email magic link. 
-5. Owner test: login + add real website; verification; admin role. 
-6. Admin test: `update public.profiles set role='admin' where id = (select id from auth.users where email='demo@example.com');`. 
-7. Agent test questions in README. 
+1. `supabase start`.
+2. `supabase db reset`.
+3. env `.env.local`.
+4. Create user `demo@example.com`.
+   - Supabase local: Mailpit/Inbucket magic link.
+   - Supabase cloud: email magic link.
+5. Owner test: login + add real website; verification; admin role.
+6. Admin test: `update public.profiles set role='admin' where id = (select id from auth.users where email='demo@example.com');`.
+7. Agent test questions in README.
 
-**Test accounts suggested** `demo@example.com`, `owner@example.com`, `admin@example.com` are *names to create*, not provisioned credentials. 
+**Test accounts suggested** `demo@example.com`, `owner@example.com`, `admin@example.com` are *names to create*, not provisioned credentials.
 
 ---
 
@@ -223,7 +223,7 @@ supabase link --project-ref YOUR_PROJECT_REF
 supabase db push
 ```
 
-or run migrations `supabase/migrations`. 
+or run migrations `supabase/migrations`.
 
 Env:
 
@@ -236,7 +236,7 @@ NEXT_PUBLIC_SITE_URL
 
 ### Auth
 
-Configure Supabase Google + GitHub + email. Redirect URLs `/{locale}/auth/callback`. 
+Configure Supabase Google + GitHub + email. Redirect URLs `/{locale}/auth/callback`.
 
 ### AI
 
@@ -248,7 +248,7 @@ OPENROUTER_API_KEY
 GEMINI_API_KEY
 ```
 
-`AI_TIMEOUT_MS`, `AI_MAX_RETRIES`, provider model env. 
+`AI_TIMEOUT_MS`, `AI_MAX_RETRIES`, provider model env.
 
 ### Seed
 
@@ -259,7 +259,7 @@ npm run seed:founders
 
 ### Vercel
 
-Connect GitHub `topchesswebsites`; env; `supabase db push`; `npm run seed:founders`; `CRON_SECRET`. 
+Connect GitHub `topchesswebsites`; env; `supabase db push`; `npm run seed:founders`; `CRON_SECRET`.
 
 ---
 
@@ -270,26 +270,35 @@ Comandos ejecutados:
 ```bash
 npx tsc --noEmit
 npm run lint
-npx tsx scripts/seed-founders.ts --verify-only ...
+npm run test:unit
+npm run build
+npx tsx scripts/seed-founders.ts --verify-only --write-verified
+supabase db reset
+supabase test db
 ```
 
-Resultados se registran en terminal; no se afirma build/test verde si no ha pasado. 
+Resultados verificados:
 
-- **Typecheck** corregido tras implementación. 
-- **Lint** corregido errores bloqueantes; warnings no necesariamente cero si hay `img` reemplazadas + unused. 
-- **URL verification** intentado contra internet real. 
-- Supabase local test **pendiente/intentado** solo si Docker/Supabase disponible; sin DB no se afirma. 
-- Build **a ejecutar**. 
-- Vitest **a ejecutar**. 
-- Lighthouse real **no ejecutado**; objetivo documentado. 
-- Playwright real **no ejecutado**. 
+- **Typecheck:** PASS.
+- **ESLint:** PASS, 0 errores / 0 warnings.
+- **Vitest:** **25/25** PASS.
+- **Next.js production build:** PASS.
+- **Supabase local:** Docker + Supabase CLI, migraciones `0001`…`0010` aplicadas.
+- **PgTAP:** **29/29** PASS: schema, **votación no duplicada**, **máximo 10**, remove/add, `likes_count`, **reorder**, `created_at`, `position`, **RLS** anon/owner/admin, snapshots.
+- **RLS + grants:** verificados local; tabla grants explícita `0010`.
+- **URL verification:** internet real.
+- **Lighthouse real:** no ejecutado.
+- **Playwright real:** no ejecutado.
+- **Secrets re-scan:** `.env`, `.env.local`, `.env.txt`, claves API, JWT, Supabase service role, LLM keys; no secrets committed. `.env*` ignorado salvo `.env.example`.
 
 ### Seed verification actual
 
-- `seed/founders.json`: 100 entradas estructurales, dominios únicos. 
-- Esta pasada local previa obtuvo **99/100** reachable; se cambió `Chess Problems` a canónica `https://www.chessproblems.org`. 
-- Re-ejecución final **a confirmar**. No se inserta en DB sin Supabase. 
-- Rechazados no se rellenan con webs inventadas; se sustituyen por webs reales verificadas. 
+- `seed/founders.json`: **100** entradas reales candidatas + verificadas, dominios únicos.
+- `founders.verified.json`: **100/100** URLs reachable re-verificadas.
+- URLs mandatory extras usuario: `Playchess.com` / `Free Internet Chess Server` no verificados en este entorno no se insertan; verified replacements sin inventar. Sí incluidos `Chessbomb`, `Internet Chess Club`, `Sparkchess`, `ChessArena`, `GameKnot`, `Red Hot Pawn`, `ChessWorld.net`, `ItsYourTurn`, `TheChessWorld`, `ChessPro.ru`, `New in Chess`.
+- `Chess Problems` canónica `https://www.chessproblems.org`.
+- No se rellena con webs inventadas.
+- No inserción en Supabase remoto sin credenciales + autorización; local pgTAP no implica seed remoto.
 
 ---
 
@@ -297,58 +306,58 @@ Resultados se registran en terminal; no se afirma build/test verde si no ha pasa
 
 **Externo / credenciales**
 
-- Crear repo GitHub remoto + push + branch protection + issues. 
-- Crear Supabase proyecto + policies review + migration push. 
-- Create admin + OAuth apps + SMTP si production magic links. 
-- Provision AI keys + verify current model names + quotas + embeddings. 
-- Deploy Vercel + domain + env + cron + real demo URL. 
-- Legal review + actual operator + contact + jurisdiction + cookie consent if required. 
-- Supabase storage scan for SVG if allowed. 
-- Backups + monitoring + cost limits. 
+- Crear repo GitHub remoto + push + branch protection + issues.
+- Crear Supabase proyecto + policies review + migration push.
+- Create admin + OAuth apps + SMTP si production magic links.
+- Provision AI keys + verify current model names + quotas + embeddings.
+- Deploy Vercel + domain + env + cron + real demo URL.
+- Legal review + actual operator + contact + jurisdiction + cookie consent if required.
+- Supabase storage scan for SVG if allowed.
+- Backups + monitoring + cost limits.
 
 **Técnico V1 incompleto**
 
-- Native provider streaming; SSE endpoint wraps complete agent result in chunks. 
-- Playwright + Lighthouse + axe real CI. 
-- Full trilingual content translations beyond core UI + web-provided description. 
-- `archive` owner action not surfaced in owner form; admin + DB policy. 
-- Public API not built. 
-- Sponsored placements not built. 
-- Full XG SaaS multi-org admin not built; core agent pro features implemented. 
-- Attachments not enabled. 
-- Cloud TTS/voice gender premium not used; browser voice. 
-- Anti-fraud advanced + CAPTCHA + per-account trust not built. 
-- DNS rebinding / redirect-to-private-IP hardening for URL fetch. 
-- Email verification requirement for voting not mandated. 
-- Ranking snapshots `position_change` only when snapshot history exists. 
-- `likes_week` does not reconstruct historical likes removed. 
-- Search description matching added to app query if Supabase view has `description_sort`. 
+- Native provider streaming; SSE endpoint wraps complete agent result in chunks.
+- Playwright + Lighthouse + axe real CI.
+- Full trilingual content translations beyond core UI + web-provided description.
+- `archive` owner action not surfaced in owner form; admin + DB policy.
+- Public API not built.
+- Sponsored placements not built.
+- Full XG SaaS multi-org admin not built; core agent pro features implemented.
+- Attachments not enabled.
+- Cloud TTS/voice gender premium not used; browser voice.
+- Anti-fraud advanced + CAPTCHA + per-account trust not built.
+- DNS rebinding / redirect-to-private-IP hardening for URL fetch.
+- Email verification requirement for voting not mandated.
+- Ranking snapshots `position_change` only when snapshot history exists.
+- `likes_week` does not reconstruct historical likes removed.
+- Search description matching added to app query if Supabase view has `description_sort`.
 
 ---
 
 ## 7. Cómo ampliar
 
-1. Public API `/api/public`. 
-2. Sponsored slots with transparent label + separate `sponsored_placements`, not manipulating organic likes. 
-3. Owner **insignias/badges** for verified, no-down, top category, sponsored, Founders. 
-4. Analytics + funnel + per-web reports + `visits` unique session + CSV. 
-5. `organization`, `project`, `agent`, `tool`, `approval`, `usage`, `audit` XG tables. 
-6. Native streaming providers + tool streaming + attachments + premium voice. 
-7. Paid plans + quotas + billing (Vercel + Supabase paid + Stripe optional), fair compute sharing. 
-8. Multi-language editorial + Galician/Spanish/English translations. 
-9. Search full text + `pg_trgm` + pgvector hybrid + scheduled re-embeddings. 
-10. Admin bulk tools + spam heuristics + domain reputation. 
-11. Ownership verification re-check + periodic verification expiry. 
-12. Public widget embed `widget.js` + script embed + allowed domains + project keys + agent per project. 
+1. Public API `/api/public`.
+2. Sponsored slots with transparent label + separate `sponsored_placements`, not manipulating organic likes.
+3. Owner **insignias/badges** for verified, no-down, top category, sponsored, Founders.
+4. Analytics + funnel + per-web reports + `visits` unique session + CSV.
+5. `organization`, `project`, `agent`, `tool`, `approval`, `usage`, `audit` XG tables.
+6. Native streaming providers + tool streaming + attachments + premium voice.
+7. Paid plans + quotas + billing (Vercel + Supabase paid + Stripe optional), fair compute sharing.
+8. Multi-language editorial + Galician/Spanish/English translations.
+9. Search full text + `pg_trgm` + pgvector hybrid + scheduled re-embeddings.
+10. Admin bulk tools + spam heuristics + domain reputation.
+11. Ownership verification re-check + periodic verification expiry.
+12. Public widget embed `widget.js` + script embed + allowed domains + project keys + agent per project.
 
-**Roadmap V2 gratuita/pago megaprompt:** versión de pago, destacados patrocinados, API pública, insignias para propietarios. 
+**Roadmap V2 gratuita/pago megaprompt:** versión de pago, destacados patrocinados, API pública, insignias para propietarios.
 
 ---
 
 ## 8. Qué se construyó / qué no se construyó (resumen honesto)
 
-✅ Construido en repo local: producto, schema, RLS, triggers, auth scaffolding, ranking, voting, owner, verification, AI agent pro, XG pro widget, moderation, cron, SEO, i18n, legal, avatars, seed script + 100 candidates, tests, CI, docs. 
+✅ Construido en repo local: producto, schema, RLS, triggers, auth scaffolding, ranking, voting, owner, verification, AI agent pro, XG pro widget, moderation, cron, SEO, i18n, legal, avatars, seed script + 100 candidates, tests, CI, docs.
 
-❌ No construido/realizado: despliegue URL real, conexión Supabase real, keys, OAuth apps, GitHub remoto, Vercel production, inserción seed final si no hay 100 verified + DB, Lighthouse/AA/Playwright real, revisión legal, verificación DNS rebindings avanzada, paid features. 
+❌ No construido/realizado: despliegue URL real, conexión Supabase real, keys, OAuth apps, GitHub remoto, Vercel production, inserción seed final si no hay 100 verified + DB, Lighthouse/AA/Playwright real, revisión legal, verificación DNS rebindings avanzada, paid features.
 
-**Continuar:** seguir README → migrations → seed verify → local test → Vercel. 
+**Continuar:** seguir README → migrations → seed verify → local test → Vercel.
