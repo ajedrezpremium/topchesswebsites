@@ -13,7 +13,7 @@ import { categoryName, sectionName } from "@/lib/categories";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
 import { formatPositionChange, positionChangeLabel, rankingDescription } from "@/lib/ranking";
-import { formatTrafficRank, trafficLabel } from "@/lib/traffic";
+import { formatTrafficRank, trafficLabel, trafficSourceCount, trafficSourcesLabel } from "@/lib/traffic";
 import type { RankingResult, Website } from "@/lib/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { LikeButton } from "./LikeButton";
@@ -168,66 +168,75 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
         <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">{dict.ranking.noResults}</div>
       ) : mode === "table" ? (
         <div className="overflow-x-auto rounded-2xl border bg-card shadow-sm">
-          <table className="w-full min-w-[1180px] text-sm">
+          <table className="w-full min-w-[980px] text-[13px]">
             <thead className="bg-muted text-left text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="px-3 py-3">{dict.ranking.position}</th>
-                <th className="px-3 py-3">{dict.ranking.change}</th>
-                <th className="px-3 py-3">{dict.ranking.avatar}</th>
-                <th className="px-3 py-3">{dict.ranking.name}</th>
-                <th className="px-3 py-3">{dict.ranking.url}</th>
-                <th className="px-3 py-3">{dict.ranking.category}</th>
-                <th className="px-3 py-3">{dict.ranking.sections}</th>
-                <th className="px-3 py-3">{dict.ranking.country}</th>
-                <th className="px-3 py-3">{dict.ranking.language}</th>
-                <th className="px-3 py-3">{dict.ranking.description}</th>
-                <th className="px-3 py-3">{dict.ranking.likes}</th>
-                <th className="px-3 py-3" title={dict.ranking.trafficNote}>{dict.ranking.traffic}</th>
-                <th className="px-3 py-3">{dict.ranking.createdAt}</th>
-                <th className="px-3 py-3">{dict.ranking.status}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.position}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.change}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.avatar}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.name}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.url}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.category}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.sections}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.country}</th>
+                <th className="hidden px-2.5 py-2.5 2xl:table-cell">{dict.ranking.language}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.description}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.likes}</th>
+                <th className="px-2.5 py-2.5" title={dict.ranking.trafficNote}>{dict.ranking.traffic}</th>
+                <th className="hidden px-2.5 py-2.5 2xl:table-cell">{dict.ranking.createdAt}</th>
+                <th className="px-2.5 py-2.5">{dict.ranking.status}</th>
               </tr>
             </thead>
             <tbody>
               {items.map((website, index) => (
                 <tr key={website.id} className={`border-t align-top transition-colors hover:bg-primary/5 ${index % 2 === 1 ? "bg-muted/25" : ""}`}>
-                  <td className="px-3 py-3">
-                    {(() => { const pos = website.position ?? index + 1; const medal = pos === 1 ? "bg-amber-400 text-amber-950" : pos === 2 ? "bg-slate-300 text-slate-900" : pos === 3 ? "bg-[#cd7f32] text-white" : ""; return medal ? <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-serif text-sm font-bold tabular-nums shadow-sm ${medal}`} aria-label={`#${pos}`}>{pos}</span> : <span className="pl-1 font-serif text-base font-semibold tabular-nums text-muted-foreground">{pos}</span>; })()}
+                  <td className="px-2.5 py-2.5">
+                    {(() => { const pos = website.position ?? index + 1; const medal = pos === 1 ? "bg-amber-400 text-amber-950" : pos === 2 ? "bg-slate-300 text-slate-900" : pos === 3 ? "bg-[#cd7f32] text-white" : ""; return medal ? <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-serif text-xs font-bold tabular-nums shadow-sm ${medal}`} aria-label={`#${pos}`}>{pos}</span> : <span className="pl-1 font-serif text-sm font-semibold tabular-nums text-muted-foreground">{pos}</span>; })()}
                   </td>
-                  <td className="px-3 py-3 text-xs"><PositionChange website={website} /></td>
-                  <td className="px-3 py-3"><WebsiteLogo website={website} locale={locale} /></td>
-                  <td className="px-3 py-3">
-                    <Link href={`/${locale}/websites/${website.id}`} className="font-semibold hover:underline">{website.name}</Link>
+                  <td className="px-2.5 py-2.5 text-xs"><PositionChange website={website} /></td>
+                  <td className="px-2.5 py-2.5"><WebsiteLogo website={website} locale={locale} /></td>
+                  <td className="px-2.5 py-2.5">
+                    <Link href={`/${locale}/websites/${website.id}`} className="line-clamp-2 max-w-40 font-semibold hover:underline" title={website.name}>{website.name}</Link>
                     {website.is_down ? <Badge variant="destructive" className="ml-2">down</Badge> : null}
                   </td>
-                  <td className="px-3 py-3">
-                    <a href={website.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-44 items-center gap-1 truncate text-primary hover:underline">
+                  <td className="px-2.5 py-2.5">
+                    <a href={website.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-36 items-center gap-1 truncate text-primary hover:underline" title={website.url}>
                       <span className="truncate">{website.domain}</span><ExternalLink className="h-3 w-3 shrink-0" />
                     </a>
                   </td>
-                  <td className="px-3 py-3"><Badge variant="secondary">{categoryName(websiteCategory(website), locale)}</Badge></td>
-                  <td className="px-3 py-3">
-                    <div className="flex max-w-48 flex-wrap gap-1">
-                      {websiteSections(website).slice(0, 4).map((slug) => (
-                        <span key={slug} className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs">
-                          <SectionIcon sectionSlug={slug} locale={locale} size={18} />
-                          {sectionName(slug, locale)}
-                        </span>
-                      ))}
-                    </div>
+                  <td className="px-2.5 py-2.5"><Badge variant="secondary" className="whitespace-nowrap">{categoryName(websiteCategory(website), locale)}</Badge></td>
+                  <td className="px-2.5 py-2.5">
+                    {(() => {
+                      const slugs = websiteSections(website);
+                      if (slugs.length === 0) return <span className="text-muted-foreground">–</span>;
+                      return (
+                        <div className="flex max-w-44 flex-wrap items-center gap-1" title={slugs.map((slug) => sectionName(slug, locale)).join(" · ")}>
+                          {slugs.slice(0, 2).map((slug) => (
+                            <span key={slug} className="inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[11px]">
+                              <SectionIcon sectionSlug={slug} locale={locale} size={14} />
+                              <span className="max-w-20 truncate">{sectionName(slug, locale)}</span>
+                            </span>
+                          ))}
+                          {slugs.length > 2 ? <span className="rounded-full border px-1.5 py-0.5 text-[11px] text-muted-foreground">+{slugs.length - 2}</span> : null}
+                        </div>
+                      );
+                    })()}
                   </td>
-                  <td className="px-3 py-3">{countryLabel(website.country, locale)}</td>
-                  <td className="px-3 py-3">{(website.languages ?? []).join(", ") || "–"}</td>
-                  <td className="max-w-72 px-3 py-3 text-muted-foreground">{description(website).slice(0, 140)}</td>
-                  <td className="px-3 py-3">
-                    <div className="mb-2 font-semibold">{website.likes_count}</div>
+                  <td className="px-2.5 py-2.5 whitespace-nowrap">{countryLabel(website.country, locale)}</td>
+                  <td className="hidden px-2.5 py-2.5 2xl:table-cell">{(website.languages ?? []).join(", ") || "–"}</td>
+                  <td className="max-w-56 px-2.5 py-2.5 text-muted-foreground" title={description(website)}>
+                    <span className="line-clamp-2">{description(website).slice(0, 140)}</span>
+                  </td>
+                  <td className="px-2.5 py-2.5">
+                    <div className="mb-1.5 font-semibold tabular-nums">{website.likes_count}</div>
                     <LikeButton websiteId={website.id} locale={locale} dict={dict} compact />
                   </td>
-                  <td className="px-3 py-3 whitespace-nowrap" title={website.traffic_rank ? `${dict.ranking.trafficNote} ${trafficLabel(website.traffic_rank, locale)}` : dict.ranking.trafficUnranked}>
-                    {website.traffic_rank ? <span className="inline-flex items-center gap-1 font-medium"><TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />{formatTrafficRank(website.traffic_rank, locale)}</span> : <span className="text-muted-foreground">—</span>}
+                  <td className="px-2.5 py-2.5 whitespace-nowrap" title={website.traffic_rank ? `${dict.ranking.trafficNote}${website.traffic_sources ? ` (${trafficSourcesLabel(website.traffic_sources)})` : ""}` : dict.ranking.trafficUnranked}>
+                    {website.traffic_rank ? <span className="inline-flex items-center gap-1 font-medium"><TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />{formatTrafficRank(website.traffic_rank, locale)}{website.traffic_sources ? <span className="text-[10px] font-normal text-muted-foreground">{trafficSourceCount(website.traffic_sources)}/5</span> : null}</span> : <span className="text-muted-foreground">—</span>}
                   </td>
-                  <td className="px-3 py-3 whitespace-nowrap">{new Date(website.created_at).toLocaleDateString(locale)}</td>
-                  <td className="px-3 py-3">
-                    <Badge variant={website.verified ? "default" : "outline"}>{website.verified ? dict.ranking.verified : dict.ranking.pending}</Badge>
+                  <td className="hidden px-2.5 py-2.5 whitespace-nowrap 2xl:table-cell">{new Date(website.created_at).toLocaleDateString(locale)}</td>
+                  <td className="px-2.5 py-2.5">
+                    <Badge variant={website.verified ? "default" : "outline"} className="whitespace-nowrap">{website.verified ? dict.ranking.verified : dict.ranking.pending}</Badge>
                   </td>
                 </tr>
               ))}
@@ -255,7 +264,7 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
                   <Badge variant="secondary">{categoryName(websiteCategory(website), locale)}</Badge>
                   {website.country ? <Badge variant="outline">{website.country}</Badge> : null}
                   {(website.languages ?? []).slice(0, 3).map((lang) => <Badge key={lang} variant="outline">{lang}</Badge>)}
-                  {website.traffic_rank ? <Badge variant="outline" className="gap-1" title={dict.ranking.trafficNote}><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale)}</Badge> : null}
+                  {website.traffic_rank ? <Badge variant="outline" className="gap-1" title={`${dict.ranking.trafficNote}${website.traffic_sources ? ` (${trafficSourcesLabel(website.traffic_sources)})` : ""}`}><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale, trafficSourceCount(website.traffic_sources))}</Badge> : null}
                 </div>
               </CardHeader>
               <CardContent className="flex flex-1 flex-col justify-between gap-4">
