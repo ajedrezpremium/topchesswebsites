@@ -6,7 +6,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 
 - **Nombre proyecto:** `topchesswebsites`; **app:** `TopChessWebsites`; **agente:** `Top Chess IA`.
 - **Proyecto:** `TopChessWebsites · Web Agéntica 360 · Proyecto Demo V1.0 Gratuito`.
-- **Producto agency:** `Chess AI Agency`; **motor referencia:** `XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0`, leído en `C:\Users\param\Documents\CHESS AI AGENCY`. No se copia su contenido ni se commitea.
+- **Producto agency:** `Chess AI Agency` (solo footer `© 2026`); el agente no expone motor ni marca interna. Documento de referencia leído en `C:\Users\param\Documents\CHESS AI AGENCY`. No se copia su contenido ni se commitea.
 - **Lema obligatorio** header/footer y metadatos: `Chess websites for Chess lovers`.
 - **Demo gratuita coste 0 € objetivo:** no se introducen servicios de pago; Vercel Hobby + Supabase Free + AI free tiers si el usuario configura claves. No se promete coste 0 absoluto de proveedor si límites/políticas cambian.
 - **No se crea repo GitHub remoto, no se despliega Vercel, no se provisiona Supabase** sin credenciales/autorización. Se genera repo local + código desplegable + guía. No se inventa URL demo ni credenciales.
@@ -22,13 +22,16 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 
 ## i18n
 
-- Rutas `/es`, `/en`, `/gl`; default `/es`; **no** `next-intl`, implementación ligera propia por menos dependencias.
-- `descripción multi-idioma`: `description_i18n` `{es,en,gl}`. Website categories/sections `name_i18n`.
-- Content legal V1 es/en/gl mínimo; textos admin partial.
+- Rutas `/en` (oficial/por defecto), `/es`, `/fr`, `/pt`, `/de`; **no** `next-intl`, implementación ligera propia por menos dependencias.
+- `descripción multi-idioma`: `description_i18n` `{es,en,fr,pt,de}`. Website categories/sections `name_i18n` (es/en + fr/pt/de opcionales).
+- Content legal EN/ES/FR/PT/DE mínimo; textos admin partial.
 - `MAX_LIKES_PER_USER=10`, configurable app env + DB `app_settings`. Realmente el trigger lee DB `app_settings`, no env cliente. Para cambiar DB `app_settings`. `.env` documenta valor.
 
 ## Ranking
 
+- Ranking **infinito** 1..N con paginación; no lista cerrada. Las 100 Founders son solo seed inicial.
+- Nuevas webs entran por propietarios y pasan por la cola de moderación (`pending` = lista de espera); admin aprueba.
+- `snapshot_rankings` diario conserva el histórico y la variación de posición.
 - `likes_count DESC`, `created_at ASC`, `name ASC` como tercer determinista. El megaprompt pide empate antigüedad; `name` solo desempate adicional si timestamps idénticos.
 - `position` `row_number` no `rank`, empates no comparten posición; orden total.
 - `position_change` `previous_position - current_position`; positivo ▲ subida, negativo ▼ bajada. `position_change=null` si no hay snapshot de hace 7 días.
@@ -145,15 +148,16 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - `visits` contador total, no uniques; session_hash disponible para uniques.
 - `logo` por defecto avatar categoría.
 - `YottaChess` canonical check; replazos documentados si URL no verifica.
-- Locale `gl` voz `gl-ES`, fallback voces.
+- Voices: `en-US`, `es-ES`, `fr-FR`, `pt-PT`, `de-DE`; fallback browser voices.
 - `formatPositionChange` `– 0`, `–` sin snapshot.
 - `categorySlug` `analizar-ia`, `ninos`, etc.
 - `Donate/paid` no incluido.
 
 
-## Tráfico web (Tranco)
+## Tráfico web (mix de 5 listas gratuitas)
 
-- Alexa fue descontinuado; se usa Tranco Top 1M (mismo formato CSV rank,domain) como señal de popularidad reproducible.
+- Alexa fue descontinuado; el mix usa listas Top 1M reproducibles: Tranco, Majestic Million y Cisco Umbrella (descarga libre) + Cloudflare Radar y Open PageRank (API gratuita con clave opcional).
+- Rango compuesto = media geométrica de los rangos disponibles por dominio; el desglose por lista se guarda en `traffic_sources` y la UI muestra n/5.
 - El ranking público sigue ordenado solo por votos; traffic_rank es informativo y solo ordena con sort=traffic explícito.
 - 49/100 Founders en Top 1M en la lista verificada; el resto se muestra sin rango, nunca con visitas inventadas.
 - Botón del agente: círculo PRO sin texto visible, tooltip Top Chess IA; nombre accesible Top Chess IA PRO.

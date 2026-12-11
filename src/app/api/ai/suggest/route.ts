@@ -11,7 +11,9 @@ export const dynamic = "force-dynamic";
 const SuggestionSchema = z.object({
   descriptionEs: z.string().max(240).default(""),
   descriptionEn: z.string().max(240).default(""),
-  descriptionGl: z.string().max(240).default("").optional(),
+  descriptionFr: z.string().max(240).default("").optional(),
+  descriptionPt: z.string().max(240).default("").optional(),
+  descriptionDe: z.string().max(240).default("").optional(),
   categorySlug: z.string().default("informacion"),
   sections: z.array(z.string()).default([]),
 });
@@ -54,7 +56,9 @@ function heuristicSuggestion(name: string, hints: { title: string; description: 
   return {
     descriptionEs: base.slice(0, 140),
     descriptionEn: base.slice(0, 140),
-    descriptionGl: base.slice(0, 140),
+    descriptionFr: base.slice(0, 140),
+    descriptionPt: base.slice(0, 140),
+    descriptionDe: base.slice(0, 140),
     categorySlug,
     sections: [...new Set(sections)].slice(0, 4),
   };
@@ -111,7 +115,9 @@ export async function POST(request: NextRequest) {
       suggestion: {
         descriptionEs: applyGuardrails(suggestion.descriptionEs),
         descriptionEn: applyGuardrails(suggestion.descriptionEn),
-        descriptionGl: applyGuardrails(suggestion.descriptionGl ?? ""),
+        descriptionFr: applyGuardrails(suggestion.descriptionFr ?? ""),
+        descriptionPt: applyGuardrails(suggestion.descriptionPt ?? ""),
+        descriptionDe: applyGuardrails(suggestion.descriptionDe ?? ""),
         categorySlug: suggestion.categorySlug,
         sections: suggestion.sections.length ? suggestion.sections : heuristic.sections,
       },

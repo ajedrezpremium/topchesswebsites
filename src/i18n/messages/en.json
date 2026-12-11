@@ -56,8 +56,8 @@
     "showing": "Showing",
     "of": "of",
     "traffic": "Web traffic",
-    "trafficNote": "Informational web popularity (Tranco). It does not change the order: popular vote rules.",
-    "trafficUnranked": "Outside Top 1M"
+    "trafficNote": "Informational web popularity: mix of up to 5 free lists (Tranco, Majestic, Umbrella, Cloudflare Radar, Open PageRank). It does not change the order: popular vote rules.",
+    "trafficUnranked": "Outside the Top 1M lists"
   },
   "filters": {
     "title": "Filters",
@@ -89,7 +89,7 @@
     "section": "Section",
     "change": "Change",
     "status": "Status",
-    "traffic": "Traffic (Tranco)"
+    "traffic": "Popularity (mix)"
   },
   "likes": {
     "maxReached": "You reached the maximum of 10 active likes.",
@@ -118,7 +118,9 @@
     "languages": "Languages (comma-separated codes)",
     "descriptionEs": "Spanish description",
     "descriptionEn": "English description (140 characters suggested)",
-    "descriptionGl": "Galician description",
+    "descriptionFr": "French description",
+    "descriptionPt": "Portuguese description",
+    "descriptionDe": "German description",
     "status": "Status",
     "createdAt": "Added",
     "votes": "Votes",

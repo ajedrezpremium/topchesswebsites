@@ -7,6 +7,7 @@ import { localizedName } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
 import { MAX_LIKES_PER_USER, SITE_NAME } from "@/lib/site";
 import { sanitizePlainText } from "@/lib/validation";
+import { trafficSourceCount } from "@/lib/traffic";
 import type { AiConfirmation, AiResponse, Website } from "@/lib/types";
 import { applyGuardrails, systemPrompt } from "./guardrails";
 import { chatCompletion, embedText, isAiConfigured, type ChatMessage, type ToolCall } from "./router";
@@ -59,7 +60,7 @@ function websiteSummary(website: Website, locale: Locale): string {
     `Idiomas: ${(website.languages ?? []).join(", ") || "desconocido"}`,
     `Me gusta: ${website.likes_count}`,
     `Posición: ${website.position ?? "sin dato"}`,
-    `Tráfico web (Tranco, informativo; no altera la posición por votos): ${website.traffic_rank ? `#${website.traffic_rank}` : "fuera del Top 1M"}`,
+    `Tráfico web (mix de listas gratuitas, informativo; no altera la posición por votos): ${website.traffic_rank ? `#${website.traffic_rank}${website.traffic_sources ? ` (${trafficSourceCount(website.traffic_sources)}/5 listas)` : ""}` : "fuera de las listas Top 1M"}`,
     `Verificada: ${website.verified ? "sí" : "pendiente"}`,
     `Estado: ${website.status}`,
     `Descripción: ${description}`,
@@ -126,9 +127,8 @@ function inferFilters(message: string): Record<string, string> {
 
 function recommendationAnswer(websites: Website[], locale: Locale, heading: string): string {
   if (websites.length === 0) {
-    if (locale === "en") return "I do not have verified sites in the directory matching that. No external recommendations.";
-    if (locale === "gl") return "Non teño webs verificadas no directorio que coincidan. Sen recomendacións externas.";
-    return "No tengo webs verificadas en el directorio que coincidan. No hago recomendaciones externas.";
+    if (locale === "es") return "No tengo webs verificadas en el directorio que coincidan. No hago recomendaciones externas.";
+    return "I do not have verified sites in the directory matching that. No external recommendations.";
   }
   const lines = websites.slice(0, 6).map((website, index) => {
     const description = rankingDescription(website, locale) || rankingDescription(website, "es") || rankingDescription(website, "en");
@@ -138,20 +138,16 @@ function recommendationAnswer(websites: Website[], locale: Locale, heading: stri
 }
 
 function rankingExplanation(locale: Locale): string {
-  if (locale === "en") {
-    return `Ranking is ordered by likes_count DESC; ties are broken by created_at ASC (older first); positions are 1..N. Position change compares current position with the snapshot from 7 days ago when available. One like per user per website; toggle add/remove. Each user can have at most ${MAX_LIKES_PER_USER} active likes (MAX_LIKES_PER_USER, default 10); to add another, remove another. Voting requires login. Realtime updates keep counters fresh; daily rank_snapshots power 7-day changes. Pending/unverified sites are shown according to moderation status; verified means ownership verification, not editorial endorsement. Web traffic rank (Tranco, the Alexa successor) is shown only as information: it never changes the vote-based position unless the user explicitly sorts by traffic.`;
+  if (locale === "es") {
+    return `El ranking se ordena por likes_count descendente; los empates se desempatan por created_at ascendente, más antiguas primero; posiciones 1..N. La variación compara la posición actual con la foto de hace 7 días si existe. Un voto por usuario y web; toggle dar/quitar. Cada usuario puede tener como máximo ${MAX_LIKES_PER_USER} me gusta activos (MAX_LIKES_PER_USER, por defecto 10); al llegar al límite, quita otro. Requiere login. Actualización en tiempo real; snapshots diarios en rank_snapshots. La popularidad web (mix de listas gratuitas) es solo informativa: no cambia la posición por votos salvo que ordenes expresamente por tráfico. "Verificada" se refiere a verificación de propiedad, no a respaldo editorial.`;
   }
-  if (locale === "gl") {
-    return `O ranking ordénase por likes_count DESC; os empates desempátanse por created_at ASC; posicións 1..N. A variación compara a posición actual co snapshot de hai 7 días se existe. Un gústame por usuario e web; alternar engadir/quitar. Cada usuario pode ter como máximo ${MAX_LIKES_PER_USER} gústame activos; para engadir outro, quita outro. Necesitas iniciar sesión. Actualización en tempo real; rank_snapshots diario. O tráfico web (Tranco, sucesor de Alexa) é só informativo: non cambia a posición por votos salvo orde expresa por tráfico.`;
-  }
-  return `El ranking se ordena por likes_count descendente; los empates se desempatan por created_at ascendente, más antiguas primero; posiciones 1..N. La variación compara la posición actual con la foto de hace 7 días si existe. Un voto por usuario y web; toggle dar/quitar. Cada usuario puede tener como máximo ${MAX_LIKES_PER_USER} me gusta activos (MAX_LIKES_PER_USER, por defecto 10); al llegar al límite, quita otro. Requiere login. Actualización en tiempo real; snapshots diarios en rank_snapshots. El tráfico web (Tranco, sucesor de Alexa) es solo informativo: no cambia la posición por votos salvo que ordenes expresamente por tráfico. "Verificada" se refiere a verificación de propiedad, no a respaldo editorial.`;
+  return `Ranking is ordered by likes_count DESC; ties are broken by created_at ASC (older first); positions are 1..N. Position change compares current position with the snapshot from 7 days ago when available. One like per user per website; toggle add/remove. Each user can have at most ${MAX_LIKES_PER_USER} active likes (MAX_LIKES_PER_USER, default 10); to add another, remove another. Voting requires login. Realtime updates keep counters fresh; daily rank_snapshots power 7-day changes. Pending/unverified sites are shown according to moderation status; verified means ownership verification, not editorial endorsement. Web popularity (mix of free lists) is shown only as information: it never changes the vote-based position unless the user explicitly sorts by traffic.`;
 }
 
 function faqAnswer(locale: Locale): string {
   const base = rankingExplanation(locale);
-  if (locale === "en") return `${base}\n\nFree demo: no cost. Languages ES/EN/GL. Owners add a real website, choose category/sections, add multilingual description/logo, verify ownership, then wait for moderation. Verification: meta tag, /.well-known/topchesswebsites.txt or DNS TXT. Privacy/cookies/legal pages are included. AI answers only with real directory data.`;
-  if (locale === "gl") return `${base}\n\nDemo gratuíta. Idiomas ES/EN/GL. Propietarios engaden web real, categoría, seccións, descrición, logo, verificación e revisión. Meta tag, /.well-known/topchesswebsites.txt ou DNS TXT. Páxinas legal, privacidade, cookies e termos.`;
-  return `${base}\n\nDemo gratuita coste 0. Idiomas ES/EN/GL. Propietarios registran web real, categoría, secciones, descripción multi-idioma, logo, verificación y revisión. Meta tag, /.well-known/topchesswebsites.txt o DNS TXT. Páginas legal, privacidad RGPD, cookies y términos.`;
+  if (locale === "es") return `${base}\n\nDemo gratuita coste 0. Idiomas EN/ES/FR/PT/DE. Propietarios registran web real, categoría, secciones, descripción multi-idioma, logo, verificación y revisión. Meta tag, /.well-known/topchesswebsites.txt o DNS TXT. Páginas legal, privacidad RGPD, cookies y términos.`;
+  return `${base}\n\nFree demo: no cost. Languages EN/ES/FR/PT/DE. Owners add a real website, choose category/sections, add multilingual description/logo, verify ownership, then wait for moderation. Verification: meta tag, /.well-known/topchesswebsites.txt or DNS TXT. Privacy/cookies/legal pages are included. AI answers only with real directory data.`;
 }
 
 async function retrieveRagContext(query: string, locale: Locale): Promise<string> {
@@ -399,7 +395,7 @@ export function hasDeterministicActionIntent(message: string): boolean {
 }
 
 export async function runAgent(input: AgentInput): Promise<AiResponse> {
-  const locale: Locale = input.locale === "en" || input.locale === "gl" ? input.locale : "es";
+  const locale: Locale = input.locale ?? "en";
   const message = sanitizePlainText(input.message, 2000).trim();
   if (!message) return { answer: "", error: "empty_message" };
   const currentPath = sanitizePlainText(input.currentPath ?? "/", 300);

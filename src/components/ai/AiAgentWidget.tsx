@@ -26,9 +26,6 @@ import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-export const XG_AGENT_ENGINE = "XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0";
-export const CHESS_AI_AGENCY = "Chess AI Agency";
-
 interface AgentMessage {
   id: string;
   role: "user" | "assistant";
@@ -67,14 +64,68 @@ function detectVoiceGender(voice: SpeechSynthesisVoice): VoiceGender | "other" {
   return "other";
 }
 
-function recognitionLang(locale: Locale): string { return locale === "en" ? "en-US" : locale === "gl" ? "gl-ES" : "es-ES"; }
+const RECOGNITION_LANGS: Record<Locale, string> = { en: "en-US", es: "es-ES", fr: "fr-FR", pt: "pt-PT", de: "de-DE" };
+
+function recognitionLang(locale: Locale): string { return RECOGNITION_LANGS[locale]; }
 function speechLang(locale: Locale): string { return recognitionLang(locale); }
 
-function labels(locale: Locale) {
-  if (locale === "en") return { project: CHESS_AI_AGENCY, engine: XG_AGENT_ENGINE, pro: "PRO", proTooltip: "Chess AI Agency · XG AI Agent Engine V1.0 · Pro agent", femaleVoice: "Female voice", maleVoice: "Male voice", speak: "Read aloud", stopSpeech: "Stop speech", listen: "Speak", stopListen: "Stop listening", autoSendVoice: "Send after speaking", expand: "Expand card", shrink: "Shrink card", copy: "Copy", copyConversation: "Copy conversation", paste: "Paste", share: "Share", shareRRSS: "Share RRSS", clear: "Clear", nativeShare: "System share", twitter: "X / Twitter", linkedin: "LinkedIn", facebook: "Facebook", whatsapp: "WhatsApp", telegram: "Telegram", email: "Email", copied: "Copied", shareTitle: "Conversation · TopChessWebsites · Chess AI Agency", shareText: "Conversation shared from TopChessWebsites", unsupported: "Not supported in this browser" };
-  if (locale === "gl") return { project: CHESS_AI_AGENCY, engine: XG_AGENT_ENGINE, pro: "PRO", proTooltip: "Chess AI Agency · XG AI Agent Engine V1.0 · Axente Pro", femaleVoice: "Voz feminina", maleVoice: "Voz masculina", speak: "Ler en voz alta", stopSpeech: "Parar voz", listen: "Falar", stopListen: "Parar escoita", autoSendVoice: "Enviar ao rematar", expand: "Expandir tarxeta", shrink: "Disminuír tarxeta", copy: "Copiar", copyConversation: "Copiar conversa", paste: "Pegar", share: "Compartir", shareRRSS: "Compartir RRSS", clear: "Limpar", nativeShare: "Compartir sistema", twitter: "X / Twitter", linkedin: "LinkedIn", facebook: "Facebook", whatsapp: "WhatsApp", telegram: "Telegram", email: "Email", copied: "Copiado", shareTitle: "Conversa · TopChessWebsites · Chess AI Agency", shareText: "Conversa compartida desde TopChessWebsites", unsupported: "Non compatible neste navegador" };
-  return { project: CHESS_AI_AGENCY, engine: XG_AGENT_ENGINE, pro: "PRO", proTooltip: "Chess AI Agency · XG AI Agent Engine V1.0 · Agente Pro", femaleVoice: "Voz femenina", maleVoice: "Voz masculina", speak: "Leer en voz alta", stopSpeech: "Parar voz", listen: "Hablar", stopListen: "Parar escucha", autoSendVoice: "Enviar al terminar", expand: "Expandir tarjeta", shrink: "Disminuir tarjeta", copy: "Copiar", copyConversation: "Copiar conversación", paste: "Pegar", share: "Compartir", shareRRSS: "Compartir RRSS", clear: "Limpiar", nativeShare: "Compartir sistema", twitter: "X / Twitter", linkedin: "LinkedIn", facebook: "Facebook", whatsapp: "WhatsApp", telegram: "Telegram", email: "Email", copied: "Copiado", shareTitle: "Conversación · TopChessWebsites · Chess AI Agency", shareText: "Conversación compartida desde TopChessWebsites", unsupported: "No compatible en este navegador" };
+interface WidgetLabels {
+  pro: string; proTooltip: string;
+  femaleVoice: string; maleVoice: string; speak: string; stopSpeech: string;
+  listen: string; stopListen: string; autoSendVoice: string; expand: string;
+  shrink: string; copy: string; copyConversation: string; paste: string;
+  share: string; shareRRSS: string; clear: string; nativeShare: string;
+  twitter: string; linkedin: string; facebook: string; whatsapp: string;
+  telegram: string; email: string; copied: string; shareTitle: string;
+  shareText: string; unsupported: string;
 }
+
+const SHARE_NETWORKS = { twitter: "X / Twitter", linkedin: "LinkedIn", facebook: "Facebook", whatsapp: "WhatsApp", telegram: "Telegram", email: "Email" };
+
+const WIDGET_LABELS: Record<Locale, WidgetLabels> = {
+  en: {
+    pro: "PRO", proTooltip: "Top Chess IA",
+    femaleVoice: "Female voice", maleVoice: "Male voice", speak: "Read aloud", stopSpeech: "Stop speech", listen: "Speak", stopListen: "Stop listening",
+    autoSendVoice: "Send after speaking", expand: "Expand card", shrink: "Shrink card", copy: "Copy", copyConversation: "Copy conversation",
+    paste: "Paste", share: "Share", shareRRSS: "Share RRSS", clear: "Clear", nativeShare: "System share", ...SHARE_NETWORKS,
+    copied: "Copied", shareTitle: "Conversation · TopChessWebsites", shareText: "Conversation shared from TopChessWebsites",
+    unsupported: "Not supported in this browser",
+  },
+  es: {
+    pro: "PRO", proTooltip: "Top Chess IA",
+    femaleVoice: "Voz femenina", maleVoice: "Voz masculina", speak: "Leer en voz alta", stopSpeech: "Parar voz", listen: "Hablar", stopListen: "Parar escucha",
+    autoSendVoice: "Enviar al terminar", expand: "Expandir tarjeta", shrink: "Disminuir tarjeta", copy: "Copiar", copyConversation: "Copiar conversación",
+    paste: "Pegar", share: "Compartir", shareRRSS: "Compartir RRSS", clear: "Limpiar", nativeShare: "Compartir sistema", ...SHARE_NETWORKS,
+    copied: "Copiado", shareTitle: "Conversación · TopChessWebsites", shareText: "Conversación compartida desde TopChessWebsites",
+    unsupported: "No compatible en este navegador",
+  },
+  fr: {
+    pro: "PRO", proTooltip: "Top Chess IA",
+    femaleVoice: "Voix féminine", maleVoice: "Voix masculine", speak: "Lire à voix haute", stopSpeech: "Arrêter la voix", listen: "Parler", stopListen: "Arrêter l’écoute",
+    autoSendVoice: "Envoyer après avoir parlé", expand: "Agrandir la carte", shrink: "Réduire la carte", copy: "Copier", copyConversation: "Copier la conversation",
+    paste: "Coller", share: "Partager", shareRRSS: "Partager sur les réseaux", clear: "Effacer", nativeShare: "Partage système", ...SHARE_NETWORKS,
+    copied: "Copié", shareTitle: "Conversation · TopChessWebsites", shareText: "Conversation partagée depuis TopChessWebsites",
+    unsupported: "Non pris en charge par ce navigateur",
+  },
+  pt: {
+    pro: "PRO", proTooltip: "Top Chess IA",
+    femaleVoice: "Voz feminina", maleVoice: "Voz masculina", speak: "Ler em voz alta", stopSpeech: "Parar voz", listen: "Falar", stopListen: "Parar escuta",
+    autoSendVoice: "Enviar ao terminar", expand: "Expandir cartão", shrink: "Reduzir cartão", copy: "Copiar", copyConversation: "Copiar conversa",
+    paste: "Colar", share: "Partilhar", shareRRSS: "Partilhar nas redes", clear: "Limpar", nativeShare: "Partilha do sistema", ...SHARE_NETWORKS,
+    copied: "Copiado", shareTitle: "Conversa · TopChessWebsites", shareText: "Conversa partilhada de TopChessWebsites",
+    unsupported: "Não suportado neste navegador",
+  },
+  de: {
+    pro: "PRO", proTooltip: "Top Chess IA",
+    femaleVoice: "Weibliche Stimme", maleVoice: "Männliche Stimme", speak: "Vorlesen", stopSpeech: "Sprache stoppen", listen: "Sprechen", stopListen: "Zuhören beenden",
+    autoSendVoice: "Nach dem Sprechen senden", expand: "Karte vergrößern", shrink: "Karte verkleinern", copy: "Kopieren", copyConversation: "Gespräch kopieren",
+    paste: "Einfügen", share: "Teilen", shareRRSS: "In Netzwerken teilen", clear: "Löschen", nativeShare: "Systemfreigabe", ...SHARE_NETWORKS,
+    copied: "Kopiert", shareTitle: "Gespräch · TopChessWebsites", shareText: "Gespräch geteilt von TopChessWebsites",
+    unsupported: "In diesem Browser nicht unterstützt",
+  },
+};
+
+function labels(locale: Locale): WidgetLabels { return WIDGET_LABELS[locale]; }
 
 export function AiAgentWidget({ locale, dict }: AiAgentWidgetProps) {
   const agent = dict.agent;
@@ -106,7 +157,7 @@ export function AiAgentWidget({ locale, dict }: AiAgentWidgetProps) {
   useEffect(() => {
     const saved = readStorage<AgentMessage[]>(storageKey, []);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restore persisted browser conversation
-    setMessages(saved.length ? saved : [{ id: "welcome", role: "assistant", content: agent.welcome, provider: CHESS_AI_AGENCY }]);
+    setMessages(saved.length ? saved : [{ id: "welcome", role: "assistant", content: agent.welcome }]);
   }, [storageKey, agent.welcome]);
   useEffect(() => { if (messages.length) writeStorage(storageKey, messages.slice(-60)); }, [messages, storageKey]);
   useEffect(() => {
@@ -192,7 +243,7 @@ export function AiAgentWidget({ locale, dict }: AiAgentWidgetProps) {
   const sharePayload = useMemo(() => { const conversation = messages.filter((m) => m.id !== "welcome").map((m) => `${m.role === "user" ? "User" : "Agent"}: ${plainText(m.content)}`).join("\n\n") || agent.welcome; return { title: L.shareTitle, text: `${L.shareText}\n\n${conversation.slice(0, 5000)}`, url: typeof window !== "undefined" ? window.location.href : "" }; }, [messages, agent.welcome, L.shareTitle, L.shareText]);
   function socialUrls() { const url = sharePayload.url || ""; const text = `${sharePayload.title}\n${sharePayload.text}`.slice(0, 1800); const encText = encodeURIComponent(text); const encUrl = encodeURIComponent(url); const encTitle = encodeURIComponent(sharePayload.title); return { twitter: `https://twitter.com/intent/tweet?text=${encText}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}&summary=${encText}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`, whatsapp: `https://wa.me/?text=${encText}${url ? `%20${encUrl}` : ""}`, telegram: `https://t.me/share/url?url=${encUrl}&text=${encText}`, email: `mailto:?subject=${encTitle}&body=${encText}` }; }
   async function nativeShare() { if (navigator.share) { try { await navigator.share(sharePayload); } catch { /* cancelled */ } } else { await copyText(`${sharePayload.title}\n${sharePayload.text}`); } }
-  function clearConversation() { const welcome = { id: "welcome", role: "assistant" as const, content: agent.welcome, provider: CHESS_AI_AGENCY }; setMessages([welcome]); writeStorage(storageKey, [welcome]); setConversationId(""); writeStorage(conversationStorageKey, ""); setPendingConfirmation(null); setActionStatus(""); }
+  function clearConversation() { const welcome = { id: "welcome", role: "assistant" as const, content: agent.welcome }; setMessages([welcome]); writeStorage(storageKey, [welcome]); setConversationId(""); writeStorage(conversationStorageKey, ""); setPendingConfirmation(null); setActionStatus(""); }
 
   const proTooltip = "Top Chess IA";
   const proBadge = <span className="absolute -right-1 -top-1 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-bold leading-none text-amber-950 shadow ring-1 ring-background" aria-hidden="true">{L.pro}</span>;
@@ -201,9 +252,9 @@ export function AiAgentWidget({ locale, dict }: AiAgentWidgetProps) {
 
   const social = socialUrls();
   return (
-    <section className={cn("fixed bottom-4 right-4 z-50 flex flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl transition-all", expanded ? "max-h-[92vh] w-[min(760px,calc(100vw-2rem))]" : "max-h-[78vh] w-[min(420px,calc(100vw-2rem))]")} aria-label={agent.title} data-engine={XG_AGENT_ENGINE} data-project={CHESS_AI_AGENCY}>
+    <section className={cn("fixed bottom-4 right-4 z-50 flex flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl transition-all", expanded ? "max-h-[92vh] w-[min(760px,calc(100vw-2rem))]" : "max-h-[78vh] w-[min(420px,calc(100vw-2rem))]")} aria-label={agent.title}>
       <header className="flex items-center justify-between gap-2 border-b bg-card px-4 py-3">
-        <div className="flex items-center gap-2"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground"><Bot className="h-4 w-4" aria-hidden="true" /></span><div><div className="font-serif text-sm font-semibold">{agent.title} <BadgeText>{L.pro}</BadgeText></div><div className="text-xs text-muted-foreground">{CHESS_AI_AGENCY} · {XG_AGENT_ENGINE}</div></div></div>
+        <div className="flex items-center gap-2"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground"><Bot className="h-4 w-4" aria-hidden="true" /></span><div><div className="font-serif text-sm font-semibold">{agent.title} <BadgeText>{L.pro}</BadgeText></div></div></div>
         <div className="flex items-center gap-1"><button type="button" onClick={() => setExpanded((v) => !v)} className="rounded-md p-1 hover:bg-muted" aria-label={expanded ? L.shrink : L.expand} title={expanded ? L.shrink : L.expand}>{expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</button><button type="button" onClick={() => setMinimized(true)} className="rounded-md p-1 hover:bg-muted" aria-label={agent.minimize} title={agent.minimize}><ChevronDown className="h-4 w-4" /></button><button type="button" onClick={() => setOpen(false)} className="rounded-md p-1 hover:bg-muted" aria-label={agent.close} title={agent.close}><X className="h-4 w-4" /></button></div>
       </header>
 

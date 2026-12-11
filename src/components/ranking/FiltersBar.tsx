@@ -24,7 +24,7 @@ interface FiltersBarProps {
   availableCountries?: string[];
 }
 
-export function FiltersBar({ locale, dict, values, availableLanguages = ["es", "en", "gl", "fr", "de", "pt", "it"], availableCountries = [] }: FiltersBarProps) {
+export function FiltersBar({ locale, dict, values, availableLanguages = ["en", "es", "fr", "pt", "de", "it"], availableCountries = [] }: FiltersBarProps) {
   const currentSort = (RANKING_SORTS as readonly string[]).includes(values.sort ?? "") ? (values.sort as RankingSort) : "position";
   return (
     <form method="GET" action={`/${locale}`} className="rounded-xl border bg-card p-4" aria-label={dict.filters.title}>

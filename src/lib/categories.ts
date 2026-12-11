@@ -29,7 +29,9 @@ export type SectionSlug =
 export interface NameI18n {
   es: string;
   en: string;
-  gl?: string;
+  fr?: string;
+  pt?: string;
+  de?: string;
 }
 
 export interface CategoryDefinition {
@@ -49,92 +51,83 @@ export interface SectionDefinition {
 export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: "informacion",
-    name: { es: "Información", en: "Information", gl: "Información" },
+    name: { es: "Información", en: "Information" },
     piece: "pawn",
     description: {
       es: "Webs que explican, documentan, agregan noticias o reúnen conocimiento ajedrecístico.",
       en: "Sites that explain, document, aggregate news or gather chess knowledge.",
-      gl: "Webs que explican, documentan, agregan novas ou reúnen coñecemento de xadrez.",
     },
   },
   {
     slug: "jugar",
-    name: { es: "Jugar", en: "Play", gl: "Xogar" },
+    name: { es: "Jugar", en: "Play" },
     piece: "knight",
     description: {
       es: "Plataformas para jugar online, por correspondencia, en club, contra IA o contra personas.",
       en: "Platforms for online, correspondence, club, AI or human games.",
-      gl: "Plataformas para xogar en liña, por correspondencia, club, IA ou persoas.",
     },
   },
   {
     slug: "aprender",
-    name: { es: "Aprender", en: "Learn", gl: "Aprender" },
+    name: { es: "Aprender", en: "Learn" },
     piece: "bishop",
     description: {
       es: "Cursos, vídeos, libros, aperturas, ejercicios y recursos para mejorar.",
       en: "Courses, videos, books, openings, exercises and improvement resources.",
-      gl: "Cursos, vídeos, libros, aperturas, exercicios e recursos para mellorar.",
     },
   },
   {
     slug: "entrenar",
-    name: { es: "Entrenar", en: "Train", gl: "Adestrar" },
+    name: { es: "Entrenar", en: "Train" },
     piece: "rook",
     description: {
       es: "Entrenadores, apps, táctica, repetición espaciada, análisis y preparación.",
       en: "Coaches, apps, tactics, spaced repetition, analysis and preparation.",
-      gl: "Adestradores, apps, táctica, repetición espazada, análise e preparación.",
     },
   },
   {
     slug: "comprar",
-    name: { es: "Comprar", en: "Buy", gl: "Mercar" },
+    name: { es: "Comprar", en: "Buy" },
     piece: "queen",
     description: {
       es: "Tiendas, libros físicos, relojes, tableros, piezas, software y material.",
       en: "Shops, physical books, clocks, boards, pieces, software and equipment.",
-      gl: "Tendas, libros físicos, reloxos, taboleiros, pezas, software e material.",
     },
   },
   {
     slug: "competir",
-    name: { es: "Competir", en: "Compete", gl: "Competir" },
+    name: { es: "Competir", en: "Compete" },
     piece: "king",
     description: {
       es: "Federaciones, clubes, torneos, ratings, clasificaciones, ligas y competición.",
       en: "Federations, clubs, tournaments, ratings, standings, leagues and competition.",
-      gl: "Federacións, clubs, torneos, ratings, clasificacións, ligas e competición.",
     },
   },
   {
     slug: "organizar",
-    name: { es: "Organizar", en: "Organize", gl: "Organizar" },
+    name: { es: "Organizar", en: "Organize" },
     piece: "knight",
     description: {
       es: "Herramientas para arbitrar, emparejar, inscribir, administrar y publicar torneos.",
       en: "Tools for arbitration, pairings, registration, administration and tournament publishing.",
-      gl: "Ferramentas para arbitrar, emparellar, inscribir, administrar e publicar torneos.",
     },
   },
   {
     slug: "analizar-ia",
-    name: { es: "Analizar con IA", en: "Analyze with AI", gl: "Analizar con IA" },
+    name: { es: "Analizar con IA", en: "Analyze with AI" },
     piece: "queen",
     description: {
       es: "Motores, análisis asistido, revisión de partidas, coaching IA y herramientas inteligentes.",
       en: "Engines, assisted analysis, game review, AI coaching and intelligent tools.",
-      gl: "Motores, análise asistida, revisión de partidas, coaching IA e ferramentas intelixentes.",
     },
   },
   {
     slug: "ninos",
-    name: { es: "Niños", en: "Kids", gl: "Nenos" },
+    name: { es: "Niños", en: "Kids" },
     piece: "pawn",
     description: {
       es: "Ajedrez infantil, apps didácticas, contenidos seguros, clubes y aprendizaje gradual.",
       en: "Kids chess, educational apps, safe content, clubs and gradual learning.",
-      gl: "Xadrez infantil, apps didácticas, contidos seguros, clubs e aprendizaxe gradual.",
     },
   },
 ];
@@ -142,63 +135,63 @@ export const CATEGORIES: CategoryDefinition[] = [
 export const SECTIONS: SectionDefinition[] = [
   {
     slug: "novedades",
-    name: { es: "Novedades", en: "New", gl: "Novidades" },
+    name: { es: "Novedades", en: "New" },
     piece: "pawn",
-    description: { es: "Lo último publicado.", en: "Latest published.", gl: "O último publicado." },
+    description: { es: "Lo último publicado.", en: "Latest published." },
   },
   {
     slug: "base-datos",
-    name: { es: "Base de datos", en: "Database", gl: "Base de datos" },
+    name: { es: "Base de datos", en: "Database" },
     piece: "rook",
-    description: { es: "Partidas, jugadores, posiciones y archivos.", en: "Games, players, positions and archives.", gl: "Partidas, xogadores, posicións e arquivos." },
+    description: { es: "Partidas, jugadores, posiciones y archivos.", en: "Games, players, positions and archives." },
   },
   {
     slug: "aperturas",
-    name: { es: "Aperturas", en: "Openings", gl: "Aperturas" },
+    name: { es: "Aperturas", en: "Openings" },
     piece: "knight",
-    description: { es: "Repertorio, teoría y exploradores.", en: "Repertoire, theory and explorers.", gl: "Repertorio, teoría e exploradores." },
+    description: { es: "Repertorio, teoría y exploradores.", en: "Repertoire, theory and explorers." },
   },
   {
     slug: "ranking",
-    name: { es: "Ranking", en: "Ranking", gl: "Ranking" },
+    name: { es: "Ranking", en: "Ranking" },
     piece: "queen",
-    description: { es: "Clasificaciones y estadísticas.", en: "Standings and statistics.", gl: "Clasificacións e estatísticas." },
+    description: { es: "Clasificaciones y estadísticas.", en: "Standings and statistics." },
   },
   {
     slug: "torneos",
-    name: { es: "Torneos", en: "Tournaments", gl: "Torneos" },
+    name: { es: "Torneos", en: "Tournaments" },
     piece: "king",
-    description: { es: "Competiciones, calendarios y resultados.", en: "Competitions, calendars and results.", gl: "Competicións, calendarios e resultados." },
+    description: { es: "Competiciones, calendarios y resultados.", en: "Competitions, calendars and results." },
   },
   {
     slug: "partidas-en-vivo",
-    name: { es: "Partidas en vivo", en: "Live games", gl: "Partidas en vivo" },
+    name: { es: "Partidas en vivo", en: "Live games" },
     piece: "bishop",
-    description: { es: "Relay, emisiones y tableros en tiempo real.", en: "Relays, broadcasts and realtime boards.", gl: "Relays, emisións e taboleiros en tempo real." },
+    description: { es: "Relay, emisiones y tableros en tiempo real.", en: "Relays, broadcasts and realtime boards." },
   },
   {
     slug: "estudios-finales",
-    name: { es: "Estudios/finales", en: "Studies/endgames", gl: "Estudos/finais" },
+    name: { es: "Estudios/finales", en: "Studies/endgames" },
     piece: "rook",
-    description: { es: "Estudios, composiciones y finales.", en: "Studies, compositions and endgames.", gl: "Estudos, composicións e finais." },
+    description: { es: "Estudios, composiciones y finales.", en: "Studies, compositions and endgames." },
   },
   {
     slug: "comunidad-foros",
-    name: { es: "Comunidad/foros", en: "Community/forums", gl: "Comunidade/foros" },
+    name: { es: "Comunidad/foros", en: "Community/forums" },
     piece: "pawn",
-    description: { es: "Foros, chat, redes y comunidades.", en: "Forums, chat, social and communities.", gl: "Foros, chat, redes e comunidades." },
+    description: { es: "Foros, chat, redes y comunidades.", en: "Forums, chat, social and communities." },
   },
   {
     slug: "tv-streaming",
-    name: { es: "TV/streaming", en: "TV/streaming", gl: "TV/streaming" },
+    name: { es: "TV/streaming", en: "TV/streaming" },
     piece: "knight",
-    description: { es: "Vídeo, streams y canales.", en: "Video, streams and channels.", gl: "Vídeo, streams e canles." },
+    description: { es: "Vídeo, streams y canales.", en: "Video, streams and channels." },
   },
   {
     slug: "noticias",
-    name: { es: "Noticias", en: "News", gl: "Novas" },
+    name: { es: "Noticias", en: "News" },
     piece: "bishop",
-    description: { es: "Información periodística y análisis.", en: "Journalism and analysis.", gl: "Información periodística e análise." },
+    description: { es: "Información periodística y análisis.", en: "Journalism and analysis." },
   },
 ];
 
@@ -234,10 +227,10 @@ export function sectionPiece(slug: string | null | undefined): ChessPiece {
 }
 
 export const PIECE_SYMBOLS: Record<ChessPiece, { white: string; black: string; name: NameI18n }> = {
-  pawn: { white: "♙", black: "♟", name: { es: "Peón", en: "Pawn", gl: "Peón" } },
-  knight: { white: "♘", black: "♞", name: { es: "Caballo", en: "Knight", gl: "Cabalo" } },
-  bishop: { white: "♗", black: "♝", name: { es: "Alfil", en: "Bishop", gl: "Alfil" } },
-  rook: { white: "♖", black: "♜", name: { es: "Torre", en: "Rook", gl: "Torre" } },
-  queen: { white: "♕", black: "♛", name: { es: "Dama", en: "Queen", gl: "Dama" } },
-  king: { white: "♔", black: "♚", name: { es: "Rey", en: "King", gl: "Rei" } },
+  pawn: { white: "♙", black: "♟", name: { es: "Peón", en: "Pawn" } },
+  knight: { white: "♘", black: "♞", name: { es: "Caballo", en: "Knight" } },
+  bishop: { white: "♗", black: "♝", name: { es: "Alfil", en: "Bishop" } },
+  rook: { white: "♖", black: "♜", name: { es: "Torre", en: "Rook" } },
+  queen: { white: "♕", black: "♛", name: { es: "Dama", en: "Queen" } },
+  king: { white: "♔", black: "♚", name: { es: "Rey", en: "King" } },
 };

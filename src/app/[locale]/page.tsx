@@ -9,7 +9,7 @@ import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { fetchRanking, normalizeDirection, normalizeSort } from "@/lib/ranking";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
-import { trafficLabel } from "@/lib/traffic";
+import { trafficLabel, trafficSourceCount } from "@/lib/traffic";
 import type { Website } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -55,7 +55,7 @@ function jsonLdWebsite(locale: Locale, baseUrl = "") {
     name: SITE_NAME,
     alternateName: SITE_TAGLINE,
     url: `${baseUrl}/${locale}`,
-    inLanguage: ["es", "en", "gl"],
+    inLanguage: ["en", "es", "fr", "pt", "de"],
     potentialAction: {
       "@type": "SearchAction",
       target: `${baseUrl}/${locale}?q={search_term_string}`,
@@ -159,7 +159,7 @@ export default async function RankingPage({ params, searchParams }: { params: Pr
                   <span className="block truncate font-serif font-semibold group-hover:underline">{website.name}</span>
                   <span className="block text-xs tabular-nums text-muted-foreground">
                     {website.likes_count} {dict.ranking.likes}
-                    {website.traffic_rank ? <span className="ml-2 inline-flex items-center gap-1"><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale)}</span> : null}
+                    {website.traffic_rank ? <span className="ml-2 inline-flex items-center gap-1"><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale, trafficSourceCount(website.traffic_sources))}</span> : null}
                   </span>
                 </span>
               </Link>

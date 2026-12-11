@@ -30,7 +30,7 @@ export async function signInWithMagicLink(formData: FormData, localeParam = "es"
   return { ok: true };
 }
 
-export async function signInWithOAuth(provider: "google" | "github", localeParam = "es", next = "/"): Promise<void> {
+export async function signInWithOAuth(provider: "google" | "github", localeParam = "en", next = "/"): Promise<void> {
   const locale = localeOf(localeParam);
   const supabase = await createSupabaseServerClient();
   if (!supabase) redirect(`/${locale}/auth?error=supabase_not_configured`);

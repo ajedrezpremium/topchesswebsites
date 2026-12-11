@@ -115,7 +115,9 @@ export const websiteSubmissionSchema = z.object({
   languages: z.array(z.string()).default(["en"]),
   descriptionEs: z.string().trim().max(1000).default(""),
   descriptionEn: z.string().trim().max(1000).default(""),
-  descriptionGl: z.string().trim().max(1000).default(""),
+  descriptionFr: z.string().trim().max(1000).default(""),
+  descriptionPt: z.string().trim().max(1000).default(""),
+  descriptionDe: z.string().trim().max(1000).default(""),
 });
 
 export type WebsiteSubmission = z.infer<typeof websiteSubmissionSchema>;

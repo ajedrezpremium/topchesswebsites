@@ -1,10 +1,12 @@
-export const LOCALES = ["es", "en", "gl"] as const;
+export const LOCALES = ["en", "es", "fr", "pt", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = "es";
+export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_NAMES: Record<Locale, string> = {
-  es: "Español",
   en: "English",
-  gl: "Galego",
+  es: "Español",
+  fr: "Français",
+  pt: "Português",
+  de: "Deutsch",
 };
 
 export function isLocale(value: string | undefined | null): value is Locale {

@@ -40,11 +40,15 @@ function buildDescription(formData: FormData): Record<string, string> {
   const description: Record<string, string> = {};
   const es = sanitizePlainText(String(formData.get("descriptionEs") ?? formData.get("description_es") ?? ""), 1000).trim();
   const en = sanitizePlainText(String(formData.get("descriptionEn") ?? formData.get("description_en") ?? ""), 1000).trim();
-  const gl = sanitizePlainText(String(formData.get("descriptionGl") ?? formData.get("description_gl") ?? ""), 1000).trim();
+  const fr = sanitizePlainText(String(formData.get("descriptionFr") ?? formData.get("description_fr") ?? ""), 1000).trim();
+  const pt = sanitizePlainText(String(formData.get("descriptionPt") ?? formData.get("description_pt") ?? ""), 1000).trim();
+  const de = sanitizePlainText(String(formData.get("descriptionDe") ?? formData.get("description_de") ?? ""), 1000).trim();
   if (es) description.es = es;
   if (en) description.en = en;
-  if (gl) description.gl = gl;
-  if (!description.es && !description.en && !description.gl) description.es = "";
+  if (fr) description.fr = fr;
+  if (pt) description.pt = pt;
+  if (de) description.de = de;
+  if (!description.es && !description.en && !description.fr && !description.pt && !description.de) description.en = "";
   return description;
 }
 
@@ -104,7 +108,9 @@ export async function createWebsite(formData: FormData, locale = "es"): Promise<
     languages: formLanguages(formData),
     descriptionEs: String(formData.get("descriptionEs") ?? formData.get("description_es") ?? ""),
     descriptionEn: String(formData.get("descriptionEn") ?? formData.get("description_en") ?? ""),
-    descriptionGl: String(formData.get("descriptionGl") ?? formData.get("description_gl") ?? ""),
+    descriptionFr: String(formData.get("descriptionFr") ?? formData.get("description_fr") ?? ""),
+    descriptionPt: String(formData.get("descriptionPt") ?? formData.get("description_pt") ?? ""),
+    descriptionDe: String(formData.get("descriptionDe") ?? formData.get("description_de") ?? ""),
   });
 
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "invalid" };
@@ -169,7 +175,9 @@ export async function updateWebsite(websiteId: string, formData: FormData, local
     languages: formLanguages(formData),
     descriptionEs: String(formData.get("descriptionEs") ?? formData.get("description_es") ?? ""),
     descriptionEn: String(formData.get("descriptionEn") ?? formData.get("description_en") ?? ""),
-    descriptionGl: String(formData.get("descriptionGl") ?? formData.get("description_gl") ?? ""),
+    descriptionFr: String(formData.get("descriptionFr") ?? formData.get("description_fr") ?? ""),
+    descriptionPt: String(formData.get("descriptionPt") ?? formData.get("description_pt") ?? ""),
+    descriptionDe: String(formData.get("descriptionDe") ?? formData.get("description_de") ?? ""),
   });
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "invalid" };
 

@@ -39,7 +39,9 @@ export function WebsiteForm({ locale, dict, mode, websiteId, initial }: WebsiteF
   const [languages, setLanguages] = useState((initial?.languages ?? ["en"]).join(","));
   const [descriptionEs, setDescriptionEs] = useState(initial?.description_i18n?.es ?? prefill.description ?? prefill.descriptionEs ?? "");
   const [descriptionEn, setDescriptionEn] = useState(initial?.description_i18n?.en ?? prefill.descriptionEn ?? "");
-  const [descriptionGl, setDescriptionGl] = useState(initial?.description_i18n?.gl ?? "");
+  const [descriptionFr, setDescriptionFr] = useState(initial?.description_i18n?.fr ?? "");
+  const [descriptionPt, setDescriptionPt] = useState(initial?.description_i18n?.pt ?? "");
+  const [descriptionDe, setDescriptionDe] = useState(initial?.description_i18n?.de ?? "");
   const [suggesting, setSuggesting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -60,13 +62,15 @@ export function WebsiteForm({ locale, dict, mode, websiteId, initial }: WebsiteF
         body: JSON.stringify({ name, url, description: descriptionEs || descriptionEn, locale }),
       });
       const data = (await response.json()) as {
-        suggestion?: { descriptionEs?: string; descriptionEn?: string; descriptionGl?: string; categorySlug?: string; sections?: string[] };
+        suggestion?: { descriptionEs?: string; descriptionEn?: string; descriptionFr?: string; descriptionPt?: string; descriptionDe?: string; categorySlug?: string; sections?: string[] };
         error?: string;
       };
       if (data.suggestion) {
         if (data.suggestion.descriptionEs) setDescriptionEs(data.suggestion.descriptionEs);
         if (data.suggestion.descriptionEn) setDescriptionEn(data.suggestion.descriptionEn);
-        if (data.suggestion.descriptionGl) setDescriptionGl(data.suggestion.descriptionGl);
+        if (data.suggestion.descriptionFr) setDescriptionFr(data.suggestion.descriptionFr);
+        if (data.suggestion.descriptionPt) setDescriptionPt(data.suggestion.descriptionPt);
+        if (data.suggestion.descriptionDe) setDescriptionDe(data.suggestion.descriptionDe);
         if (data.suggestion.categorySlug) setCategorySlug(data.suggestion.categorySlug);
         if (data.suggestion.sections) setSelectedSections(data.suggestion.sections);
       } else {
@@ -92,7 +96,9 @@ export function WebsiteForm({ locale, dict, mode, websiteId, initial }: WebsiteF
     formData.set("languages", languages);
     formData.set("descriptionEs", descriptionEs);
     formData.set("descriptionEn", descriptionEn);
-    formData.set("descriptionGl", descriptionGl);
+    formData.set("descriptionFr", descriptionFr);
+    formData.set("descriptionPt", descriptionPt);
+    formData.set("descriptionDe", descriptionDe);
     selectedSections.forEach((section) => formData.append("sections", section));
 
     const result = mode === "create" ? await createWebsite(formData, locale) : await updateWebsite(websiteId ?? "", formData, locale);
@@ -129,7 +135,7 @@ export function WebsiteForm({ locale, dict, mode, websiteId, initial }: WebsiteF
         </div>
         <div className="space-y-2 md:col-span-2">
           <Label htmlFor="languages">{dict.owner.languages}</Label>
-          <Input id="languages" value={languages} onChange={(event) => setLanguages(event.target.value)} placeholder="es,en,gl" />
+          <Input id="languages" value={languages} onChange={(event) => setLanguages(event.target.value)} placeholder="en,es,fr,pt,de" />
         </div>
       </div>
 
@@ -155,8 +161,12 @@ export function WebsiteForm({ locale, dict, mode, websiteId, initial }: WebsiteF
           <Textarea id="descriptionEn" value={descriptionEn} onChange={(event) => setDescriptionEn(event.target.value)} maxLength={500} rows={5} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="descriptionGl">{dict.owner.descriptionGl}</Label>
-          <Textarea id="descriptionGl" value={descriptionGl} onChange={(event) => setDescriptionGl(event.target.value)} maxLength={500} rows={5} />
+          <Label htmlFor="descriptionFr">{dict.owner.descriptionFr}</Label>
+          <Textarea id="descriptionFr" value={descriptionFr} onChange={(event) => setDescriptionFr(event.target.value)} maxLength={500} rows={5} />
+          <Label htmlFor="descriptionPt">{dict.owner.descriptionPt}</Label>
+          <Textarea id="descriptionPt" value={descriptionPt} onChange={(event) => setDescriptionPt(event.target.value)} maxLength={500} rows={5} />
+          <Label htmlFor="descriptionDe">{dict.owner.descriptionDe}</Label>
+          <Textarea id="descriptionDe" value={descriptionDe} onChange={(event) => setDescriptionDe(event.target.value)} maxLength={500} rows={5} />
         </div>
       </div>
 

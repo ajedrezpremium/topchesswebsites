@@ -9,7 +9,7 @@ Proyecto: **TopChessWebsites**
 Repo público: `https://github.com/ajedrezpremium/topchesswebsites`
 Production Vercel: `https://topchesswebsites.vercel.app`
 Lema: **Chess websites for Chess lovers**
-Idioma i18n: `/es`, `/en`, `/gl`
+Idioma i18n: `/en` (oficial), `/es`, `/fr`, `/pt`, `/de`
 Coste objetivo: **0 €** en demo gratuita (Vercel Hobby + Supabase Free + proveedores con tier gratuito si el usuario los configura; las funciones externas pueden tener límites del proveedor).
 
 **Production actual:** `https://topchesswebsites.vercel.app/es` · **100** webs Founders verificadas · **0** likes iniciales.
@@ -102,10 +102,11 @@ Migraciones incluidas:
 - `0009_agent_persistence.sql`: conversaciones/mensajes agente con RLS por `user_id`.
 - `0010_grants.sql`: grants explícitos de tablas/vistas/funciones.
 - `0011_traffic.sql`: columnas informativas `traffic_*` (Tranco) + vista `ranking` recreada.
+- `0012_traffic_mix.sql`: `traffic_sources` jsonb (desglose por lista) + vista `ranking` recreada.
 
 **Ranking:** `likes_count DESC`, empate `created_at ASC`, posición `1..N`.
 
-**Tráfico web (informativo):** el orden lo decide el voto popular, nunca el tráfico. Como señal secundaria se muestra el rango de popularidad **Tranco** (sucesor reproducible de Alexa, lista Top 1M) con fuente y fecha (`scripts/update-traffic.ts`, `npm run traffic:update`). Ejemplo real: Reddit Tranco #116 con posición por votos #18; Chess.com Tranco #763 con posición #1. Solo ordena por tráfico si el usuario elige expresamente ese criterio. No se muestran visitas mensuales inventadas; `traffic_visits_monthly` queda vacío sin fuente/API verificable. La variación ▲▼ compara con snapshot de hace 7 días si existe. Trigger `sync_likes_count`, **no solo frontend**. Realtime se suscribe a `websites` + `likes`.
+**Tráfico web / popularidad (informativo):** el orden lo decide el voto popular, nunca el tráfico. La popularidad se acredita con un **mix de hasta 5 listas gratuitas**: **Tranco** Top 1M (sucesor reproducible de Alexa), **Majestic Million**, **Cisco Umbrella** Top 1M (descarga libre, sin clave) y, si hay clave gratuita, **Cloudflare Radar** (`CLOUDFLARE_RADAR_TOKEN`) y **Open PageRank** (`OPEN_PAGERANK_KEY`). El rango compuesto es la media geométrica de los rangos de cada lista (`scripts/update-traffic.ts`, `npm run traffic:update`, `--dry-run` disponible). Se guarda el desglose por lista en `traffic_sources` para que la ficha muestre cuántas listas respaldan el dato (n/5). Ejemplo real: Reddit Tranco #116 con posición por votos #18; Chess.com Tranco #763 con posición #1. Solo ordena por tráfico si el usuario elige expresamente ese criterio. No se muestran visitas mensuales inventadas; `traffic_visits_monthly` queda vacío sin fuente/API verificable. La variación ▲▼ compara con snapshot de hace 7 días si existe. Trigger `sync_likes_count`, **no solo frontend**. Realtime se suscribe a `websites` + `likes`.
 
 **Estados:** `pending`, `approved`, `rejected`, `spam`, `archived`. `verified` indica verificación de propiedad, no respaldo editorial. Las webs nuevas nacen `pending`, `verified=false`, `likes_count=0`; admin modera. `verified` puede marcarse tras verificación de propiedad.
 
@@ -121,7 +122,7 @@ Supabase Auth:
 - **Google OAuth**.
 - **GitHub OAuth**.
 - Callback `/{locale}/auth/callback`.
-- Locales `/es`, `/en`, `/gl`.
+- Locales `/en` (oficial), `/es`, `/fr`, `/pt`, `/de`.
 - Sign out server action.
 - `next` validado para rutas internas del locale.
 
@@ -130,9 +131,11 @@ Supabase Dashboard → Authentication → URL Configuration:
 ```txt
 Site URL: ${NEXT_PUBLIC_SITE_URL}
 Redirect URLs:
-${NEXT_PUBLIC_SITE_URL}/es/auth/callback
 ${NEXT_PUBLIC_SITE_URL}/en/auth/callback
-${NEXT_PUBLIC_SITE_URL}/gl/auth/callback
+${NEXT_PUBLIC_SITE_URL}/es/auth/callback
+${NEXT_PUBLIC_SITE_URL}/fr/auth/callback
+${NEXT_PUBLIC_SITE_URL}/pt/auth/callback
+${NEXT_PUBLIC_SITE_URL}/de/auth/callback
 ```
 
 Google OAuth redirige a Supabase `${SUPABASE_URL}/auth/v1/callback`. GitHub OAuth redirige a Supabase `${SUPABASE_URL}/auth/v1/callback`. En los proveedores OAuth, configura client id/secret; el `.env.example` incluye nombres, pero las credenciales reales se configuran en Supabase, no necesariamente en Vercel.
@@ -147,7 +150,7 @@ Rutas:
 - `/{locale}/mis-webs/nueva`
 - `/{locale}/mis-webs/{id}/editar`
 
-Campos: nombre, URL canónica, dominio único, logo, categoría, secciones, país ISO, idiomas, descripción `es/en/gl`, estado propietario vs. moderación, verificado, estadísticas. Dominio duplicado rechazado. Logo upload a Supabase Storage `logos`.
+Campos: nombre, URL canónica, dominio único, logo, categoría, secciones, país ISO, idiomas, descripción `es/en/fr/pt/de`, estado propietario vs. moderación, verificado, estadísticas. Dominio duplicado rechazado. Logo upload a Supabase Storage `logos`.
 
 **Verificación de propiedad** (`verification_token` único por web). Elige una:
 
@@ -171,11 +174,11 @@ Botón verificar comprueba servidor-side. URL/dominio modificada resetea `verifi
 
 ---
 
-## 7. Agente IA 360 · Top Chess IA · Chess AI Agency · XG
+## 7. Agente IA 360 · Top Chess IA
 
-Componente permanente `AiAgentWidget`, inferior derecho, minimizable, **expandible/disminuible**, persistente en `localStorage`, conversación DB opcional para usuarios autenticados en `agent_conversations` + `agent_messages`. Nombre agente: **Top Chess IA**. Identidad proyecto: **Chess AI Agency**. Motor referencia integrada: **`XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0`**. Fuente leída para arquitectura: `C:\Users\param\Documents\CHESS AI AGENCY\XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0.md` (no se commitea su contenido). Icono PRO + tooltip.
+Componente permanente `AiAgentWidget`, inferior derecho, minimizable, **expandible/disminuible**, persistente en `localStorage`, conversación DB opcional para usuarios autenticados en `agent_conversations` + `agent_messages`. Nombre agente: **Top Chess IA**. Botón circular con badge PRO y tooltip/aria-label `Top Chess IA PRO`. La identidad **Chess AI Agency © 2026** aparece solo en el footer.
 
-**Idiomas:** ES/EN/GL.
+**Idiomas:** EN/ES/FR/PT/DE.
 **Voz:** selección `female` / `male`, TTS con `speechSynthesis`, selección de voces por nombre/lang y pitch fallback; STT con `SpeechRecognition` / `webkitSpeechRecognition`, auto-envío configurable. Si el navegador no soporta, mensaje claro; no se inventa soporte.
 **Copiar/pegar:** por mensaje, conversación, input; portapapeles con fallback.
 **Compartir RRSS:** Web Share API, X/Twitter, LinkedIn, Facebook, WhatsApp, Telegram, Email, copiar.
@@ -218,7 +221,7 @@ Admin `/{locale}/admin/moderation`. Cola `pending`; aprobar, rechazar, spam, res
 - `/api/cron/link-check`: comprobador automático HEAD/GET, timeout, marca web caída. Best-effort; 401/403/429 no se marcan como caída porque el sitio responde aunque bloquee bots.
 - `CRON_SECRET`: Vercel Cron envía `Authorization: Bearer $CRON_SECRET`. Sin secreto solo se permite fuera de producción.
 - Script `npm run check-links`.
-- **Auto categorización + resumen:** `/api/ai/suggest` propone descripción ES/EN/GL, categoría, secciones; editable. No bloquea alta si IA falla.
+- **Auto categorización + resumen:** `/api/ai/suggest` propone descripción ES/EN/FR/PT/DE, categoría, secciones; editable. No bloquea alta si IA falla.
 - **Duplicado:** `domain` UNIQUE + check admin.
 - Snapshots diarios + pg_cron opcional.
 
@@ -256,7 +259,7 @@ El script aplica migraciones primero; verifica URL (HEAD + GET fallback; acepta 
 
 ## 11. SEO / rendimiento / accesibilidad / legal
 
-- SSR dinámico + ISR-compatible; `generateMetadata`; canonical + alternates `/es`,`/en`,`/gl`; Open Graph; Twitter; `og:locale`; per-web OG si logo.
+- SSR dinámico + ISR-compatible; `generateMetadata`; canonical + alternates `/en`,`/es`,`/fr`,`/pt`,`/de`; Open Graph; Twitter; `og:locale`; per-web OG si logo.
 - `sitemap.ts` dinámico incluye estáticas + fichas aprobadas + locales + alternates. `robots.ts`; private routes no index.
 - JSON-LD `ItemList`, `WebSite`, `SearchAction`, `BreadcrumbList`, `WebPage`, `Organization`-compatible listed site.
 - Móvil primero; tabla responsive colapsa a tarjetas por toggle + layout; Lighthouse objetivo **>90**; accesibilidad AA; focus; labels; aria; skip link; reduced motion.
@@ -335,7 +338,7 @@ src/components/avatar     chess SVG
 src/lib/actions           server actions websites/auth
 src/lib/ai                router, agent, tools, RAG, guardrails, persistence
 src/lib/supabase          client/server/admin
-src/lib/i18n              ES/EN/GL + locales
+src/lib/i18n              EN/ES/FR/PT/DE + locales
 src/i18n/messages         dictionaries
 supabase/migrations       SQL completo + RLS + triggers + cron + pgvector + storage
 supabase/tests/database   pgTAP

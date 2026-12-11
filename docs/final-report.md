@@ -69,7 +69,7 @@ snapshot triggers? no; snapshot via cron function
 
 - Supabase SSR client/server/admin.
 - Proxy session refresh.
-- `/es/auth`, `/en/auth`, `/gl/auth`, callback.
+- `/en/auth`, `/es/auth`, `/fr/auth`, `/pt/auth`, `/de/auth`, callback.
 - **Magic link**, **Google**, **GitHub**.
 - `visitor`, `user`, `owner`, `admin`; `promote_owner`.
 - Locale-aware redirects safe.
@@ -90,7 +90,7 @@ snapshot triggers? no; snapshot via cron function
 ### Fase 5 · Owner panel + verification
 
 - `/mis-webs`, `/mis-webs/nueva`, `/mis-webs/{id}/editar`.
-- Alta + edición; logo; category; sections; country; languages; descripción `es/en/gl`; status; verification token; stats votes/visits/position evolution; verified/pending.
+- Alta + edición; logo; category; sections; country; languages; descripción `es/en/fr/pt/de`; status; verification token; stats votes/visits/position evolution; verified/pending.
 - AI suggestion button.
 - **Verification** meta tag, `/.well-known/topchesswebsites.txt`, DNS TXT.
 - Token `topchesswebsites`, `_topchesswebsites.domain`, `topchesswebsites-verification=TOKEN`.
@@ -108,9 +108,9 @@ snapshot triggers? no; snapshot via cron function
 
 Implementado:
 
-- Chess AI Agency + `XG_AI_AGENT_ENGINE_MEGAPROMPT_V1.0`; icono PRO + tooltip; project metadata `data-engine`.
+- Agente `Top Chess IA`; botón circular PRO, tooltip/aria-label `Top Chess IA PRO`; sin marca de motor en la UI; footer `Chess AI Agency © 2026`.
 - Open/close, minimize, **expand/shrink**; persistent localStorage + DB optional.
-- ES/EN/GL.
+- EN/ES/FR/PT/DE.
 - TTS `speechSynthesis`; STT `SpeechRecognition` / `webkitSpeechRecognition`; **voice female/male**; auto-send; graceful unsupported.
 - **Copy** message/conversation; **paste**; **share RRSS** native + X + LinkedIn + Facebook + WhatsApp + Telegram + Email + copy.
 - Conversation history; suggestions; sources; safe action buttons; clear.
@@ -154,7 +154,7 @@ compare_websites
 - **Link checker**; **snapshot cron**; vercel crons.
 - **AI auto suggestion**.
 - SSR, sitemap, robots, canonical, OG, JSON-LD, per-web metadata, `ItemList`, `WebSite`, `BreadcrumbList`, `WebPage`.
-- i18n `/es`, `/en`, `/gl`.
+- i18n `/en` (oficial), `/es`, `/fr`, `/pt`, `/de`.
 - Legal `/legal`, `/privacy`, `/cookies`, `/terms`.
 - RGPD privacy; cookie policy; owner terms; legal operator/contact placeholders.
 
@@ -182,10 +182,10 @@ This document + README + DECISIONS + final summary.
 
 - Local: `http://localhost:3000/es` after `npm run dev`.
 - GitHub `main`, Vercel `origin` connected; production `READY`.
-- Public smoke test (sin imprimir credenciales): `/`, `/es`, `/en`, `/gl`, `/es/avatares`; render `Chess websites for Chess lovers`, `TopChessWebsites`, `Top Chess IA`.
+- Public smoke test (sin imprimir credenciales): `/`, `/en`, `/es`, `/fr`, `/pt`, `/de`, `/en/avatares`; render `Chess websites for Chess lovers`, `TopChessWebsites`, `Top Chess IA`.
 - Production Supabase real has `100` approved verified Founders + `website_sections` + `rank_snapshots`; top ranking starts with Chess.com, Lichess, FIDE, ChessBase, 2700chess, Chess Organizers, Ajedrez Premium, Sparkchess… all `likes_count=0`.
 - Portada tipo 2700chess: hero compacto + podio Top 3 + filtros + tabla completa inmediatamente visible, con medallas 1-3 y variación ▲▼ en pills.
-- Tráfico web informativo (Tranco `8PNVV`, sucesor de Alexa): **49/100** dominios en Top 1M — Reddit #116 (posición por votos #18), Chess.com #763 (posición #1), Lichess #1114 (posición #2). El tráfico **nunca** altera el orden por votos; solo ordena si el usuario elige `sort=traffic`. Sin visitas inventadas: SimilarWeb bloquea scraping y `traffic_visits_monthly` queda `null` hasta tener fuente/API.
+- Tráfico web informativo: **mix de hasta 5 listas gratuitas** (Tranco, Majestic Million, Cisco Umbrella, Cloudflare Radar, Open PageRank); rango compuesto por media geométrica y desglose por lista en `traffic_sources` (n/5 en UI). **49/100** dominios en Top 1M — Reddit #116 (posición por votos #18), Chess.com #763 (posición #1), Lichess #1114 (posición #2). El tráfico **nunca** altera el orden por votos; solo ordena si el usuario elige `sort=traffic`. Sin visitas inventadas: SimilarWeb bloquea scraping y `traffic_visits_monthly` queda `null` hasta tener fuente/API.
 - Botón agente: círculo PRO sin texto visible, tooltip `Top Chess IA`.
 - No se inventa dominio propio; URL usada es `topchesswebsites.vercel.app`, real desplegada. Custom domain queda pendiente.
 
@@ -354,7 +354,7 @@ Resultados verificados:
 5. `organization`, `project`, `agent`, `tool`, `approval`, `usage`, `audit` XG tables.
 6. Native streaming providers + tool streaming + attachments + premium voice.
 7. Paid plans + quotas + billing (Vercel + Supabase paid + Stripe optional), fair compute sharing.
-8. Multi-language editorial + Galician/Spanish/English translations.
+8. Multi-language editorial + English/Spanish/French/Portuguese/German translations.
 9. Search full text + `pg_trgm` + pgvector hybrid + scheduled re-embeddings.
 10. Admin bulk tools + spam heuristics + domain reputation.
 11. Ownership verification re-check + periodic verification expiry.

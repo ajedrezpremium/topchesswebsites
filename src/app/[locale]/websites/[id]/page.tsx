@@ -135,7 +135,7 @@ export async function generateMetadata({ params }: WebsiteFichaPageProps): Promi
       url: canonical,
       type: "website",
       images: website.logo_url ? [{ url: website.logo_url }] : undefined,
-      locale: locale === "en" ? "en_US" : locale === "gl" ? "gl_ES" : "es_ES",
+      locale: ({ en: "en_US", es: "es_ES", fr: "fr_FR", pt: "pt_PT", de: "de_DE" } as const)[locale],
     },
     twitter: { card: "summary", title, description, images: website.logo_url ? [website.logo_url] : undefined },
   };

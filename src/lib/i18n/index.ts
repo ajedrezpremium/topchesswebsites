@@ -1,14 +1,18 @@
-import es from "@/i18n/messages/es.json";
 import en from "@/i18n/messages/en.json";
-import gl from "@/i18n/messages/gl.json";
+import es from "@/i18n/messages/es.json";
+import fr from "@/i18n/messages/fr.json";
+import pt from "@/i18n/messages/pt.json";
+import de from "@/i18n/messages/de.json";
 import { DEFAULT_LOCALE, type Locale } from "./locales";
 
-export type Dictionary = typeof es;
+export type Dictionary = typeof en;
 
 const dictionaries: Record<Locale, Dictionary> = {
-  es: es as Dictionary,
   en: en as Dictionary,
-  gl: gl as Dictionary,
+  es: es as Dictionary,
+  fr: fr as Dictionary,
+  pt: pt as Dictionary,
+  de: de as Dictionary,
 };
 
 export function getDictionary(locale: Locale = DEFAULT_LOCALE): Dictionary {
@@ -21,7 +25,7 @@ export function localizedName(
   fallback = "",
 ): string {
   if (!value) return fallback;
-  return value[locale] ?? value.es ?? value.en ?? value.gl ?? Object.values(value)[0] ?? fallback;
+  return value[locale] ?? value.en ?? value.es ?? Object.values(value)[0] ?? fallback;
 }
 
 export function localizedDescription(

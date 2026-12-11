@@ -39,7 +39,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="border-t px-4 py-4 text-center text-xs text-muted-foreground">
-        <span>{SITE_TAGLINE}</span> · <span>{PROJECT_LABEL}</span>
+        <span>{SITE_TAGLINE}</span> · <span>Chess AI Agency © 2026</span>
       </div>
     </footer>
   );

@@ -1,6 +1,20 @@
 import { createClient } from "@supabase/supabase-js";
 import { inflateRawSync } from "node:zlib";
-import { parseTrancoCsv, TRANCO_CSV_URL, TRANCO_LIST_ID_URL, TRANCO_SOURCE } from "../src/lib/traffic";
+import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
+import {
+  CLOUDFLARE_RADAR_URL,
+  MAJESTIC_CSV_URL,
+  OPEN_PAGERANK_URL,
+  TRANCO_CSV_URL,
+  TRANCO_LIST_ID_URL,
+  TRAFFIC_SOURCES,
+  UMBRELLA_CSV_URL,
+  combineTrafficRanks,
+  parseMajesticCsv,
+  parseTrancoCsv,
+  type TrafficSource,
+} from "../src/lib/traffic";
 
 /** Minimal single/multi-entry ZIP reader (stored + deflate, no zip64). */
 export function unzipFirstEntry(buffer: Buffer): string {
@@ -34,47 +48,176 @@ export function unzipFirstEntry(buffer: Buffer): string {
   throw new Error("No CSV entry found in ZIP");
 }
 
-async function fetchText(url: string): Promise<string> {
-  const response = await fetch(url, { headers: { "user-agent": "TopChessWebsites traffic updater" }, signal: AbortSignal.timeout(60000) });
+const USER_AGENT = "TopChessWebsites traffic updater";
+
+async function fetchBuffer(url: string, timeoutMs = 120000): Promise<Buffer> {
+  const response = await fetch(url, { headers: { "user-agent": USER_AGENT }, signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`Fetch failed ${response.status} ${url}`);
-  return response.text();
+  return Buffer.from(await response.arrayBuffer());
 }
 
-async function main() {
-  const dryRun = process.argv.includes("--dry-run");
-  const csvBuffer = Buffer.from(await (await fetch(TRANCO_CSV_URL, { signal: AbortSignal.timeout(120000) })).arrayBuffer());
-  const csvText = unzipFirstEntry(csvBuffer);
-  const ranks = parseTrancoCsv(csvText);
-  let listId = "latest";
-  try { listId = (await fetchText(TRANCO_LIST_ID_URL)).trim() || "latest"; } catch { /* keep latest */ }
-  const source = `${TRANCO_SOURCE}:${listId}`;
-  const checkedAt = new Date().toISOString();
-  console.log(`Tranco domains=${ranks.size} list=${source}`);
+async function fetchJson(url: string, headers: Record<string, string> = {}): Promise<unknown> {
+  const response = await fetch(url, { headers: { "user-agent": USER_AGENT, ...headers }, signal: AbortSignal.timeout(60000) });
+  if (!response.ok) throw new Error(`Fetch failed ${response.status} ${url}`);
+  return response.json();
+}
 
+/** Cloudflare Radar ranking/top payload: result.top_0 = [{ rank, domain }]. */
+export function parseRadarTop(payload: unknown): Map<string, number> {
+  const ranks = new Map<string, number>();
+  const top = (payload as { result?: { top_0?: Array<{ domain?: string; rank?: number }> } } | null)?.result?.top_0;
+  if (!Array.isArray(top)) return ranks;
+  for (const item of top) {
+    const rank = Number(item?.rank);
+    const domain = item?.domain?.toLowerCase();
+    if (domain && Number.isInteger(rank) && rank > 0) ranks.set(domain, rank);
+  }
+  return ranks;
+}
+
+async function loadList(source: TrafficSource): Promise<Map<string, number> | null> {
+  switch (source) {
+    case "tranco":
+      return parseTrancoCsv(unzipFirstEntry(await fetchBuffer(TRANCO_CSV_URL)));
+    case "majestic":
+      return parseMajesticCsv((await fetchBuffer(MAJESTIC_CSV_URL)).toString("utf8"));
+    case "umbrella":
+      return parseTrancoCsv(unzipFirstEntry(await fetchBuffer(UMBRELLA_CSV_URL)));
+    case "radar": {
+      const token = process.env.CLOUDFLARE_RADAR_TOKEN;
+      if (!token) return null;
+      return parseRadarTop(await fetchJson(`${CLOUDFLARE_RADAR_URL}?limit=100&location=WORLD`, { Authorization: `Bearer ${token}` }));
+    }
+    case "openpagerank":
+      return null; // Needs the directory domains; handled in main().
+  }
+}
+
+/** Open PageRank free API: global rank per domain, batches of up to 100. */
+async function loadOpenPageRank(key: string, domains: string[]): Promise<Map<string, number>> {
+  const ranks = new Map<string, number>();
+  for (let index = 0; index < domains.length; index += 100) {
+    const batch = domains.slice(index, index + 100);
+    const url = new URL(OPEN_PAGERANK_URL);
+    for (const domain of batch) url.searchParams.append("domains[]", domain);
+    const payload = await fetchJson(url.toString(), { "API-OPR-KEY": key });
+    const response = (payload as { response?: Array<{ domain?: string; rank?: number | string | null }> } | null)?.response ?? [];
+    for (const item of response) {
+      const rank = Number(item.rank);
+      const domain = item.domain?.toLowerCase();
+      if (domain && Number.isInteger(rank) && rank > 0) ranks.set(domain, rank);
+    }
+  }
+  return ranks;
+}
+
+function seedDomains(): string[] {
+  for (const file of ["seed/founders.verified.json", "seed/founders.json"]) {
+    try {
+      const entries = JSON.parse(readFileSync(file, "utf8")) as Array<{ url?: string }>;
+      if (Array.isArray(entries)) {
+        return entries
+          .map((entry) => entry.url ?? "")
+          .map((url) => { try { return new URL(url).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } })
+          .filter(Boolean);
+      }
+    } catch {
+      // Try the next file.
+    }
+  }
+  return [];
+}
+
+export async function main(): Promise<void> {
+  const dryRun = process.argv.includes("--dry-run");
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
-  if (!supabaseUrl || !serviceRoleKey) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL/SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to update the database (or use --dry-run with founders fallback).");
+  const hasDb = Boolean(supabaseUrl && serviceRoleKey);
+  if (!hasDb && !dryRun) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL/SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to update the database (or run with --dry-run).");
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: websites, error } = await supabase.from("websites").select("id,domain,name").order("domain");
-  if (error) throw error;
-  const rows = websites ?? [];
-  let matched = 0;
-  for (const website of rows) {
-    const domain = String(website.domain).toLowerCase();
-    const rank = ranks.get(domain) ?? null;
-    if (rank) matched += 1;
-    if (dryRun) {
-      if (rank) console.log(rank, domain, website.name);
-      continue;
-    }
-    const { error: updateError } = await supabase
-      .from("websites")
-      .update({ traffic_rank: rank, traffic_source: source, traffic_checked_at: checkedAt })
-      .eq("id", website.id);
-    if (updateError) throw updateError;
+  const supabase = hasDb ? createClient(supabaseUrl!, serviceRoleKey!, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
+  let websites: Array<{ id: string; domain: string; name: string }> = [];
+  let domains: string[] = [];
+  if (supabase) {
+    const { data, error } = await supabase.from("websites").select("id,domain,name").order("domain");
+    if (error) throw error;
+    websites = data ?? [];
+    domains = websites.map((website) => String(website.domain).toLowerCase());
+  } else {
+    domains = seedDomains();
   }
-  console.log(`Websites=${rows.length} matchedTop1M=${matched} dryRun=${dryRun} source=${source}`);
+
+  const lists: Partial<Record<TrafficSource, Map<string, number>>> = {};
+  for (const source of TRAFFIC_SOURCES) {
+    if (source === "openpagerank") continue;
+    try {
+      const ranks = await loadList(source);
+      if (ranks && ranks.size > 0) {
+        lists[source] = ranks;
+        console.log(`${source}: ${ranks.size} domains`);
+      } else {
+        console.log(`${source}: skipped (no data or no token)`);
+      }
+    } catch (error) {
+      console.warn(`${source}: skipped (${error instanceof Error ? error.message : error})`);
+    }
+  }
+  const openPageRankKey = process.env.OPEN_PAGERANK_KEY;
+  if (openPageRankKey && domains.length > 0) {
+    try {
+      const ranks = await loadOpenPageRank(openPageRankKey, domains);
+      if (ranks.size > 0) {
+        lists.openpagerank = ranks;
+        console.log(`openpagerank: ${ranks.size} domains`);
+      }
+    } catch (error) {
+      console.warn(`openpagerank: skipped (${error instanceof Error ? error.message : error})`);
+    }
+  }
+
+  const usedSources = TRAFFIC_SOURCES.filter((source) => lists[source]);
+  if (usedSources.length === 0) throw new Error("No traffic list could be loaded");
+  let trancoListId = "";
+  if (lists.tranco) {
+    try {
+      const response = await fetch(TRANCO_LIST_ID_URL, { signal: AbortSignal.timeout(30000) });
+      if (response.ok) trancoListId = (await response.text()).trim();
+    } catch {
+      // The list id is informational; keep the mix label without it.
+    }
+  }
+  const sourceLabel = `mix:${usedSources.join("+")}${trancoListId ? `@tranco:${trancoListId}` : ""}`;
+  const checkedAt = new Date().toISOString();
+  const mixes = combineTrafficRanks(lists);
+  console.log(`lists=${usedSources.length}/${TRAFFIC_SOURCES.length} domains=${mixes.size} source=${sourceLabel}`);
+
+  if (!hasDb) {
+    for (const domain of domains) {
+      const mix = mixes.get(domain);
+      if (mix) console.log(mix.composite, domain, JSON.stringify(mix.ranks));
+    }
+    console.log(`dryRun=true websites=${domains.length}`);
+    return;
+  }
+
+  let matched = 0;
+  for (const website of websites) {
+    const mix = mixes.get(String(website.domain).toLowerCase()) ?? null;
+    if (mix) matched += 1;
+    const { error } = await supabase!
+      .from("websites")
+      .update({
+        traffic_rank: mix?.composite ?? null,
+        traffic_sources: mix?.ranks ?? null,
+        traffic_source: sourceLabel,
+        traffic_checked_at: checkedAt,
+      })
+      .eq("id", website.id);
+    if (error) throw error;
+  }
+  console.log(`Websites=${websites.length} matched=${matched} sources=${usedSources.join(",")}`);
 }
 
-main().catch((error) => { console.error(error); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => { console.error(error); process.exitCode = 1; });
+}

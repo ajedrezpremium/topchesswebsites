@@ -43,6 +43,7 @@ export interface Website {
   likes_month?: number;
   visits_count?: number;
   traffic_rank?: number | null;
+  traffic_sources?: Record<string, number> | null;
   traffic_source?: string | null;
   traffic_checked_at?: string | null;
   traffic_visits_monthly?: number | null;

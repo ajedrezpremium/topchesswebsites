@@ -56,8 +56,8 @@
     "showing": "Mostrando",
     "of": "de",
     "traffic": "Tráfico web",
-    "trafficNote": "Popularidad web informativa (Tranco). No cambia el orden: manda el voto popular.",
-    "trafficUnranked": "Fuera del Top 1M"
+    "trafficNote": "Popularidad web informativa: mix de hasta 5 listas gratuitas (Tranco, Majestic, Umbrella, Cloudflare Radar, Open PageRank). No cambia el orden: manda el voto popular.",
+    "trafficUnranked": "Fuera de las listas Top 1M"
   },
   "filters": {
     "title": "Filtros",
@@ -89,7 +89,7 @@
     "section": "Sección",
     "change": "Variación",
     "status": "Estado",
-    "traffic": "Tráfico (Tranco)"
+    "traffic": "Popularidad (mix)"
   },
   "likes": {
     "maxReached": "Has llegado al máximo de 10 me gusta activos.",
@@ -117,8 +117,10 @@
     "country": "País (ISO 3166-1 alpha-2)",
     "languages": "Idiomas (códigos separados por comas)",
     "descriptionEs": "Descripción en español (máx. 140 caracteres sugeridos)",
-    "descriptionEn": "Description in English",
-    "descriptionGl": "Descrición en galego",
+    "descriptionEn": "Descripción en inglés",
+    "descriptionFr": "Descripción en francés",
+    "descriptionPt": "Descripción en portugués",
+    "descriptionDe": "Descripción en alemán",
     "status": "Estado",
     "createdAt": "Alta",
     "votes": "Votos",
