@@ -69,14 +69,14 @@ export function LikeButton({ websiteId, locale, dict, compact = false }: LikeBut
     }
   }
 
-  const label = liked ? dict.ranking.unlike : dict.ranking.like;
+  const visibleLabel = liked ? dict.ranking.liked : dict.ranking.notLiked;
   return (
     <div className={cn("space-y-1", compact ? "" : "min-w-32")}>
       {loggedIn ? (
         <Button type="button" size={compact ? "sm" : "default"} variant={liked ? "default" : "outline"} onClick={() => void onClick()} disabled={pending} className={cn("gap-2", popping ? "piece-pop" : "")}>
           <Heart className={cn("h-4 w-4", liked ? "fill-current" : "")} aria-hidden="true" />
-          <span className="sr-only">{label}</span>
-          <span aria-hidden="true">{liked ? dict.ranking.liked : dict.ranking.notLiked}</span>
+          <span className="sr-only">{visibleLabel}</span>
+          <span aria-hidden="true">{visibleLabel}</span>
         </Button>
       ) : (
         <Button asChild size={compact ? "sm" : "default"} variant="outline" className="gap-2">

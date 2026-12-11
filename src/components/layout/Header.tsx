@@ -28,7 +28,7 @@ export async function Header({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={SITE_NAME}>
+        <Link href={`/${locale}`} className="flex items-center gap-3">
           <ChessPieceAvatar piece="king" size={42} decorative />
           <span className="leading-tight">
             <span className="block font-serif text-lg font-semibold">{SITE_NAME}</span>
