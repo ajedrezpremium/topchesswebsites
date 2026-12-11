@@ -286,7 +286,7 @@ Resultados verificados:
 
 - **Typecheck:** PASS.
 - **ESLint:** PASS, 0 errores / 0 warnings.
-- **Vitest:** **25/25** PASS.
+- **Vitest:** **27/27** PASS.
 - **Next.js production build:** PASS.
 - **Supabase local:** Docker + Supabase CLI, migraciones `0001`…`0010` aplicadas.
 - **PgTAP:** **29/29** PASS: schema, **votación no duplicada**, **máximo 10**, remove/add, `likes_count`, **reorder**, `created_at`, `position`, **RLS** anon/owner/admin, snapshots.

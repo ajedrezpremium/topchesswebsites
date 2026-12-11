@@ -189,9 +189,9 @@ async function executeTool(call: ToolCall, locale: Locale): Promise<ToolResult> 
 
   if (call.name === "submit_website") {
     const params: Record<string, string> = {};
-    if (typeof args.name === "string") params.name = args.name;
-    if (typeof args.url === "string") params.url = args.url;
-    if (typeof args.category === "string") params.category = args.category;
+    if (typeof args.name === "string" && args.name.trim() && args.name.trim().length <= 120) params.name = args.name.trim();
+    if (typeof args.url === "string" && /^(https?:\/\/)?[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?$/i.test(args.url.trim())) params.url = args.url.trim();
+    if (typeof args.category === "string" && CATEGORIES.some((category) => category.slug === args.category)) params.category = args.category;
     if (typeof args.description === "string") params.descriptionEs = args.description;
     const search = new URLSearchParams(params);
     const qs = search.toString();
@@ -387,6 +387,14 @@ async function runOfflineAgent(input: AgentInput, locale: Locale): Promise<AiRes
   return { answer: result.content, actions, sources, provider: "offline-directory" };
 }
 
+export function hasDeterministicActionIntent(message: string): boolean {
+  const text = normalizeText(message);
+  // Ranking/FAQ explanations must not trigger a vote confirmation.
+  if (/explica|explain|como funciona|how does|faq|pregunta frecuente/.test(text)) return false;
+  return /subir|anadir|alta|submit|add.*(web|website|site)|register.*(web|website|site)|propietario|owner|me gusta|like|votar|vote|quitar|remove|unlike|submit_website|like_website|unlike_website|filter_websites|open_ficha/.test(text)
+    || (/abre|abrir|open|ficha|profile/.test(text) && text.length < 220);
+}
+
 export async function runAgent(input: AgentInput): Promise<AiResponse> {
   const locale: Locale = input.locale === "en" || input.locale === "gl" ? input.locale : "es";
   const message = sanitizePlainText(input.message, 2000).trim();
@@ -432,8 +440,20 @@ export async function runAgent(input: AgentInput): Promise<AiResponse> {
       });
 
       if (response.toolCalls.length === 0) {
+        let answer = response.content;
+        // Deterministic fallback: natural submit/like/open intents must still
+        // produce a confirmed action even when the model answers in prose only.
+        if (collectedActions.length === 0 && hasDeterministicActionIntent(message)) {
+          const offline = await runOfflineAgent({ ...input, message }, locale);
+          collectedActions.push(...(offline.actions ?? []));
+          const seenSources = new Set(collectedSources.map((source) => source.id));
+          for (const source of offline.sources ?? []) {
+            if (!seenSources.has(source.id)) collectedSources.push(source);
+          }
+          if (!answer.trim()) answer = offline.answer;
+        }
         return {
-          answer: applyGuardrails(response.content || (await runOfflineAgent({ ...input, message }, locale)).answer),
+          answer: applyGuardrails(answer || (await runOfflineAgent({ ...input, message }, locale)).answer),
           actions: collectedActions,
           sources: collectedSources,
           provider: response.provider,
