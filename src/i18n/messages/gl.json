@@ -54,7 +54,10 @@
     "cardsView": "Tarxetas",
     "top10": "Top 10 destacado",
     "showing": "Amosando",
-    "of": "de"
+    "of": "de",
+    "traffic": "Tráfico web",
+    "trafficNote": "Popularidade web informativa (Tranco). Non cambia a orde: manda o voto popular.",
+    "trafficUnranked": "Fóra do Top 1M"
   },
   "filters": {
     "title": "Filtros",
@@ -85,7 +88,8 @@
     "language": "Idioma",
     "section": "Sección",
     "change": "Variación",
-    "status": "Estado"
+    "status": "Estado",
+    "traffic": "Tráfico (Tranco)"
   },
   "likes": {
     "maxReached": "Chegaches ao máximo de 10 gústame activos.",

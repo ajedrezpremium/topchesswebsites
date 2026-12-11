@@ -14,6 +14,7 @@ import { categoryName, sectionName } from "@/lib/categories";
 import { getDictionary, type Dictionary } from "@/lib/i18n";
 import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { formatPositionChange, rankingDescription } from "@/lib/ranking";
+import { formatTrafficRank } from "@/lib/traffic";
 import { createSupabaseServerClient, getAuthUser } from "@/lib/supabase/server";
 import { SITE_NAME } from "@/lib/site";
 import type { Website } from "@/lib/types";
@@ -256,6 +257,9 @@ export default async function WebsiteFichaPage({ params }: WebsiteFichaPageProps
               <div className="flex justify-between"><span>{dict.ranking.change}</span><span>{formatPositionChange(website.position_change)}</span></div>
               <div className="flex justify-between"><span>{dict.filters.weekly}</span><span>{website.likes_week ?? 0}</span></div>
               <div className="flex justify-between"><span>{dict.owner.visits}</span><span>{website.visits_count ?? 0}</span></div>
+              <div className="flex justify-between"><span>{dict.ranking.traffic}</span><span>{website.traffic_rank ? formatTrafficRank(website.traffic_rank, locale) : dict.ranking.trafficUnranked}</span></div>
+              {website.traffic_visits_monthly ? <div className="flex justify-between"><span>{dict.ranking.traffic}</span><span>{new Intl.NumberFormat(locale).format(website.traffic_visits_monthly)}</span></div> : null}
+              <p className="pt-1 text-xs text-muted-foreground">{dict.ranking.trafficNote}</p>
               {website.is_down ? <Badge variant="destructive">{dict.moderation.down}</Badge> : null}
             </CardContent>
           </Card>

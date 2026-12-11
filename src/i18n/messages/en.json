@@ -54,7 +54,10 @@
     "cardsView": "Cards",
     "top10": "Featured top 10",
     "showing": "Showing",
-    "of": "of"
+    "of": "of",
+    "traffic": "Web traffic",
+    "trafficNote": "Informational web popularity (Tranco). It does not change the order: popular vote rules.",
+    "trafficUnranked": "Outside Top 1M"
   },
   "filters": {
     "title": "Filters",
@@ -85,7 +88,8 @@
     "language": "Language",
     "section": "Section",
     "change": "Change",
-    "status": "Status"
+    "status": "Status",
+    "traffic": "Traffic (Tranco)"
   },
   "likes": {
     "maxReached": "You reached the maximum of 10 active likes.",

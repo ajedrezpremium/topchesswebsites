@@ -14,6 +14,7 @@ export const RANKING_SORTS = [
   "description",
   "likes",
   "likes_week",
+  "traffic",
   "created_at",
   "status",
 ] as const;
@@ -35,6 +36,7 @@ const SORT_COLUMNS: Record<RankingSort, string> = {
   description: "description_sort",
   likes: "likes_count",
   likes_week: "likes_week",
+  traffic: "traffic_rank",
   created_at: "created_at",
   status: "status",
 };

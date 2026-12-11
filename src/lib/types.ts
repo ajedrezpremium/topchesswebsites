@@ -42,6 +42,10 @@ export interface Website {
   likes_week?: number;
   likes_month?: number;
   visits_count?: number;
+  traffic_rank?: number | null;
+  traffic_source?: string | null;
+  traffic_checked_at?: string | null;
+  traffic_visits_monthly?: number | null;
   is_down?: boolean;
   last_checked_at?: string | null;
   last_http_status?: number | null;

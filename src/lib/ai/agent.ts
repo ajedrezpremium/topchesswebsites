@@ -59,6 +59,7 @@ function websiteSummary(website: Website, locale: Locale): string {
     `Idiomas: ${(website.languages ?? []).join(", ") || "desconocido"}`,
     `Me gusta: ${website.likes_count}`,
     `Posición: ${website.position ?? "sin dato"}`,
+    `Tráfico web (Tranco, informativo; no altera la posición por votos): ${website.traffic_rank ? `#${website.traffic_rank}` : "fuera del Top 1M"}`,
     `Verificada: ${website.verified ? "sí" : "pendiente"}`,
     `Estado: ${website.status}`,
     `Descripción: ${description}`,
@@ -119,6 +120,7 @@ function inferFilters(message: string): Record<string, string> {
   if (/ranking/.test(text)) params.section = "ranking";
   if (/novedades|new/.test(text)) params.novedades = "true";
   if (/mas votadas esta semana|most voted this week|weekly/.test(text)) params.weekly = "true";
+  if (/mas visitas|mas trafico|mayor trafico|most visited|most traffic|traffic|visitas|popularidad|popularity/.test(text)) params.sort = "traffic";
   return params;
 }
 
@@ -137,12 +139,12 @@ function recommendationAnswer(websites: Website[], locale: Locale, heading: stri
 
 function rankingExplanation(locale: Locale): string {
   if (locale === "en") {
-    return `Ranking is ordered by likes_count DESC; ties are broken by created_at ASC (older first); positions are 1..N. Position change compares current position with the snapshot from 7 days ago when available. One like per user per website; toggle add/remove. Each user can have at most ${MAX_LIKES_PER_USER} active likes (MAX_LIKES_PER_USER, default 10); to add another, remove another. Voting requires login. Realtime updates keep counters fresh; daily rank_snapshots power 7-day changes. Pending/unverified sites are shown according to moderation status; verified means ownership verification, not editorial endorsement.`;
+    return `Ranking is ordered by likes_count DESC; ties are broken by created_at ASC (older first); positions are 1..N. Position change compares current position with the snapshot from 7 days ago when available. One like per user per website; toggle add/remove. Each user can have at most ${MAX_LIKES_PER_USER} active likes (MAX_LIKES_PER_USER, default 10); to add another, remove another. Voting requires login. Realtime updates keep counters fresh; daily rank_snapshots power 7-day changes. Pending/unverified sites are shown according to moderation status; verified means ownership verification, not editorial endorsement. Web traffic rank (Tranco, the Alexa successor) is shown only as information: it never changes the vote-based position unless the user explicitly sorts by traffic.`;
   }
   if (locale === "gl") {
-    return `O ranking ordénase por likes_count DESC; os empates desempátanse por created_at ASC; posicións 1..N. A variación compara a posición actual co snapshot de hai 7 días se existe. Un gústame por usuario e web; alternar engadir/quitar. Cada usuario pode ter como máximo ${MAX_LIKES_PER_USER} gústame activos; para engadir outro, quita outro. Necesitas iniciar sesión. Actualización en tempo real; rank_snapshots diario.`;
+    return `O ranking ordénase por likes_count DESC; os empates desempátanse por created_at ASC; posicións 1..N. A variación compara a posición actual co snapshot de hai 7 días se existe. Un gústame por usuario e web; alternar engadir/quitar. Cada usuario pode ter como máximo ${MAX_LIKES_PER_USER} gústame activos; para engadir outro, quita outro. Necesitas iniciar sesión. Actualización en tempo real; rank_snapshots diario. O tráfico web (Tranco, sucesor de Alexa) é só informativo: non cambia a posición por votos salvo orde expresa por tráfico.`;
   }
-  return `El ranking se ordena por likes_count descendente; los empates se desempatan por created_at ascendente, más antiguas primero; posiciones 1..N. La variación compara la posición actual con la foto de hace 7 días si existe. Un voto por usuario y web; toggle dar/quitar. Cada usuario puede tener como máximo ${MAX_LIKES_PER_USER} me gusta activos (MAX_LIKES_PER_USER, por defecto 10); al llegar al límite, quita otro. Requiere login. Actualización en tiempo real; snapshots diarios en rank_snapshots. "Verificada" se refiere a verificación de propiedad, no a respaldo editorial.`;
+  return `El ranking se ordena por likes_count descendente; los empates se desempatan por created_at ascendente, más antiguas primero; posiciones 1..N. La variación compara la posición actual con la foto de hace 7 días si existe. Un voto por usuario y web; toggle dar/quitar. Cada usuario puede tener como máximo ${MAX_LIKES_PER_USER} me gusta activos (MAX_LIKES_PER_USER, por defecto 10); al llegar al límite, quita otro. Requiere login. Actualización en tiempo real; snapshots diarios en rank_snapshots. El tráfico web (Tranco, sucesor de Alexa) es solo informativo: no cambia la posición por votos salvo que ordenes expresamente por tráfico. "Verificada" se refiere a verificación de propiedad, no a respaldo editorial.`;
 }
 
 function faqAnswer(locale: Locale): string {
@@ -230,6 +232,7 @@ async function executeTool(call: ToolCall, locale: Locale): Promise<ToolResult> 
         section: typeof args.section === "string" ? args.section : undefined,
         language: typeof args.language === "string" ? args.language : undefined,
         country: typeof args.country === "string" ? args.country : undefined,
+        sort: typeof args.sort === "string" ? args.sort : undefined,
         pageSize: typeof args.limit === "number" ? args.limit : 8,
         page: 1,
         locale,

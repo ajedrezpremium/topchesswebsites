@@ -15,7 +15,8 @@
     "verify:founders": "tsx scripts/seed-founders.ts --verify-only",
     "seed:founders:insert": "tsx scripts/seed-founders.ts",
     "check-links": "tsx scripts/check-links.ts",
-    "seed": "tsx scripts/seed-founders.ts"
+    "seed": "tsx scripts/seed-founders.ts",
+    "traffic:update": "tsx scripts/update-traffic.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

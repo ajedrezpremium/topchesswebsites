@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ExternalLink, LayoutGrid, TableIcon } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, LayoutGrid, TableIcon, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +13,7 @@ import { categoryName, sectionName } from "@/lib/categories";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
 import { formatPositionChange, positionChangeLabel, rankingDescription } from "@/lib/ranking";
+import { formatTrafficRank, trafficLabel } from "@/lib/traffic";
 import type { RankingResult, Website } from "@/lib/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { LikeButton } from "./LikeButton";
@@ -57,10 +58,10 @@ function PositionChange({ website }: { website: Website }) {
   const Icon = kind === "up" ? ArrowUp : kind === "down" ? ArrowDown : undefined;
   return (
     <span
-      className={kind === "up" ? "text-emerald-600 dark:text-emerald-400" : kind === "down" ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${kind === "up" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : kind === "down" ? "bg-red-500/15 text-red-700 dark:text-red-300" : "bg-muted text-muted-foreground"}`}
       title={kind === "new" ? "Sin snapshot de hace 7 días" : `Variación vs. hace 7 días`}
     >
-      {Icon ? <Icon className="mr-1 inline h-3 w-3" aria-hidden="true" /> : null}
+      {Icon ? <Icon className="mr-0.5 h-3 w-3" aria-hidden="true" /> : null}
       {formatPositionChange(change)}
     </span>
   );
@@ -166,9 +167,9 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
       {items.length === 0 ? (
         <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">{dict.ranking.noResults}</div>
       ) : mode === "table" ? (
-        <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full min-w-[1100px] text-sm">
-            <thead className="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+        <div className="overflow-x-auto rounded-2xl border bg-card shadow-sm">
+          <table className="w-full min-w-[1180px] text-sm">
+            <thead className="bg-muted text-left text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="px-3 py-3">{dict.ranking.position}</th>
                 <th className="px-3 py-3">{dict.ranking.change}</th>
@@ -181,14 +182,17 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
                 <th className="px-3 py-3">{dict.ranking.language}</th>
                 <th className="px-3 py-3">{dict.ranking.description}</th>
                 <th className="px-3 py-3">{dict.ranking.likes}</th>
+                <th className="px-3 py-3" title={dict.ranking.trafficNote}>{dict.ranking.traffic}</th>
                 <th className="px-3 py-3">{dict.ranking.createdAt}</th>
                 <th className="px-3 py-3">{dict.ranking.status}</th>
               </tr>
             </thead>
             <tbody>
               {items.map((website, index) => (
-                <tr key={website.id} className="border-t align-top hover:bg-muted/30">
-                  <td className="px-3 py-3 font-serif text-base font-semibold">{website.position ?? index + 1}</td>
+                <tr key={website.id} className={`border-t align-top transition-colors hover:bg-primary/5 ${index % 2 === 1 ? "bg-muted/25" : ""}`}>
+                  <td className="px-3 py-3">
+                    {(() => { const pos = website.position ?? index + 1; const medal = pos === 1 ? "bg-amber-400 text-amber-950" : pos === 2 ? "bg-slate-300 text-slate-900" : pos === 3 ? "bg-[#cd7f32] text-white" : ""; return medal ? <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-serif text-sm font-bold tabular-nums shadow-sm ${medal}`} aria-label={`#${pos}`}>{pos}</span> : <span className="pl-1 font-serif text-base font-semibold tabular-nums text-muted-foreground">{pos}</span>; })()}
+                  </td>
                   <td className="px-3 py-3 text-xs"><PositionChange website={website} /></td>
                   <td className="px-3 py-3"><WebsiteLogo website={website} locale={locale} /></td>
                   <td className="px-3 py-3">
@@ -217,6 +221,9 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
                   <td className="px-3 py-3">
                     <div className="mb-2 font-semibold">{website.likes_count}</div>
                     <LikeButton websiteId={website.id} locale={locale} dict={dict} compact />
+                  </td>
+                  <td className="px-3 py-3 whitespace-nowrap" title={website.traffic_rank ? `${dict.ranking.trafficNote} ${trafficLabel(website.traffic_rank, locale)}` : dict.ranking.trafficUnranked}>
+                    {website.traffic_rank ? <span className="inline-flex items-center gap-1 font-medium"><TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />{formatTrafficRank(website.traffic_rank, locale)}</span> : <span className="text-muted-foreground">—</span>}
                   </td>
                   <td className="px-3 py-3 whitespace-nowrap">{new Date(website.created_at).toLocaleDateString(locale)}</td>
                   <td className="px-3 py-3">
@@ -248,6 +255,7 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
                   <Badge variant="secondary">{categoryName(websiteCategory(website), locale)}</Badge>
                   {website.country ? <Badge variant="outline">{website.country}</Badge> : null}
                   {(website.languages ?? []).slice(0, 3).map((lang) => <Badge key={lang} variant="outline">{lang}</Badge>)}
+                  {website.traffic_rank ? <Badge variant="outline" className="gap-1" title={dict.ranking.trafficNote}><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale)}</Badge> : null}
                 </div>
               </CardHeader>
               <CardContent className="flex flex-1 flex-col justify-between gap-4">

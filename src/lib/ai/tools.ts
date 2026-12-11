@@ -29,7 +29,7 @@ export const AGENT_TOOLS: ToolDefinition[] = [
         country: { type: "string" },
         novedades: { type: "boolean" },
         weekly: { type: "boolean" },
-        sort: { type: "string", enum: ["position", "likes", "likes_week", "created_at", "name", "change", "category"] },
+        sort: { type: "string", enum: ["position", "likes", "likes_week", "traffic", "created_at", "name", "change", "category"] },
       },
     },
   },
