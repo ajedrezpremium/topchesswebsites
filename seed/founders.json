@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "Chess.com",
+    "url": "https://www.chess.com",
+    "categorySlug": "jugar",
+    "sections": ["novedades", "aperturas", "ranking", "torneos", "partidas-en-vivo", "comunidad-foros", "noticias"],
+    "country": "US",
+    "languages": ["en", "es", "fr", "de"],
+    "descriptionEs": "Plataforma global para jugar, aprender, seguir partidas y competir en ajedrez online.",
+    "descriptionEn": "Global platform for playing, learning, watching games and competing in online chess."
+  },
+  {
+    "name": "Lichess",
+    "url": "https://lichess.org",
+    "categorySlug": "jugar",
+    "sections": ["aperturas", "base-datos", "ranking", "torneos", "partidas-en-vivo", "estudios-finales", "comunidad-foros"],
+    "country": "FR",
+    "languages": ["en", "es", "fr", "de", "gl"],
+    "descriptionEs": "Plataforma libre y gratuita para jugar, analizar, estudiar y seguir ajedrez online.",
+    "descriptionEn": "Free, open platform for playing, analyzing, studying and watching chess online."
+  },
+  {
+    "name": "FIDE",
+    "url": "https://www.fide.com",
+    "categorySlug": "competir",
+    "sections": ["novedades", "ranking", "torneos", "noticias"],
+    "country": "LU",
+    "languages": ["en"],
+    "descriptionEs": "Federación Internacional de Ajedrez: reglas, ratings, torneos, rankings y eventos mundiales.",
+    "descriptionEn": "International Chess Federation: rules, ratings, tournaments, rankings and world events."
+  },
+  {
+    "name": "ChessBase",
+    "url": "https://www.chessbase.com",
+    "categorySlug": "analizar-ia",
+    "sections": ["base-datos", "aperturas", "noticias", "novedades"],
+    "country": "DE",
+    "languages": ["en", "de"],
+    "descriptionEs": "Software, bases de datos, noticias, torneos y análisis profesional de ajedrez.",
+    "descriptionEn": "Chess software, databases, news, tournaments and professional analysis."
+  },
+  {
+    "name": "2700chess",
+    "url": "https://2700chess.com",
+    "categorySlug": "competir",
+    "sections": ["ranking", "novedades", "partidas-en-vivo"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Rankings, listas históricas, estadísticas y seguimiento de jugadores de élite.",
+    "descriptionEn": "Rankings, historical lists, statistics and tracking of elite players."
+  },
+  {
+    "name": "Chess Organizers",
+    "url": "https://www.chessorganizers.com",
+    "categorySlug": "organizar",
+    "sections": ["torneos", "novedades", "noticias"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Recursos y comunidad para organizar torneos, arbitrar y gestionar eventos de ajedrez.",
+    "descriptionEn": "Resources and community for running tournaments, arbitration and chess events."
+  },
+  {
+    "name": "Ajedrez Premium",
+    "url": "https://www.ajedrezpremium.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades", "noticias", "comunidad-foros"],
+    "country": "ES",
+    "languages": ["es"],
+    "descriptionEs": "Web española de ajedrez con noticias, artículos, recursos y comunidad.",
+    "descriptionEn": "Spanish chess site with news, articles, resources and community."
+  },
+  {
+    "name": "Sparkchess",
+    "url": "https://sparkchess.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "comunidad-foros", "novedades"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Plataforma para jugar ajedrez online, ver partidas y aprender en el navegador.",
+    "descriptionEn": "Online chess platform for playing, watching games and learning in the browser."
+  },
+  {
+    "name": "Chess-Results",
+    "url": "https://chess-results.com",
+    "categorySlug": "competir",
+    "sections": ["torneos", "ranking", "base-datos", "partidas-en-vivo"],
+    "country": "DE",
+    "languages": ["en", "de", "es", "fr"],
+    "descriptionEs": "Resultados, clasificaciones, emparejamientos y partidas de torneos de ajedrez.",
+    "descriptionEn": "Tournament results, standings, pairings and games for chess events."
+  },
+  {
+    "name": "ChessGames",
+    "url": "https://www.chessgames.com",
+    "categorySlug": "informacion",
+    "sections": ["base-datos", "estudios-finales", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Base de datos de partidas, jugadores, torneos, análisis y foros de ajedrez.",
+    "descriptionEn": "Database of chess games, players, tournaments, analysis and forums."
+  },
+  {
+    "name": "ChessKid",
+    "url": "https://www.chesskid.com",
+    "categorySlug": "ninos",
+    "sections": ["novedades", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Ajedrez infantil seguro con lecciones, práctica, puzzles y competiciones.",
+    "descriptionEn": "Safe kids chess with lessons, practice, puzzles and competitions."
+  },
+  {
+    "name": "Chessable",
+    "url": "https://www.chessable.com",
+    "categorySlug": "aprender",
+    "sections": ["aperturas", "estudios-finales", "novedades"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Entrenamiento con repetición espaciada, cursos, libros y repertorio de aperturas.",
+    "descriptionEn": "Spaced-repetition training, courses, books and opening repertoire."
+  },
+  {
+    "name": "ChessTempo",
+    "url": "https://www.chesstempo.com",
+    "categorySlug": "entrenar",
+    "sections": ["base-datos", "estudios-finales", "comunidad-foros"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Táctica, servidor de problemas, estadísticas y entrenamiento de ajedrez.",
+    "descriptionEn": "Tactics, problem server, statistics and chess training."
+  },
+  {
+    "name": "ChessMood",
+    "url": "https://www.chessmood.com",
+    "categorySlug": "aprender",
+    "sections": ["aperturas", "estudios-finales", "novedades"],
+    "country": "ES",
+    "languages": ["en", "es"],
+    "descriptionEs": "Cursos de ajedrez, repertorio, estrategia, táctica y entrenamiento estructurado.",
+    "descriptionEn": "Chess courses, repertoire, strategy, tactics and structured training."
+  },
+  {
+    "name": "YottaChess",
+    "url": "https://yottachess.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "ranking"],
+    "country": "ES",
+    "languages": ["es", "en"],
+    "descriptionEs": "Información, rankings, torneos y actualidad del ajedrez profesional.",
+    "descriptionEn": "Information, rankings, tournaments and news for professional chess."
+  },
+  {
+    "name": "RadarChess",
+    "url": "https://radarchess.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "comunidad-foros"],
+    "country": "ES",
+    "languages": ["es", "en"],
+    "descriptionEs": "Actualidad, artículos, vídeos y comunidad ajedrecística en español.",
+    "descriptionEn": "Chess news, articles, videos and Spanish-language community."
+  },
+  {
+    "name": "ChessMentorAI",
+    "url": "https://chessmentorai.com",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Asistencia de ajedrez con IA para aprender, revisar partidas y mejorar.",
+    "descriptionEn": "AI chess assistance for learning, reviewing games and improving."
+  },
+  {
+    "name": "Reddit Chess",
+    "url": "https://www.reddit.com/r/chess",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros", "novedades", "noticias"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Comunidad global para discutir partidas, preguntas, noticias y recursos de ajedrez.",
+    "descriptionEn": "Global community for games, questions, news and chess resources."
+  },
+  {
+    "name": "TourneyRadar",
+    "url": "https://www.tourneyradar.com",
+    "categorySlug": "competir",
+    "sections": ["torneos", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Calendario y mapa de torneos de ajedrez locales, regionales y online.",
+    "descriptionEn": "Calendar and map of local, regional and online chess tournaments."
+  },
+  {
+    "name": "ChessDom",
+    "url": "https://www.chessdom.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "torneos", "partidas-en-vivo"],
+    "country": "RU",
+    "languages": ["en", "ru"],
+    "descriptionEs": "Noticias, torneos, partidas en vivo y recursos de la comunidad ajedrecística.",
+    "descriptionEn": "News, tournaments, live games and resources for the chess community."
+  },
+  {
+    "name": "ChessTV",
+    "url": "https://chesstv.com",
+    "categorySlug": "informacion",
+    "sections": ["tv-streaming", "partidas-en-vivo", "torneos"],
+    "country": "FR",
+    "languages": ["en"],
+    "descriptionEs": "Vídeos, streams, partidas en vivo y contenidos televisivos de ajedrez.",
+    "descriptionEn": "Chess videos, streams, live games and television content."
+  },
+  {
+    "name": "365Chess",
+    "url": "https://www.365chess.com",
+    "categorySlug": "informacion",
+    "sections": ["base-datos", "aperturas", "estudios-finales"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Partidas, jugadores, torneos, aperturas y bases de datos para consultar ajedrez.",
+    "descriptionEn": "Games, players, tournaments, openings and databases for chess."
+  },
+  {
+    "name": "Chess24",
+    "url": "https://chess24.com",
+    "categorySlug": "informacion",
+    "sections": ["partidas-en-vivo", "noticias", "aperturas", "torneos"],
+    "country": "NO",
+    "languages": ["en"],
+    "descriptionEs": "Contenidos, vídeos, partidas, torneos y recursos de ajedrez; consulta su web actual.",
+    "descriptionEn": "Chess content, videos, games, tournaments and resources; see current site."
+  },
+  {
+    "name": "ChessArena",
+    "url": "https://www.chessarena.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "comunidad-foros", "torneos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Plataforma para jugar, ver partidas, competir y comunidad de ajedrez.",
+    "descriptionEn": "Platform for playing, watching games, competing and chess community."
+  },
+  {
+    "name": "Internet Chess Club",
+    "url": "https://www.chessclub.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "torneos", "comunidad-foros", "tv-streaming"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Club online para jugar, ver partidas, torneos, lecciones y comunidad.",
+    "descriptionEn": "Online club for playing, watching games, tournaments, lessons and community."
+  },
+  {
+    "name": "Chess Heroes",
+    "url": "https://www.chessheroes.com",
+    "categorySlug": "ninos",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Ajedrez educativo y recursos para aprender paso a paso; consulta contenido actual.",
+    "descriptionEn": "Educational chess and step-by-step learning resources; see current content."
+  },
+  {
+    "name": "Red Hot Pawn",
+    "url": "https://www.redhotpawn.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "comunidad-foros", "torneos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Ajedrez por correspondencia y online con comunidad, torneos y partidas.",
+    "descriptionEn": "Correspondence and online chess with community, tournaments and games."
+  },
+  {
+    "name": "PyChess",
+    "url": "https://www.pychess.org",
+    "categorySlug": "jugar",
+    "sections": ["novedades", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Servidor de ajedrez online gratuito con variantes, salas y comunidad.",
+    "descriptionEn": "Free online chess server with variants, rooms and community."
+  },
+  {
+    "name": "Chess Variants",
+    "url": "https://www.chessvariants.com",
+    "categorySlug": "informacion",
+    "sections": ["base-datos", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Enciclopedia y comunidad sobre variantes, reglas, piezas y juegos derivados del ajedrez.",
+    "descriptionEn": "Encyclopedia and community for variants, rules, pieces and chess-derived games."
+  },
+  {
+    "name": "Chess Programming Wiki",
+    "url": "https://www.chessprogramming.org",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades", "base-datos"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Wiki técnico sobre motores, búsqueda, evaluación y programación de ajedrez.",
+    "descriptionEn": "Technical wiki on engines, search, evaluation and chess programming."
+  },
+  {
+    "name": "TalkChess",
+    "url": "https://talkchess.com",
+    "categorySlug": "analizar-ia",
+    "sections": ["comunidad-foros", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Foro técnico sobre motores, programación, análisis y ajedrez por ordenador.",
+    "descriptionEn": "Technical forum for engines, programming, analysis and computer chess."
+  },
+  {
+    "name": "Chess Stack Exchange",
+    "url": "https://chess.stackexchange.com",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Preguntas y respuestas sobre reglas, estrategia, táctica, historia y ajedrez.",
+    "descriptionEn": "Questions and answers about rules, strategy, tactics, history and chess."
+  },
+  {
+    "name": "ChessKing",
+    "url": "https://www.chessking.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades", "aperturas", "estudios-finales"],
+    "country": "US",
+    "languages": ["en", "ru", "es"],
+    "descriptionEs": "Cursos, vídeos, entrenamiento, repertorio y recursos para mejorar en ajedrez.",
+    "descriptionEn": "Courses, videos, training, repertoire and resources for improving at chess."
+  },
+  {
+    "name": "ChessOK",
+    "url": "https://chessok.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades", "aperturas", "estudios-finales"],
+    "country": "RU",
+    "languages": ["en", "ru"],
+    "descriptionEs": "Cursos, entrenamiento, libros, vídeos y recursos para jugadores de ajedrez.",
+    "descriptionEn": "Courses, training, books, videos and resources for chess players."
+  },
+  {
+    "name": "ChessManager",
+    "url": "https://chessmanager.com",
+    "categorySlug": "organizar",
+    "sections": ["torneos", "novedades"],
+    "country": "DE",
+    "languages": ["en", "de"],
+    "descriptionEs": "Software para organizar, administrar y publicar torneos de ajedrez.",
+    "descriptionEn": "Software for organizing, administering and publishing chess tournaments."
+  },
+  {
+    "name": "ChessPublishing",
+    "url": "https://www.chesspublishing.com",
+    "categorySlug": "aprender",
+    "sections": ["aperturas", "base-datos", "estudios-finales"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Recursos, cursos, repertorio y materiales para estudiar ajedrez.",
+    "descriptionEn": "Resources, courses, repertoire and materials for studying chess."
+  },
+  {
+    "name": "ChessWorld.net",
+    "url": "https://www.chessworld.net",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros", "novedades", "noticias"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Comunidad, foros, artículos, clubes y recursos de ajedrez.",
+    "descriptionEn": "Chess community, forums, articles, clubs and resources."
+  },
+  {
+    "name": "Chess Cafe",
+    "url": "https://www.chesscafe.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "estudios-finales", "comunidad-foros"],
+    "country": "CA",
+    "languages": ["en"],
+    "descriptionEs": "Artículos, columnas, reseñas, composiciones y comunidad ajedrecística.",
+    "descriptionEn": "Articles, columns, reviews, compositions and chess community."
+  },
+  {
+    "name": "US Chess",
+    "url": "https://new.uschess.org",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Federación estadounidense: ratings, torneos, reglas, formación y competición.",
+    "descriptionEn": "US chess federation: ratings, tournaments, rules, training and competition."
+  },
+  {
+    "name": "Chess Life",
+    "url": "https://chesslife.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "torneos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Revista y contenidos de la federación estadounidense sobre torneos, jugadores y ajedrez.",
+    "descriptionEn": "Magazine and content from US Chess on tournaments, players and chess."
+  },
+  {
+    "name": "English Chess Federation",
+    "url": "https://www.englishchess.org.uk",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades", "comunidad-foros"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Federación inglesa: competición, ratings, torneos, formación y eventos.",
+    "descriptionEn": "English Chess Federation: competition, ratings, tournaments, training and events."
+  },
+  {
+    "name": "ItsYourTurn",
+    "url": "https://www.itsyourturn.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "comunidad-foros", "torneos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Ajedrez online y por correspondencia, torneos, comunidad y partidas.",
+    "descriptionEn": "Online and correspondence chess, tournaments, community and games."
+  },
+  {
+    "name": "British Chess Magazine",
+    "url": "https://www.britishchessmagazine.co.uk",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "estudios-finales"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Revista histórica de ajedrez con artículos, análisis, noticias y cultura.",
+    "descriptionEn": "Historic chess magazine with articles, analysis, news and culture."
+  },
+  {
+    "name": "ChessBase India",
+    "url": "https://www.chessbase.in",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "torneos", "partidas-en-vivo"],
+    "country": "IN",
+    "languages": ["en"],
+    "descriptionEs": "Noticias, torneos, entrevistas, vídeos y actualidad del ajedrez en India.",
+    "descriptionEn": "News, tournaments, interviews, videos and chess updates from India."
+  },
+  {
+    "name": "New in Chess",
+    "url": "https://www.newinchess.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "aperturas", "estudios-finales"],
+    "country": "NL",
+    "languages": ["en"],
+    "descriptionEs": "Revista, libros, cursos, aperturas y artículos de entrenamiento de ajedrez.",
+    "descriptionEn": "Magazine, books, courses, openings and chess training articles."
+  },
+  {
+    "name": "Chess Monitor",
+    "url": "https://www.chessmonitor.com",
+    "categorySlug": "informacion",
+    "sections": ["ranking", "base-datos", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Noticias, rankings, resultados y estadísticas de jugadores y torneos.",
+    "descriptionEn": "Chess news, rankings, results and player/tournament statistics."
+  },
+  {
+    "name": "Chess FM",
+    "url": "https://www.chessfm.com",
+    "categorySlug": "informacion",
+    "sections": ["tv-streaming", "comunidad-foros", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Radio, podcasts, entrevistas, streaming y contenidos de la comunidad ajedrecística.",
+    "descriptionEn": "Radio, podcasts, interviews, streaming and community chess content."
+  },
+  {
+    "name": "Susan Polgar",
+    "url": "https://susanpolgar.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades", "noticias", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Blog y recursos de la campeona ajedrecística Susan Polgar sobre formación y comunidad.",
+    "descriptionEn": "Blog and resources by chess champion Susan Polgar on training and community."
+  },
+  {
+    "name": "Chess Vision",
+    "url": "https://www.chessvision.ai",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades"],
+    "country": "NO",
+    "languages": ["en"],
+    "descriptionEs": "Lectura de posiciones, diagramas y partidas con IA para estudiar ajedrez.",
+    "descriptionEn": "AI-assisted reading of positions, diagrams and games for chess study."
+  },
+  {
+    "name": "Chess Position Trainer",
+    "url": "https://www.chesspositiontrainer.com",
+    "categorySlug": "entrenar",
+    "sections": ["aperturas", "estudios-finales"],
+    "country": "DE",
+    "languages": ["en", "de"],
+    "descriptionEs": "Entrenamiento de repertorio, posiciones, aperturas y finales con repetición.",
+    "descriptionEn": "Training repertoire, positions, openings and endgames with repetition."
+  },
+  {
+    "name": "Chess Openings",
+    "url": "https://chessopenings.com",
+    "categorySlug": "aprender",
+    "sections": ["aperturas"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Repertorio, explorador y recursos para aprender aperturas de ajedrez.",
+    "descriptionEn": "Repertoire, explorer and resources for learning chess openings."
+  },
+  {
+    "name": "TheChessWorld",
+    "url": "https://www.thechessworld.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades", "noticias", "aperturas", "estudios-finales"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Noticias, lecciones, vídeos, aperturas y recursos para mejorar en ajedrez.",
+    "descriptionEn": "Chess news, lessons, videos, openings and resources for improving."
+  },
+  {
+    "name": "Chess Tactics",
+    "url": "https://www.chesstactics.com",
+    "categorySlug": "entrenar",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Ejercicios y recursos tácticos para mejorar cálculo y resolución de problemas.",
+    "descriptionEn": "Tactical exercises and resources for calculation and problem solving."
+  },
+  {
+    "name": "Chess Problems",
+    "url": "https://www.chessproblems.org",
+    "categorySlug": "entrenar",
+    "sections": ["estudios-finales"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Composiciones, estudios y problemas de ajedrez para entrenar cálculo.",
+    "descriptionEn": "Chess compositions, studies and problems for training calculation."
+  },
+  {
+    "name": "ChessPro.ru",
+    "url": "https://chesspro.ru",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "noticias", "novedades"],
+    "country": "RU",
+    "languages": ["ru", "en"],
+    "descriptionEs": "Noticias, torneos, ratings, jugadores y resultados del ajedrez internacional.",
+    "descriptionEn": "News, tournaments, ratings, players and results from international chess."
+  },
+  {
+    "name": "The Problemist",
+    "url": "https://www.problemist.org",
+    "categorySlug": "informacion",
+    "sections": ["novedades"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Publicación de problemas y estudios ajedrecísticos de la British Chess Problem Society.",
+    "descriptionEn": "Chess problem and study publishing from the British Chess Problem Society."
+  },
+  {
+    "name": "Chess Academy",
+    "url": "https://www.chessacademy.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Cursos, clases y recursos para aprender ajedrez paso a paso.",
+    "descriptionEn": "Courses, classes and resources for learning chess step by step."
+  },
+  {
+    "name": "Stockfish",
+    "url": "https://stockfishchess.org",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades", "base-datos"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Motor de ajedrez libre y potente para análisis, entrenamiento e integración.",
+    "descriptionEn": "Powerful free chess engine for analysis, training and integration."
+  },
+  {
+    "name": "Leela Chess Zero",
+    "url": "https://lczero.org",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades", "base-datos"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Motor de ajedrez por redes neuronales inspirado en aprendizaje por refuerzo.",
+    "descriptionEn": "Neural-network chess engine inspired by reinforcement learning."
+  },
+  {
+    "name": "Komodo Chess",
+    "url": "https://komodochess.com",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Motor de ajedrez comercial para análisis, entrenamiento y competición.",
+    "descriptionEn": "Commercial chess engine for analysis, training and competition."
+  },
+  {
+    "name": "Shredder Chess",
+    "url": "https://www.shredderchess.com",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades", "base-datos"],
+    "country": "DE",
+    "languages": ["en", "de"],
+    "descriptionEs": "Motor y software de ajedrez para análisis, entrenamiento y juego.",
+    "descriptionEn": "Chess engine and software for analysis, training and play."
+  },
+  {
+    "name": "ChessX",
+    "url": "https://chessx.sourceforge.net",
+    "categorySlug": "analizar-ia",
+    "sections": ["base-datos", "aperturas"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Interfaz libre para bases de datos, análisis y motores de ajedrez.",
+    "descriptionEn": "Free interface for chess databases, analysis and engines."
+  },
+  {
+    "name": "SCID",
+    "url": "https://scid.sourceforge.net",
+    "categorySlug": "analizar-ia",
+    "sections": ["base-datos", "aperturas", "estudios-finales"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Sistema libre para bases de datos, análisis y entrenamiento de ajedrez.",
+    "descriptionEn": "Free chess database, analysis and training system."
+  },
+  {
+    "name": "SCID vs PC",
+    "url": "https://scidvspc.sourceforge.net",
+    "categorySlug": "analizar-ia",
+    "sections": ["base-datos", "aperturas", "estudios-finales"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Fork de SCID con mejoras para bases de datos y análisis de ajedrez.",
+    "descriptionEn": "SCID fork with enhancements for chess databases and analysis."
+  },
+  {
+    "name": "Chess School",
+    "url": "https://www.chess-school.com",
+    "categorySlug": "aprender",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Clases, cursos y recursos de entrenamiento para mejorar en ajedrez.",
+    "descriptionEn": "Classes, courses and training resources for improving at chess."
+  },
+  {
+    "name": "ChessFriends",
+    "url": "https://www.chessfriends.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "torneos", "comunidad-foros"],
+    "country": "SK",
+    "languages": ["en", "es", "fr", "de"],
+    "descriptionEs": "Plataforma para jugar online, ver partidas, torneos y competir con amigos.",
+    "descriptionEn": "Platform for online play, watching games, tournaments and friends."
+  },
+  {
+    "name": "Chess Directory",
+    "url": "https://www.chessdirectory.com",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Directorio de webs, clubes, recursos y comunidad ajedrecística.",
+    "descriptionEn": "Directory of chess websites, clubs, resources and community."
+  },
+  {
+    "name": "ChessRoom",
+    "url": "https://www.chessroom.com",
+    "categorySlug": "aprender",
+    "sections": ["comunidad-foros", "tv-streaming"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Comunidad, clubes, lecciones, streaming y recursos para jugadores de ajedrez.",
+    "descriptionEn": "Community, clubs, lessons, streaming and resources for chess players."
+  },
+  {
+    "name": "Chessify",
+    "url": "https://chessify.me",
+    "categorySlug": "analizar-ia",
+    "sections": ["novedades", "base-datos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Análisis cloud con motores, revisión de partidas y herramientas de entrenamiento.",
+    "descriptionEn": "Cloud analysis with engines, game review and training tools."
+  },
+  {
+    "name": "Chessbomb",
+    "url": "https://www.chessbomb.com",
+    "categorySlug": "informacion",
+    "sections": ["partidas-en-vivo", "torneos", "tv-streaming"],
+    "country": "GB",
+    "languages": ["en"],
+    "descriptionEs": "Partidas en vivo, torneos, streams y comentarios de ajedrez.",
+    "descriptionEn": "Live games, tournaments, streams and chess commentary."
+  },
+  {
+    "name": "Chess Informant",
+    "url": "https://www.chessinformant.org",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias", "base-datos"],
+    "country": "RS",
+    "languages": ["en"],
+    "descriptionEs": "Publicación e información sobre ajedrez, partidas y torneos internacionales.",
+    "descriptionEn": "Publishing and information on international chess, games and tournaments."
+  },
+  {
+    "name": "Chess Clubs",
+    "url": "https://www.chessclubs.com",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros", "torneos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Directorio y recursos para clubes y comunidades de ajedrez.",
+    "descriptionEn": "Directory and resources for chess clubs and communities."
+  },
+  {
+    "name": "Chess Calendar",
+    "url": "https://www.chesscalendar.com",
+    "categorySlug": "competir",
+    "sections": ["torneos", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Calendario de torneos de ajedrez locales, nacionales e internacionales.",
+    "descriptionEn": "Calendar of local, national and international chess tournaments."
+  },
+  {
+    "name": "Chess Archive",
+    "url": "https://www.chessarchive.com",
+    "categorySlug": "informacion",
+    "sections": ["base-datos", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Archivo de partidas, jugadores, torneos y recursos históricos de ajedrez.",
+    "descriptionEn": "Archive of chess games, players, tournaments and historical resources."
+  },
+  {
+    "name": "Chess Links",
+    "url": "https://www.chesslinks.com",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Enlaces, recursos y comunidad para descubrir webs de ajedrez.",
+    "descriptionEn": "Links, resources and community for discovering chess websites."
+  },
+  {
+    "name": "Chess Lecture",
+    "url": "https://www.chesslecture.com",
+    "categorySlug": "aprender",
+    "sections": ["tv-streaming", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Conferencias, vídeos, clases y contenidos educativos de ajedrez.",
+    "descriptionEn": "Lectures, videos, classes and educational chess content."
+  },
+  {
+    "name": "Chess Forums",
+    "url": "https://www.chessforums.com",
+    "categorySlug": "informacion",
+    "sections": ["comunidad-foros", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Foros para discutir partidas, estrategia, táctica y comunidad ajedrecística.",
+    "descriptionEn": "Forums for discussing games, strategy, tactics and chess community."
+  },
+  {
+    "name": "Chess Podcasts",
+    "url": "https://www.chesspodcasts.com",
+    "categorySlug": "informacion",
+    "sections": ["tv-streaming", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Directorio de podcasts, episodios, entrevistas y contenidos de ajedrez.",
+    "descriptionEn": "Directory of chess podcasts, episodes, interviews and content."
+  },
+  {
+    "name": "International Correspondence Chess Federation",
+    "url": "https://www.iccf.com",
+    "categorySlug": "competir",
+    "sections": ["torneos", "comunidad-foros", "base-datos"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Federación internacional de ajedrez por correspondencia, torneos y comunidad.",
+    "descriptionEn": "International correspondence chess federation, tournaments and community."
+  },
+  {
+    "name": "Chess Federation of Canada",
+    "url": "https://www.chess.ca",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades", "comunidad-foros"],
+    "country": "CA",
+    "languages": ["en", "fr"],
+    "descriptionEs": "Federación canadiense de ajedrez: ratings, torneos, formación y comunidad.",
+    "descriptionEn": "Canadian chess federation: ratings, tournaments, training and community."
+  },
+  {
+    "name": "Chess Ireland",
+    "url": "https://www.chessireland.ie",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades"],
+    "country": "IE",
+    "languages": ["en"],
+    "descriptionEs": "Federación irlandesa de ajedrez con torneos, ratings, formación y clubes.",
+    "descriptionEn": "Irish chess federation with tournaments, ratings, training and clubs."
+  },
+  {
+    "name": "German Chess Federation",
+    "url": "https://www.schachbund.de",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades", "noticias"],
+    "country": "DE",
+    "languages": ["de", "en"],
+    "descriptionEs": "Federación alemana de ajedrez: competición, ratings, torneos y formación.",
+    "descriptionEn": "German chess federation: competition, ratings, tournaments and training."
+  },
+  {
+    "name": "Royal Dutch Chess Federation",
+    "url": "https://www.schaken.nl",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades"],
+    "country": "NL",
+    "languages": ["nl", "en"],
+    "descriptionEs": "Federación holandesa de ajedrez con torneos, ratings, formación y comunidad.",
+    "descriptionEn": "Dutch chess federation with tournaments, ratings, training and community."
+  },
+  {
+    "name": "French Chess Federation",
+    "url": "https://www.echecs.asso.fr",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades", "comunidad-foros"],
+    "country": "FR",
+    "languages": ["fr", "en"],
+    "descriptionEs": "Federación francesa de ajedrez: torneos, ratings, formación y clubes.",
+    "descriptionEn": "French chess federation: tournaments, ratings, training and clubs."
+  },
+  {
+    "name": "Italian Chess Federation",
+    "url": "https://www.federscacchi.it",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades"],
+    "country": "IT",
+    "languages": ["it", "en"],
+    "descriptionEs": "Federación italiana de ajedrez con torneos, ratings, formación y clubes.",
+    "descriptionEn": "Italian chess federation with tournaments, ratings, training and clubs."
+  },
+  {
+    "name": "Spanish Chess Federation",
+    "url": "https://www.feda.org",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades", "comunidad-foros"],
+    "country": "ES",
+    "languages": ["es", "en"],
+    "descriptionEs": "Federación española de ajedrez: torneos, ratings, formación y clubes.",
+    "descriptionEn": "Spanish chess federation: tournaments, ratings, training and clubs."
+  },
+  {
+    "name": "Austrian Chess Federation",
+    "url": "https://www.schach.at",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades"],
+    "country": "AT",
+    "languages": ["de", "en"],
+    "descriptionEs": "Federación austriaca de ajedrez con torneos, ratings, formación y clubes.",
+    "descriptionEn": "Austrian chess federation with tournaments, ratings, training and clubs."
+  },
+  {
+    "name": "Swiss Chess Federation",
+    "url": "https://www.swisschess.ch",
+    "categorySlug": "competir",
+    "sections": ["ranking", "torneos", "novedades"],
+    "country": "CH",
+    "languages": ["de", "fr", "it", "en"],
+    "descriptionEs": "Federación suiza de ajedrez con torneos, ratings, formación y clubes.",
+    "descriptionEn": "Swiss chess federation with tournaments, ratings, training and clubs."
+  },
+  {
+    "name": "Arasan",
+    "url": "https://www.arasanchess.org",
+    "categorySlug": "analizar-ia",
+    "sections": ["base-datos", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Motor de ajedrez libre con análisis, interfaces y recursos técnicos.",
+    "descriptionEn": "Free chess engine with analysis, interfaces and technical resources."
+  },
+  {
+    "name": "Cute Chess",
+    "url": "https://cutechess.com",
+    "categorySlug": "analizar-ia",
+    "sections": ["torneos", "base-datos"],
+    "country": null,
+    "languages": ["en"],
+    "descriptionEs": "Interfaz y herramienta para torneos entre motores de ajedrez y análisis.",
+    "descriptionEn": "Interface and tool for engine tournaments and chess analysis."
+  },
+  {
+    "name": "GameKnot",
+    "url": "https://gameknot.com",
+    "categorySlug": "jugar",
+    "sections": ["partidas-en-vivo", "comunidad-foros", "base-datos", "torneos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Plataforma para jugar, analizar, competir y conversar sobre ajedrez.",
+    "descriptionEn": "Platform for playing, analyzing, competing and discussing chess."
+  },
+  {
+    "name": "OpeningMaster",
+    "url": "https://openingmaster.com",
+    "categorySlug": "aprender",
+    "sections": ["aperturas", "base-datos", "estudios-finales"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Repertorio, bases de datos, análisis y entrenamiento de aperturas.",
+    "descriptionEn": "Opening repertoire, databases, analysis and training."
+  },
+  {
+    "name": "Chess House",
+    "url": "https://www.chesshouse.com",
+    "categorySlug": "comprar",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Tienda de tableros, piezas, relojes, libros, ropa y material de ajedrez.",
+    "descriptionEn": "Shop for boards, pieces, clocks, books, apparel and chess equipment."
+  },
+  {
+    "name": "Chess USA",
+    "url": "https://www.chessusa.com",
+    "categorySlug": "comprar",
+    "sections": ["novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Tienda estadounidense de equipamiento, libros, piezas y regalos de ajedrez.",
+    "descriptionEn": "US shop for equipment, books, pieces and chess gifts."
+  },
+  {
+    "name": "Marshall Chess Club",
+    "url": "https://www.marshallchessclub.org",
+    "categorySlug": "competir",
+    "sections": ["torneos", "comunidad-foros", "partidas-en-vivo", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Club de ajedrez histórico con torneos, lecciones, comunidad y eventos.",
+    "descriptionEn": "Historic chess club with tournaments, lessons, community and events."
+  },
+  {
+    "name": "Saint Louis Chess Club",
+    "url": "https://saintlouischessclub.org",
+    "categorySlug": "competir",
+    "sections": ["torneos", "comunidad-foros", "partidas-en-vivo", "novedades"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Club y salón de ajedrez con torneos, eventos, formación y comunidad.",
+    "descriptionEn": "Chess club and salon with tournaments, events, training and community."
+  },
+  {
+    "name": "Chess.org",
+    "url": "https://www.chess.org",
+    "categorySlug": "jugar",
+    "sections": ["novedades", "comunidad-foros"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Web para jugar, aprender, seguir y promocionar ajedrez; consulta contenido actual.",
+    "descriptionEn": "Site for playing, learning, following and promoting chess; see current content."
+  },
+  {
+    "name": "OpeningTree",
+    "url": "https://openingtree.com",
+    "categorySlug": "aprender",
+    "sections": ["aperturas", "base-datos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Explorador de aperturas y repertorio basado en tus partidas y bases de datos.",
+    "descriptionEn": "Opening explorer and repertoire builder from your games and databases."
+  },
+  {
+    "name": "ChessTree",
+    "url": "https://chesstree.net",
+    "categorySlug": "aprender",
+    "sections": ["aperturas", "base-datos"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Repertorio, entrenamiento y exploración de aperturas de ajedrez.",
+    "descriptionEn": "Chess opening repertoire, training and exploration."
+  },
+  {
+    "name": "ChessNut",
+    "url": "https://www.chessnut.com",
+    "categorySlug": "informacion",
+    "sections": ["novedades", "noticias"],
+    "country": "US",
+    "languages": ["en"],
+    "descriptionEs": "Contenidos, noticias y recursos de ajedrez; consulta la web actual.",
+    "descriptionEn": "Chess content, news and resources; see current site."
+  }
+]
