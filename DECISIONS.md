@@ -18,7 +18,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - Vercel `vercel.json` crons; pg_cron opcional.
 - GitHub Actions CI.
 - Zod validation; server actions + route handlers; no confiar cliente.
-- Vitest + pgTAP; Playwright/Lighthouse pendiente real.
+- Vitest + pgTAP + Playwright E2E + axe + Lighthouse CI.
 
 ## i18n
 
@@ -102,7 +102,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - `generateMetadata`, canonical, alternates, OG, Twitter, JSON-LD `ItemList`, `WebSite`, `SearchAction`, `BreadcrumbList`, `WebPage`.
 - dynamic sitemap + robots.
 - SEO category pages not built V1; filters use query params.
-- Lighthouse/AA verification pending.
+- Accesibilidad axe WCAG A/AA sin violaciones serias (verificado); rendimiento móvil Lighthouse pendiente de optimización (>90 objetivo).
 - Legal templates not legal advice. `NEXT_PUBLIC_LEGAL_OPERATOR`, `NEXT_PUBLIC_LEGAL_CONTACT_EMAIL`.
 - No advertising; essential auth + local preferences; visits hashed session.
 - `CSP` y cabeceras de seguridad aplicadas en `next.config.ts` (nosniff, DENY frame, referrer, permissions, HSTS). `script-src` mantiene `'unsafe-inline'` por los scripts inline de Next/tema; endurecer con nonce es roadmap.

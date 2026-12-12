@@ -295,8 +295,8 @@ Resultados verificados:
 - **PgTAP:** **29/29** PASS: schema, **votación no duplicada**, **máximo 10**, remove/add, `likes_count`, **reorder**, `created_at`, `position`, **RLS** anon/owner/admin, snapshots.
 - **RLS + grants:** verificados local; tabla grants explícita `0010`.
 - **URL verification:** internet real.
-- **Lighthouse real:** no ejecutado.
-- **Playwright real:** no ejecutado.
+- **Lighthouse real (LHCI, 3 pasadas):** accesibilidad **100**, SEO **100**, best-practices **96-100**; rendimiento móvil ~0.5-0.8 (aviso, optimización de JS/hidratación pendiente).
+- **Playwright real:** **11/11** E2E PASS (5 idiomas, redirect raíz, `/gl` 404, reenvío de código magic-link, categorías, sitemap, avatares) + axe WCAG A/AA sin violaciones serias en portada, avatares, categoría y legal.
 - **Secrets re-scan:** `.env`, `.env.local`, `.env.txt`, claves API, JWT, Supabase service role, LLM keys; no secrets committed. `.env*` ignorado salvo `.env.example`.
 
 ### Seed verification actual
@@ -328,7 +328,7 @@ Resultados verificados:
 **Técnico V1 incompleto**
 
 - Native provider streaming; SSE endpoint wraps complete agent result in chunks.
-- Playwright + Lighthouse + axe real CI.
+- Rendimiento móvil (mejorar JS/hidratación): rendimiento Lighthouse ~0.5-0.8 mientras a11y/SEO están en 100.
 - Full trilingual content translations beyond core UI + web-provided description.
 - `archive` owner action not surfaced in owner form; admin + DB policy.
 - Public API not built.
@@ -368,6 +368,6 @@ Resultados verificados:
 
 ✅ Construido en repo local: producto, schema, RLS, triggers, auth scaffolding, ranking, voting, owner, verification, AI agent pro, XG pro widget, moderation, cron, SEO, i18n, legal, avatars, seed script + 100 candidates, tests, CI, docs.
 
-❌ No construido/realizado: despliegue URL real, conexión Supabase real, keys, OAuth apps, GitHub remoto, Vercel production, inserción seed final si no hay 100 verified + DB, Lighthouse/AA/Playwright real, revisión legal, verificación DNS rebindings avanzada, paid features.
+❌ No construido/realizado: dominio propio, OAuth apps, inserción seed final si no hay 100 verified + DB, rendimiento Lighthouse >90 móvil, revisión legal, paid features.
 
 **Continuar:** seguir README → migrations → seed verify → local test → Vercel.

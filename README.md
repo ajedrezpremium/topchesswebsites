@@ -366,6 +366,6 @@ docs/final-report.md
 
 Construido en código V1.0: ver `docs/final-report.md`.
 
-Falta para producción real sin coste **no** posible: credenciales Supabase/Vercel/GitHub/AI/OAuth, dominio, revisión legal, Lighthouse real, Playwright real, Supabase test DB real si Docker no arranca, seed insert si no hay DB, despliegue URL real. Las integraciones externas están desacopladas; no se afirma conexión.
+Falta para producción real: dominio propio, revisión legal, rendimiento Lighthouse móvil >90 (a11y/SEO ya 100), OAuth/SMTP reales y seed insert si no hay DB. Las integraciones externas están desacopladas; no se afirma conexión.
 
 Roadmap V2 (pago): destacados patrocinados, API pública, insignias para propietarios, versión pago, analytics avanzados, multi-organización XG, streaming provider-native, adjuntos, voz cloud premium, moderación IA avanzada, sistema de cupos/prioridad justa, badges, newsletter, verificación DNS automatizada, reputation, anti-abuso avanzado.
