@@ -17,6 +17,7 @@ import { CATEGORY_SLUGS, SECTION_SLUGS } from "@/lib/categories";
 import { MAX_LIKES_PER_USER, SITE_NAME } from "@/lib/site";
 import type { LikeToggleResult, Website } from "@/lib/types";
 import { assertSafeExternalUrl } from "@/lib/validation";
+import { fetchPublicText } from "@/lib/safe-fetch";
 
 export interface ActionResult {
   ok: boolean;
@@ -300,20 +301,11 @@ async function detectVerification(url: string, domain: string, token: string): P
 }
 
 async function fetchSafeText(url: string, maxBytes = 512_000): Promise<string> {
-  const safeUrl = assertSafeExternalUrl(url);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch(safeUrl, {
-      redirect: "follow",
-      signal: controller.signal,
-      headers: { "user-agent": `${SITE_NAME} verification`, accept: "text/html,text/plain,*/*" },
-    });
-    if (!response.ok) return "";
-    const text = await response.text();
-    return text.slice(0, maxBytes);
-  } finally {
-    clearTimeout(timer);
+    const result = await fetchPublicText(url, { maxBytes, headers: { accept: "text/html,text/plain,*/*" } });
+    return result.ok ? result.text : "";
+  } catch {
+    return "";
   }
 }
 
@@ -356,13 +348,13 @@ export async function uploadWebsiteLogo(websiteId: string, formData: FormData, l
   const file = formData.get("logo");
   if (!(file instanceof File) || file.size === 0) return { ok: false, error: "missing_file" };
   if (file.size > 1_048_576) return { ok: false, error: "file_too_large" };
-  const allowed = new Set(["image/png", "image/jpeg", "image/webp", "image/svg+xml"]);
+  const allowed = new Set(["image/png", "image/jpeg", "image/webp"]);
   if (!allowed.has(file.type)) return { ok: false, error: "unsupported_file_type" };
 
   const { data: website } = await supabase.from("websites").select("id,owner_id").eq("id", websiteId).maybeSingle();
   if (!website || website.owner_id !== user.id) return { ok: false, error: "forbidden" };
 
-  const extension = file.type === "image/svg+xml" ? "svg" : file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const path = `${user.id}/${websiteId}-${Date.now()}.${extension}`;
   const bytes = await file.arrayBuffer();
   const { error: uploadError } = await supabase.storage.from("logos").upload(path, bytes, { contentType: file.type, upsert: true });

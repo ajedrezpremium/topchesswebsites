@@ -4,6 +4,7 @@ import { CATEGORIES, SECTIONS } from "@/lib/categories";
 import { chatCompletion, isAiConfigured } from "@/lib/ai/router";
 import { applyGuardrails } from "@/lib/ai/guardrails";
 import { assertSafeExternalUrl, normalizeUrl, sanitizePlainText } from "@/lib/validation";
+import { fetchPublicText } from "@/lib/safe-fetch";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,13 +21,8 @@ const SuggestionSchema = z.object({
 
 async function fetchSiteHints(url: string): Promise<{ title: string; description: string; text: string }> {
   try {
-    const safeUrl = assertSafeExternalUrl(url);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const response = await fetch(safeUrl, { signal: controller.signal, headers: { "user-agent": "TopChessWebsites metadata suggestion" } });
-    clearTimeout(timer);
-    if (!response.ok) return { title: "", description: "", text: "" };
-    const html = (await response.text()).slice(0, 200_000);
+    const { ok, text: html } = await fetchPublicText(url, { maxBytes: 200_000, headers: { accept: "text/html" } });
+    if (!ok) return { title: "", description: "", text: "" };
     const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.replace(/<[^>]+>/g, "").trim() ?? "";
     const meta = (html.match(/<meta\s+[^>]*>/gi) ?? []).find((tag) => /name=["']description["']/i.test(tag) || /property=["']og:description["']/i.test(tag));
     const description = meta ? /content=["']([^"']*)["']/i.exec(meta)?.[1] ?? "" : "";

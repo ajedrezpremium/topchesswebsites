@@ -322,7 +322,7 @@ Resultados verificados:
 - AI keys uploaded; verify current model names + quotas + embeddings remoto + costs.
 - Vercel production + env + cron + real demo URL **done**; custom domain + billing + 2FA pendiente.
 - Legal review + actual operator + contact + jurisdiction + cookie consent if required.
-- Supabase storage scan for SVG if allowed.
+- SVG desactivado en logos: solo raster permitido.
 - Backups + monitoring + cost limits.
 
 **Técnico V1 incompleto**
@@ -337,7 +337,7 @@ Resultados verificados:
 - Attachments not enabled.
 - Cloud TTS/voice gender premium not used; browser voice.
 - Anti-fraud advanced + CAPTCHA + per-account trust not built.
-- DNS rebinding / redirect-to-private-IP hardening for URL fetch.
+- DNS rebinding / redirect-to-private-IP hardening implementado en `lib/safe-fetch.ts` (resolución DNS + revalidación de redirects).
 - Email verification requirement for voting not mandated.
 - Ranking snapshots `position_change` only when snapshot history exists.
 - `likes_week` does not reconstruct historical likes removed.

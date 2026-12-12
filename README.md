@@ -95,7 +95,7 @@ Migraciones incluidas:
 - `0002_voting.sql`: **un voto por usuario/web**, **máximo `MAX_LIKES_PER_USER` activos = 10**, límite configurable `app_settings`, `likes_count`, burst básico, protected fields, reset verificación si URL/dominio cambia.
 - `0003_ranking.sql`: vista `ranking`, `row_number() over (order by likes_count desc, created_at asc, name asc)`, `likes_week`, `likes_month`, `position_change`, `position_7d`, `snapshot_rankings`, `get_rank_snapshots`.
 - `0004_rls.sql`: **RLS estricta**, lectura pública solo `status='approved'`, escritura propietario, likes propios, admin, público `categories`/`sections`, `match_embeddings`.
-- `0005_storage.sql`: bucket público `logos`, escritura solo carpeta `auth.uid()`, logos PNG/JPEG/WebP/SVG, 1 MB.
+- `0005_storage.sql`: bucket público `logos`, escritura solo carpeta `auth.uid()`, logos raster PNG/JPEG/WebP (SVG desactivado en `0014`), 1 MB.
 - `0006_cron.sql`: pg_cron opcional si disponible; siempre hay Vercel Cron.
 - `0007_seed_categories_sections.sql`.
 - `0008_owner_role.sql`: propietarios obtienen rol `owner`.
@@ -104,6 +104,7 @@ Migraciones incluidas:
 - `0011_traffic.sql`: columnas informativas `traffic_*` (Tranco) + vista `ranking` recreada.
 - `0012_traffic_mix.sql`: `traffic_sources` jsonb (desglose por lista) + vista `ranking` recreada.
 - `0013_traffic_tiebreak.sql`: orden de `position` = me gusta ↓, popularidad ↑, antigüedad ↑.
+- `0014_logo_mime.sql`: bucket `logos` solo raster PNG/JPEG/WebP (SVG desactivado).
 
 **Ranking:** `likes_count DESC`, empate por popularidad (`traffic_rank ASC`, nulos al final), después `created_at ASC`; posición `1..N`.
 
@@ -262,13 +263,13 @@ El script aplica migraciones primero; verifica URL (HEAD + GET fallback; acepta 
 ## 11. SEO / rendimiento / accesibilidad / legal
 
 - SSR dinámico + ISR-compatible; `generateMetadata`; canonical + alternates `/en`,`/es`,`/fr`,`/pt`,`/de`; Open Graph; Twitter; `og:locale`; per-web OG si logo.
-- `sitemap.ts` dinámico incluye estáticas + fichas aprobadas + locales + alternates. `robots.ts`; private routes no index.
+- `sitemap.ts` dinámico incluye estáticas + fichas aprobadas + **páginas de categoría** `/{locale}/categorias/{slug}` + locales + alternates. `robots.ts`; private routes no index.
 - JSON-LD `ItemList`, `WebSite`, `SearchAction`, `BreadcrumbList`, `WebPage`, `Organization`-compatible listed site.
 - Móvil primero; tabla responsive colapsa a tarjetas por toggle + layout; Lighthouse objetivo **>90**; accesibilidad AA; focus; labels; aria; skip link; reduced motion.
 - Microinteracción voto `piece-pop`; tema claro/oscuro/sistema; serif títulos + sans datos; tablero sutil; hero; CTA.
 - Legal páginas `/legal`, `/privacy`, `/cookies`, `/terms`. RGPD, cookies necesarias, no publicidad, verification token no público. **Revisión legal antes de producción**; no se inventa titular ni contacto.
 - Privacy: datos de cuenta, likes, verification, visits hasheadas, logs, AI providers; derechos; retención; no venta.
-- CSP/security headers se recomiendan en Vercel; SSRF checks en verification/link checker; SVG logo propio riesgo revisar antes de activar.
+- CSP + cabeceras de seguridad aplicadas (`next.config.ts`); SSRF con resolución DNS y revalidación de redirects en `lib/safe-fetch.ts`; SVG desactivado en logos.
 - Lighthouse/AA/axe + Playwright son objetivo; ver “Qué falta”.
 
 ---

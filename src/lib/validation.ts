@@ -37,17 +37,26 @@ export function canonicalDomain(input: string): string {
 export function isPrivateHostname(hostname: string): boolean {
   const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) return true;
-  if (host === "::1" || host === "0.0.0.0") return true;
+  if (host === "::" || host === "::1" || host === "0.0.0.0") return true;
+  if (/^0\./.test(host)) return true;
   if (/^127\./.test(host)) return true;
   if (/^10\./.test(host)) return true;
   if (/^192\.168\./.test(host)) return true;
   if (/^169\.254\./.test(host)) return true;
+  if (/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host)) return true;
+  if (/^192\.0\.0\./.test(host) || /^192\.0\.2\./.test(host)) return true;
+  if (/^198\.(1[89])\./.test(host) || /^198\.51\.100\./.test(host)) return true;
+  if (/^203\.0\.113\./.test(host)) return true;
+  const firstOctet = /^(\d{1,3})\./.exec(host);
+  if (firstOctet && Number(firstOctet[1]) >= 224) return true;
   const private172 = /^172\.(\d{1,2})\./.exec(host);
   if (private172) {
     const second = Number(private172[1]);
     if (second >= 16 && second <= 31) return true;
   }
-  if (/^fc[0-9a-f]{2}:/i.test(host) || /^fe80:/i.test(host)) return true;
+  if (/^fc[0-9a-f]{2}:/i.test(host) || /^fd[0-9a-f]{2}:/i.test(host) || /^fe[89ab][0-9a-f]:/i.test(host) || /^ff[0-9a-f]{2}:/i.test(host)) return true;
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(host);
+  if (mapped) return isPrivateHostname(mapped[1]);
   return false;
 }
 

@@ -58,7 +58,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 
 - URL canonical `normalizeUrl`; domain lower + strip `www`; duplicate `domain`.
 - País ISO 3166-1 alpha-2; languages codes; sanitización.
-- Logo max 1 MB; PNG/JPEG/WebP/SVG. **Nota seguridad:** SVG puede contener contenido activo según consumidor; revisar/renunciar SVG en producción si no hay sanitización.
+- Logo max 1 MB; solo raster PNG/JPEG/WebP (0014 desactiva SVG: puede contener contenido activo desde bucket público).
 - Owner insert pending + unverified. Owner no puede self-approve, self-verify, likes_count, owner_id, status.
 - `protect_website_fields`, `prepare_website_insert`, `reset_verification_on_domain_change`.
 - Owner `archive`/delete policy V1; app owner form archive not wired, admin archive + DB delete policy.
@@ -68,7 +68,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - Verification checks homepage `<meta name="topchesswebsites" content="TOKEN">`, `/.well-known/topchesswebsites.txt`, DNS TXT `_topchesswebsites.domain`.
 - `verification_method` DB enum permite `meta`, `well-known`, `dns`. Seed admin usa `meta`.
 - Verification `verified_at`.
-- URL fetch SSRF guards `assertSafeExternalUrl`, `isPrivateHostname`, timeout. **DNS rebinding / redirect-to-private IP** production hardening pendiente.
+- URL fetch SSRF guards `assertSafeExternalUrl`, `isPrivateHostname`, timeout. DNS rebinding / redirect-to-private IP cubierto por `lib/safe-fetch.ts`: resuelve DNS, bloquea rangos privados y revalida cada redirect.
 - Automatic checks best-effort.
 - `fetchSafeText`, `checkMeta`, `checkWellKnown`, `checkDns`.
 - Verification failure messages don't reveal token to non-owner; owner panel shows token.
@@ -104,7 +104,7 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - Lighthouse/AA verification pending.
 - Legal templates not legal advice. `NEXT_PUBLIC_LEGAL_OPERATOR`, `NEXT_PUBLIC_LEGAL_CONTACT_EMAIL`.
 - No advertising; essential auth + local preferences; visits hashed session.
-- `CSP` recommended but not hardcoded because provider/image requirements vary.
+- `CSP` y cabeceras de seguridad aplicadas en `next.config.ts` (nosniff, DENY frame, referrer, permissions, HSTS). `script-src` mantiene `'unsafe-inline'` por los scripts inline de Next/tema; endurecer con nonce es roadmap.
 
 ## Seed
 

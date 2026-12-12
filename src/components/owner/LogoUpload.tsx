@@ -33,7 +33,7 @@ export function LogoUpload({ websiteId, locale, label, currentLogo }: { websiteI
   return (
     <form onSubmit={(event) => void onSubmit(event)} className="space-y-3">
       {currentLogo ? <Image src={currentLogo} alt="" width={64} height={64} className="h-16 w-16 rounded-md object-contain" /> : null}
-      <Input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+      <Input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
       <Button type="submit" size="sm" disabled={!file || busy}>{label}</Button>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </form>
