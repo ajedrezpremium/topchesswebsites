@@ -289,6 +289,14 @@ npm run build
 
 Unit test coverage: validación, dominio, truncado, ranking sorting/filters/position change, avatares/categorías/secciones, router provider order/fallback/retry, agent guardrails/offline/tools, Founders List shape + uniqueness, XG agent UI components indirectly typecheck.
 
+E2E + accesibilidad + Lighthouse (Chromium de Playwright; el servidor arranca con placeholders para no tocar la DB real):
+
+```bash
+npx playwright install chromium   # una vez
+npm run test:e2e                  # Playwright + axe (WCAG A/AA)
+npm run test:lighthouse           # Lighthouse CI presupuestos
+```
+
 DB (requiere Supabase CLI + Docker):
 
 ```bash
@@ -301,11 +309,11 @@ PgTAP tests `supabase/tests/database`:
 
 - schema
 - **no doble voto**, `ALREADY_LIKED`, `likes_count`, **máximo 10**, remove+add, `MAX_LIKES_REACHED`
-- **ranking reorder**, `likes_count desc`, popularity tiebreak, `created_at asc`, `position`
+- **ranking reorder**, `likes_count desc`, popularity tiebreak, `name asc`, `position`
 - **RLS**: público approved, pending privado, owner insert/read, no insert para otros, no self-approve, admin.
 - snapshots + 7-day view fields in migration.
 
-GitHub Actions `.github/workflows/ci.yml`: Node 22, `npm ci`, lint, typecheck, unit tests, build con env placeholders; DB job con Supabase CLI `supabase test db`; PR previews Vercel. CI sin claves reales; seed verification no corre contra producción.
+GitHub Actions `.github/workflows/ci.yml`: Node 22, `npm ci`, lint, typecheck, unit tests, build con env placeholders; DB job con Supabase CLI `supabase test db`; job E2E Playwright + axe; job Lighthouse budgets; PR previews Vercel. CI sin claves reales; seed verification no corre contra producción.
 
 ---
 

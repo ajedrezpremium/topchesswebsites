@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "lhci autorun",
     "test:db": "supabase test db",
     "seed:founders": "tsx scripts/seed-founders.ts",
     "verify:founders": "tsx scripts/seed-founders.ts --verify-only",
@@ -37,6 +39,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
