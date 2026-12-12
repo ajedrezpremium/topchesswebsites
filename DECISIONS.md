@@ -32,9 +32,9 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 - Ranking **infinito** 1..N con paginación; no lista cerrada. Las 100 Founders son solo seed inicial.
 - Nuevas webs entran por propietarios y pasan por la cola de moderación (`pending` = lista de espera); admin aprueba.
 - `snapshot_rankings` diario conserva el histórico y la variación de posición.
-- `likes_count DESC`, `traffic_rank ASC NULLS LAST` (desempate de popularidad), `created_at ASC`, `name ASC` como determinista final. El megaprompt pide empate antigüedad; el usuario pidió popularidad antes de antigüedad.
+- `likes_count DESC`, `traffic_rank ASC NULLS LAST` (desempate de popularidad), `name ASC` (alfabético). El megaprompt pide empate antigüedad; el usuario pidió popularidad y después alfabético.
 - `position` `row_number` no `rank`, empates no comparten posición; orden total.
-- Orden de `position` (0013): `likes_count DESC`, `traffic_rank ASC NULLS LAST` (popularidad como desempate), `created_at ASC`, `name ASC`.
+- Orden de `position` (0016): `likes_count DESC`, `traffic_rank ASC NULLS LAST` (popularidad como desempate), `name ASC` (alfabético).
 - `position_change` `previous_position - current_position`; positivo ▲ subida, negativo ▼ bajada. `position_change=null` si no hay snapshot de hace 7 días.
 - `position_7d` y `position_change`. `rank_snapshots` uno por web/día. Snapshot diario.
 - `likes_week`, `likes_month`, `visits_count`.
