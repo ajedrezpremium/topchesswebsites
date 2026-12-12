@@ -59,6 +59,8 @@ export function LikeButton({ websiteId, locale, dict, compact = false }: LikeBut
         setMessage(`${dict.likes.maxReached} ${dict.likes.maxReachedHelp}`);
       } else if (result.error === "rate_limited") {
         setMessage(dict.likes.rateLimited);
+      } else if (result.error === "email_not_confirmed") {
+        setMessage(dict.likes.emailNotConfirmed);
       } else {
         setMessage(dict.likes.likeError + (result.message ? ` ${result.message}` : ""));
       }

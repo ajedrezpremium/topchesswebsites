@@ -98,7 +98,8 @@
     "likeError": "Could not update your like.",
     "removeAnother": "Remove another",
     "onePerWebsite": "You can like each website only once.",
-    "rateLimited": "Too many votes in a row. Wait a moment."
+    "rateLimited": "Too many votes in a row. Wait a moment.",
+    "emailNotConfirmed": "Confirm your email before voting. Check your inbox for the confirmation link."
   },
   "owner": {
     "title": "My sites",

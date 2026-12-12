@@ -105,6 +105,7 @@ Migraciones incluidas:
 - `0012_traffic_mix.sql`: `traffic_sources` jsonb (desglose por lista) + vista `ranking` recreada.
 - `0013_traffic_tiebreak.sql`: orden de `position` = me gusta ↓, popularidad ↑, antigüedad ↑.
 - `0014_logo_mime.sql`: bucket `logos` solo raster PNG/JPEG/WebP (SVG desactivado).
+- `0015_like_identity.sql`: solo cuentas con email confirmado pueden votar (trigger).
 
 **Ranking:** `likes_count DESC`, empate por popularidad (`traffic_rank ASC`, nulos al final), después `created_at ASC`; posición `1..N`.
 

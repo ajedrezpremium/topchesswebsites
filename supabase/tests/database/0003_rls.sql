@@ -2,10 +2,10 @@ begin;
 select plan(7);
 
 set local role postgres;
-insert into auth.users (id, email, aud, role) values
-  ('11111111-1111-1111-1111-111111111111', 'owner@example.test', 'authenticated', 'authenticated'),
-  ('22222222-2222-2222-2222-222222222222', 'other@example.test', 'authenticated', 'authenticated'),
-  ('33333333-3333-3333-3333-333333333333', 'admin@example.test', 'authenticated', 'authenticated')
+insert into auth.users (id, email, aud, role, email_confirmed_at) values
+  ('11111111-1111-1111-1111-111111111111', 'owner@example.test', 'authenticated', 'authenticated', now()),
+  ('22222222-2222-2222-2222-222222222222', 'other@example.test', 'authenticated', 'authenticated', now()),
+  ('33333333-3333-3333-3333-333333333333', 'admin@example.test', 'authenticated', 'authenticated', now())
 on conflict (id) do nothing;
 
 set local role postgres;

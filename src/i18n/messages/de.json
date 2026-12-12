@@ -98,7 +98,8 @@
     "likeError": "Dein Like konnte nicht aktualisiert werden.",
     "removeAnother": "Anderes entfernen",
     "onePerWebsite": "Du kannst jede Website nur einmal liken.",
-    "rateLimited": "Zu viele Stimmen hintereinander. Warte einen Moment."
+    "rateLimited": "Zu viele Stimmen hintereinander. Warte einen Moment.",
+    "emailNotConfirmed": "Bestätige deine E-Mail, bevor du abstimmst. Prüfe deinen Posteingang auf den Bestätigungslink."
   },
   "owner": {
     "title": "Meine Seiten",

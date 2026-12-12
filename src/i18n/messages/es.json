@@ -98,7 +98,8 @@
     "likeError": "No se pudo actualizar tu me gusta.",
     "removeAnother": "Quitar otro",
     "onePerWebsite": "Solo puedes dar me gusta una vez por web.",
-    "rateLimited": "Demasiados votos seguidos. Espera un momento."
+    "rateLimited": "Demasiados votos seguidos. Espera un momento.",
+    "emailNotConfirmed": "Confirma tu email antes de votar. Revisa tu bandeja de entrada para el enlace de confirmación."
   },
   "owner": {
     "title": "Mis webs",

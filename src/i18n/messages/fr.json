@@ -98,7 +98,8 @@
     "likeError": "Impossible de mettre à jour votre j'aime.",
     "removeAnother": "Retirer un autre",
     "onePerWebsite": "Vous ne pouvez aimer chaque site qu'une fois.",
-    "rateLimited": "Trop de votes d'affilée. Attendez un instant."
+    "rateLimited": "Trop de votes d'affilée. Attendez un instant.",
+    "emailNotConfirmed": "Confirmez votre e-mail avant de voter. Vérifiez votre boîte de réception pour le lien de confirmation."
   },
   "owner": {
     "title": "Mes sites",

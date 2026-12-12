@@ -98,7 +98,8 @@
     "likeError": "Não foi possível atualizar o seu gosto.",
     "removeAnother": "Remover outro",
     "onePerWebsite": "Só pode gostar de cada site uma vez.",
-    "rateLimited": "Demasiados votos seguidos. Aguarde um momento."
+    "rateLimited": "Demasiados votos seguidos. Aguarde um momento.",
+    "emailNotConfirmed": "Confirme o seu e-mail antes de votar. Verifique a caixa de entrada para a ligação de confirmação."
   },
   "owner": {
     "title": "Os meus sites",

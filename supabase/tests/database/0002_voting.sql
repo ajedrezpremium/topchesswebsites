@@ -1,10 +1,11 @@
 begin;
-select plan(10);
+select plan(11);
 
 set local role postgres;
-insert into auth.users (id, email, aud, role) values
-  ('11111111-1111-1111-1111-111111111111', 'a@example.test', 'authenticated', 'authenticated'),
-  ('22222222-2222-2222-2222-222222222222', 'b@example.test', 'authenticated', 'authenticated')
+insert into auth.users (id, email, aud, role, email_confirmed_at) values
+  ('11111111-1111-1111-1111-111111111111', 'a@example.test', 'authenticated', 'authenticated', now()),
+  ('22222222-2222-2222-2222-222222222222', 'b@example.test', 'authenticated', 'authenticated', now()),
+  ('44444444-4444-4444-4444-444444444444', 'unconfirmed@example.test', 'authenticated', 'authenticated', null)
 on conflict (id) do nothing;
 
 set local role postgres;
@@ -36,5 +37,9 @@ select is((select count(*) from public.likes where user_id = '11111111-1111-1111
 select lives_ok($$delete from public.likes where user_id = '11111111-1111-1111-1111-111111111111' and website_id = 'aaaaaaaa-aaaa-aaaa-aaaa-000000000002'$$, 'can remove like');
 select lives_ok($$insert into public.likes select '11111111-1111-1111-1111-111111111111', id from public.websites where id not in (select website_id from public.likes where user_id = '11111111-1111-1111-1111-111111111111') limit 1$$, 'can add after removing another');
 select is((select count(*) from public.likes where user_id = '11111111-1111-1111-1111-111111111111')::int, 10, 'remove/add keeps max');
+
+select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);
+select set_config('request.jwt.claim.sub', '44444444-4444-4444-4444-444444444444', true);
+select throws_ok($$insert into public.likes(user_id, website_id) values ('44444444-4444-4444-4444-444444444444', 'aaaaaaaa-aaaa-aaaa-aaaa-000000000003')$$, 'EMAIL_NOT_CONFIRMED', 'unconfirmed email cannot vote');
 select ok(true, 'cleanup');
 rollback;

@@ -212,9 +212,10 @@ export async function updateWebsite(websiteId: string, formData: FormData, local
   return { ok: true, id: websiteId };
 }
 
-export async function toggleLike(websiteId: string, locale = "es"): Promise<LikeToggleResult> {
+export async function toggleLike(websiteId: string, locale = "en"): Promise<LikeToggleResult> {
   const { supabase, user } = await getAuthUser();
   if (!supabase || !user) return { ok: false, error: "login_required", message: "login_required" };
+  if (!user.email_confirmed_at && !user.confirmed_at) return { ok: false, error: "email_not_confirmed", message: "email_not_confirmed" };
 
   const { data: website } = await supabase.from("websites").select("id,name,likes_count").eq("id", websiteId).maybeSingle();
   if (!website) return { ok: false, error: "not_found", message: "not_found" };

@@ -2,7 +2,7 @@ begin;
 select plan(5);
 
 set local role postgres;
-insert into auth.users (id, email, aud, role) values ('11111111-1111-1111-1111-111111111111', 'a@example.test', 'authenticated', 'authenticated') on conflict (id) do nothing;
+insert into auth.users (id, email, aud, role, email_confirmed_at) values ('11111111-1111-1111-1111-111111111111', 'a@example.test', 'authenticated', 'authenticated', now()) on conflict (id) do nothing;
 
 set local role postgres;
 select set_config('request.jwt.claim.role', 'service_role', true);

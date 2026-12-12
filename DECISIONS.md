@@ -46,9 +46,10 @@ Decisiones razonables tomadas donde el megaprompt no fija detalle. No se piden c
 
 - Toggle like. Requiere auth.
 - PK `(user_id,website_id)`.
+- Email confirmado obligatorio para votar: comprobación en app y trigger DB `likes_check_identity` (0015); cuentas sin confirmar reciben `EMAIL_NOT_CONFIRMED`.
 - DB check `check_like_limit`; no depender de frontend. `likes_count` trigger.
 - `check_like_limit` error `MAX_LIKES_REACHED`, `ALREADY_LIKED`, `RATE_LIMITED`.
-- Rate limit básico DB `recent_likes >=30/min`; app route rate limit agente. No anti-Sybil completo V1.
+- Rate limit básico DB `recent_likes >=30/min`; app route rate limit agente. Anti-Sybil: email confirmado obligatorio (app + trigger DB). No anti-Sybil completo V1.
 - Conteo nuevas cuentas / ráfagas básico no convierte en fraude proof; roadmap anti-abuso.
 - **No permitir auto-like si no verificado**: verified es propiedad, no necesaria para votar web aprobada.
 - No permitir votar web pending/rejected/spam por RLS + query.

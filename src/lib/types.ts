@@ -96,7 +96,7 @@ export interface LikeToggleResult {
   ok: boolean;
   liked?: boolean;
   likesCount?: number;
-  error?: "login_required" | "max_likes" | "not_found" | "rate_limited" | "unknown";
+  error?: "login_required" | "max_likes" | "not_found" | "rate_limited" | "email_not_confirmed" | "unknown";
   message?: string;
 }
 

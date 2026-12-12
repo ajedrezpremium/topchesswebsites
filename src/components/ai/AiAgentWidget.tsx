@@ -209,6 +209,7 @@ export function AiAgentWidget({ locale, dict }: AiAgentWidgetProps) {
       const result = await toggleLike(action.websiteId, locale);
       if (result.ok) { setActionStatus(agent.actionDone); append({ id: newId(), role: "assistant", content: agent.actionDone }); router.refresh(); }
       else if (result.error === "max_likes") setActionStatus(`${dict.likes.maxReached} ${dict.likes.maxReachedHelp}`);
+      else if (result.error === "email_not_confirmed") setActionStatus(dict.likes.emailNotConfirmed);
       else if (result.error === "login_required") setActionStatus(dict.likes.loginRequired);
       else setActionStatus(dict.likes.likeError + (result.message ? ` ${result.message}` : ""));
     } catch { setActionStatus(agent.error); } finally { setPendingConfirmation(null); setLoading(false); }
