@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LOCALES } from "@/lib/i18n/locales";
+import { CATEGORIES } from "@/lib/categories";
 import { getSiteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: route === "" ? "hourly" : "monthly",
         priority: route === "" ? 1 : route === "/mis-webs/nueva" ? 0.8 : 0.4,
         alternates: { languages: Object.fromEntries(LOCALES.map((item) => [item, `${base}/${item}${route}`])) },
+      });
+    });
+    CATEGORIES.forEach((category) => {
+      entries.push({
+        url: `${base}/${locale}/categorias/${category.slug}`,
+        lastModified: new Date(),
+        changeFrequency: "daily",
+        priority: 0.6,
+        alternates: { languages: Object.fromEntries(LOCALES.map((item) => [item, `${base}/${item}/categorias/${category.slug}`])) },
       });
     });
   });

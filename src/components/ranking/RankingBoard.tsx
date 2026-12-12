@@ -204,7 +204,7 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
                       <span className="truncate">{website.domain}</span><ExternalLink className="h-3 w-3 shrink-0" />
                     </a>
                   </td>
-                  <td className="px-2.5 py-2.5"><Badge variant="secondary" className="whitespace-nowrap">{categoryName(websiteCategory(website), locale)}</Badge></td>
+                  <td className="px-2.5 py-2.5"><Link href={`/${locale}/categorias/${websiteCategory(website)}`}><Badge variant="secondary" className="whitespace-nowrap hover:underline">{categoryName(websiteCategory(website), locale)}</Badge></Link></td>
                   <td className="px-2.5 py-2.5">
                     {(() => {
                       const slugs = websiteSections(website);
@@ -261,7 +261,7 @@ export function RankingBoard({ locale, dict, initialResult, queryKey, params, vi
                   <Badge variant={website.verified ? "default" : "outline"}>{website.verified ? dict.ranking.verified : dict.ranking.pending}</Badge>
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  <Badge variant="secondary">{categoryName(websiteCategory(website), locale)}</Badge>
+                  <Link href={`/${locale}/categorias/${websiteCategory(website)}`}><Badge variant="secondary" className="hover:underline">{categoryName(websiteCategory(website), locale)}</Badge></Link>
                   {website.country ? <Badge variant="outline">{website.country}</Badge> : null}
                   {(website.languages ?? []).slice(0, 3).map((lang) => <Badge key={lang} variant="outline">{lang}</Badge>)}
                   {website.traffic_rank ? <Badge variant="outline" className="gap-1" title={`${dict.ranking.trafficNote}${website.traffic_sources ? ` (${trafficSourcesLabel(website.traffic_sources)})` : ""}`}><TrendingUp className="h-3 w-3" aria-hidden="true" />{trafficLabel(website.traffic_rank, locale, trafficSourceCount(website.traffic_sources))}</Badge> : null}
